@@ -1,0 +1,2068 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Linux Visualized A–Z: a free interactive course for everyone. 51 animated lessons from beginner to advanced, a practice terminal, quizzes and exercises." />
+<link rel="icon" href="data:," />
+<title>Linux Visualized A–Z for Everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FBF3E8; --surface:#FFF9F0; --surface2:#F7EAD8; --text:#1E2A3A; --dim:#75634F;
+  --border:#EADBC8; --accent:#C25E3A; --accent2:#D97742; --on-accent:#FFF6EA;
+  --peach:#F3C6A5; --peach-text:#8A3B1D; --green:#4E7A52; --green-bg:#E4EFE0; --green-text:#2F5233;
+  --red:#B3402A; --red-bg:#F9E3DC; --red-text:#7A2A1A;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#1B1510; --surface:#261D15; --surface2:#31251A; --text:#F3E9D8; --dim:#B8A58C;
+    --border:#453322; --accent:#E08A5F; --accent2:#D97742; --on-accent:#2A1608;
+    --green-bg:#24351F; --green-text:#B9D9AE; --red-bg:#3D2018; --red-text:#F2B8A4; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:0;min-height:2.25rem}
+input{font-family:inherit;color:var(--text)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
+svg.ic{flex:none;vertical-align:-3px}
+.mono{font-family:var(--mono)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);padding-top:env(safe-area-inset-top,0px)}
+.hwrap{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.6rem .8rem}
+@media(min-width:640px){.hwrap{padding:.6rem 1.25rem}}
+.iconbtn{padding:.5rem;border-radius:.6rem;display:grid;place-items:center}
+.iconbtn:hover{background:var(--surface2)}
+@media(min-width:1024px){#menuBtn{display:none}}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text)}
+.brand .mark{width:2.25rem;height:2.25rem;border-radius:.75rem;background:var(--peach);color:var(--peach-text);display:grid;place-items:center;font-family:var(--mono);font-weight:700}
+.brand b{display:block;line-height:1.15}
+.brand small{display:none;color:var(--dim);font-size:.75rem}
+@media(min-width:640px){.brand small{display:block}}
+nav.modes{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem}
+@media(min-width:640px){nav.modes{order:0;width:auto;display:flex;margin-left:.5rem}}
+nav.modes button{display:flex;align-items:center;justify-content:center;gap:.3rem;border-radius:999px;padding:.4rem .15rem;font-size:.72rem;font-weight:700;min-width:0}
+nav.modes button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:640px){nav.modes button{padding:.4rem .8rem;font-size:.875rem}}
+nav.modes button[aria-pressed="true"]{background:var(--peach);color:var(--peach-text)}
+@media(max-width:479px){nav.modes button svg{display:none}nav.modes button{font-size:.78rem}}
+nav.modes button:hover{background:var(--surface2)}
+nav.modes button[aria-pressed="true"]:hover{background:var(--peach)}
+.searchbox{position:relative;margin-left:auto;display:none}
+@media(min-width:768px){.searchbox{display:block}}
+.searchbox input{width:13rem;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.45rem .8rem .45rem 2.2rem;font-size:.875rem;outline:none;min-height:2.25rem}
+.searchbox input:focus{border-color:var(--accent2)}
+.searchbox .sic{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.searchresults{position:absolute;right:0;top:calc(100% + .5rem);width:20rem;max-width:85vw;background:var(--surface);border:1px solid var(--border);border-radius:.9rem;box-shadow:0 18px 40px rgba(60,35,10,.22);overflow:hidden;z-index:40;list-style:none;margin:0;padding:0}
+.searchresults button{width:100%;text-align:left;padding:.55rem .8rem;display:block}
+.searchresults button:hover{background:var(--surface2)}
+.searchresults b{display:block;font-size:.875rem}
+.searchresults small{color:var(--dim);font-size:.75rem}
+.progresspill{margin-left:auto;display:flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;color:var(--dim)}
+@media(min-width:768px){.progresspill{margin-left:0}}
+.progresspill .bar{width:4.5rem;height:.5rem;border-radius:999px;background:var(--surface2);overflow:hidden}
+.progresspill .bar i{display:block;height:100%;background:var(--accent2);border-radius:999px;transition:width .4s}
+
+/* layout */
+.layout{max-width:1500px;margin:0 auto;display:flex;gap:1.25rem;padding:0 .8rem}
+@media(min-width:640px){.layout{padding:0 1.25rem}}
+aside.side{position:sticky;top:64px;height:calc(100dvh - 64px);width:18rem;flex:none;padding:1rem 0;display:none}
+@media(min-width:1024px){aside.side{display:block}}
+main{flex:1;min-width:0;padding:1rem 0 7rem}
+@media(min-width:1024px){main{padding-bottom:2rem}}
+
+/* sidebar */
+.coursenav{display:flex;flex-direction:column;height:100%}
+.coursenav .head{display:flex;justify-content:space-between;align-items:center;padding:0 .25rem .5rem}
+.coursenav .head b{display:flex;gap:.4rem;align-items:center}
+.coursenav .head span{font-size:.75rem;font-weight:600;color:var(--dim)}
+.chapters{flex:1;min-height:0;overflow-y:auto;padding-right:.25rem}
+.chapter{margin-bottom:.25rem}
+.chapter>button{width:100%;display:flex;align-items:flex-start;gap:.4rem;text-align:left;padding:.5rem;border-radius:.6rem;font-size:.8rem;font-weight:800;line-height:1.35}
+.chapter>button:hover{background:var(--surface2)}
+.chapter>button .t{flex:1;min-width:0}
+.chapter>button .n{font-size:.75rem;color:var(--dim);font-weight:600}
+.chapter ul{list-style:none;margin:0 0 .25rem .75rem;padding:0 0 0 .5rem;border-left:1px solid var(--border)}
+.chapter li button{width:100%;display:flex;gap:.5rem;align-items:flex-start;text-align:left;padding:.45rem .5rem;border-radius:.6rem;font-size:.82rem;line-height:1.35}
+.chapter li button:hover{background:var(--surface2)}
+.chapter li button[aria-current="true"]{background:var(--peach);color:var(--peach-text);font-weight:700}
+.chapter li button .st{margin-top:1px;color:var(--dim)}
+.chapter li button .st.done{color:var(--green)}
+.progresscard{margin-top:.75rem;border:1px solid var(--border);background:var(--surface);border-radius:.9rem;padding:.8rem}
+.progresscard .row{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700}
+.progresscard .bar{margin-top:.5rem;height:.5rem;border-radius:999px;background:var(--surface2);overflow:hidden}
+.progresscard .bar i{display:block;height:100%;background:var(--accent2);transition:width .4s}
+.progresscard p{margin:.5rem 0 0;font-size:.75rem;color:var(--dim);display:flex;gap:.3rem;align-items:center}
+.resetbtn{margin-top:.5rem;display:flex;gap:.3rem;align-items:center;font-size:.75rem;font-weight:600;color:var(--dim);padding:.25rem 0}
+.resetbtn:hover{color:var(--text)}
+.confirmrow{display:flex;gap:.5rem;margin-top:.5rem}
+.confirmrow button{flex:1;border-radius:.6rem;padding:.45rem;font-size:.75rem;font-weight:700}
+.confirmrow .danger{background:var(--red);color:#fff}
+.confirmrow .keep{border:1px solid var(--border)}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(20,12,5,.45);width:100%;height:100%}
+.drawer .panel{position:absolute;inset:0 auto 0 0;width:85%;max-width:20rem;background:var(--bg);padding:1rem;padding-top:max(1rem,env(safe-area-inset-top,0px));box-shadow:0 0 50px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.drawer .panel .coursenav{flex:1;min-height:0}
+@media(min-width:1024px){.drawer{display:none!important}}
+
+/* lesson */
+.lesson-grid{display:grid;gap:1.25rem}
+@media(min-width:1280px){.lesson-grid{grid-template-columns:1fr 340px}}
+.lesson-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.lesson-head h1{font-size:1.55rem;line-height:1.15;margin:0;font-weight:800}
+@media(min-width:640px){.lesson-head h1{font-size:1.9rem}}
+.lesson-head .sub{margin:.4rem 0 0;color:var(--dim);font-size:.95rem;line-height:1.55;max-width:42rem}
+.badges{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.35rem}
+@media(min-width:640px){.badges{flex-direction:column;align-items:flex-end}}
+.pill{border-radius:999px;padding:.22rem .65rem;font-size:.75rem;font-weight:700;background:var(--surface2)}
+.pill.outline{border:1px solid var(--border);background:var(--surface)}
+.pill.peach{background:var(--peach);color:var(--peach-text)}
+.badges .meta{display:flex;gap:.5rem;align-items:center;font-size:.75rem;font-weight:600;color:var(--dim)}
+.badges .done{color:var(--green);display:flex;gap:.2rem;align-items:center}
+.diagram{margin-top:1rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;overflow:hidden}
+.diagram svg{display:block;width:min(100%,calc(46vh*1.5));height:auto;margin:0 auto}
+.cmdbox{margin-top:1rem;border-radius:.8rem;background:#171310;font-family:var(--mono);font-size:.82rem;overflow:hidden}
+.cmdbox .bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding:.4rem 1rem;font-size:.75rem;color:#D8C7AE}
+.cmdbox .bar button{color:#F3C6A5;font-weight:700;font-size:.75rem;font-family:var(--font);padding:.2rem 0}
+.cmdbox .bar button:hover{text-decoration:underline}
+.cmdbox pre{margin:0;padding:.8rem 1rem;overflow-x:auto;line-height:1.6;color:#E8DCC8;white-space:pre}
+.cmdbox .prompt{color:#8FE3B0;font-weight:700}
+.side-cards{display:flex;flex-direction:column;gap:1rem}
+.card{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.25rem}
+.card .stepmeta{display:flex;justify-content:space-between;align-items:center}
+.card .stepmeta .of{font-size:.75rem;font-weight:700;color:var(--dim)}
+.card .kind{background:var(--surface2);color:var(--accent);border-radius:999px;padding:.15rem .6rem;font-size:.75rem;font-weight:700}
+.card h2{margin:.5rem 0 0;font-size:1.25rem;line-height:1.3;font-weight:800}
+.card .body{margin:.5rem 0 0;font-size:.95rem;line-height:1.65}
+.insight{margin-top:1rem;background:var(--surface2);border-radius:.8rem;padding:.85rem;font-size:.875rem;line-height:1.6}
+.insight b{display:flex;gap:.35rem;align-items:center}
+.insight b svg{color:var(--accent)}
+.insight p{margin:.25rem 0 0}
+.learn-head{display:flex;justify-content:space-between;align-items:center}
+.learn-head h3{margin:0;display:flex;gap:.4rem;align-items:center;font-size:1rem}
+.learn-head h3 svg{color:var(--accent)}
+.learn-head span{font-size:.75rem;font-weight:700;color:var(--dim)}
+.learn{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.learn li{display:flex;gap:.5rem;align-items:flex-start;font-size:.875rem;line-height:1.45}
+.learn li svg{margin-top:1px}
+.learn li .todo{color:var(--border)}
+.learn li .done{color:var(--green)}
+.learn li .cur{color:var(--accent)}
+.learn li.dim{color:var(--dim)}
+.learn li.current{font-weight:700}
+.savenote{margin:1rem 0 0;display:flex;gap:.35rem;font-size:.75rem;line-height:1.55;color:var(--dim)}
+.savenote svg{margin-top:1px}
+
+/* quiz */
+.opts{margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem}
+.opts button{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;border:1px solid var(--border);border-radius:.8rem;padding:.65rem .75rem;font-size:.875rem;font-weight:600;line-height:1.4}
+.opts button:not(:disabled):hover{background:var(--surface2)}
+.opts button .letter{width:1.5rem;height:1.5rem;flex:none;display:grid;place-items:center;border-radius:999px;background:var(--surface2);font-size:.75rem;font-weight:800}
+.opts button.correct{border-color:var(--green);background:var(--green-bg);color:var(--green-text)}
+.opts button.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red-text)}
+.opts button .mark{margin-left:auto}
+.why{margin-top:.75rem;background:var(--surface2);border-radius:.8rem;padding:.85rem;font-size:.875rem;line-height:1.6}
+.why p{margin:0}
+.quizq{margin:.5rem 0 0;font-size:.95rem;font-weight:600;line-height:1.6}
+
+/* step bar */
+.stepbar{position:fixed;left:0;right:0;bottom:0;z-index:20;border-top:1px solid var(--border);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:1024px){.stepbar{position:sticky;bottom:1rem;margin-top:1.5rem;border:1px solid var(--border);border-radius:1rem;background:var(--surface);padding-bottom:0}}
+.stepbar .inner{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.6rem .8rem}
+@media(min-width:640px){.stepbar .inner{padding:.6rem 1rem}}
+.stepbar .where{display:none;align-items:center;gap:.6rem;min-width:0}
+@media(min-width:768px){.stepbar .where{display:flex}}
+.stepbar .where .mark{width:2.25rem;height:2.25rem;flex:none;border-radius:.6rem;background:var(--peach);color:var(--peach-text);display:grid;place-items:center}
+.stepbar .where small{display:block;color:var(--dim);font-size:.72rem}
+.stepbar .where b{display:block;font-size:.875rem;max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stepdots{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem}
+.stepdots button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.4rem .75rem;font-size:.875rem;font-weight:700}
+.stepdots button:hover{background:var(--surface2)}
+.stepdots button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.stepdots button .lbl{display:none;font-weight:600;margin-left:.35rem}
+@media(min-width:640px){.stepdots button .lbl{display:inline}}
+.stepnav{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.5rem .9rem;font-size:.875rem;font-weight:700;border:1px solid var(--border);background:var(--surface)}
+.btn:hover{background:var(--surface2)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:800}
+.btn.primary:hover{background:var(--accent2)}
+.btn .hide-sm{display:none}
+@media(min-width:640px){.btn .hide-sm{display:inline}}
+
+/* pages */
+.page h1{font-size:1.55rem;margin:0;font-weight:800;display:flex;gap:.5rem;align-items:center}
+@media(min-width:640px){.page h1{font-size:1.9rem}}
+.page h1 svg{color:var(--accent)}
+.page .lede{margin:.4rem 0 0;color:var(--dim);font-size:.95rem;line-height:1.6;max-width:44rem}
+.chips{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.chips button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.4rem .8rem;font-size:.85rem;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.exgrid{margin-top:1.25rem;display:grid;gap:1rem}
+@media(min-width:768px){.exgrid{grid-template-columns:1fr 1fr}}
+.excard{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.25rem}
+.excard .top{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.excard .chap{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.excard .mastered{display:flex;gap:.25rem;align-items:center;font-size:.75rem;font-weight:700;color:var(--green)}
+.excard .titlebtn{margin-top:.25rem;text-align:left;font-weight:800;font-size:1rem;padding:.15rem 0}
+.excard .titlebtn:hover{text-decoration:underline}
+.refgrid{margin-top:1.25rem;display:grid;gap:1rem}
+@media(min-width:768px){.refgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.refgrid{grid-template-columns:repeat(3,1fr)}}
+.refcard{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1rem}
+.refcard h3{margin:0;color:var(--accent);font-size:1rem}
+.refcard dl{margin:.5rem 0 0;display:flex;flex-direction:column;gap:.5rem}
+.refcard dt{font-family:var(--mono);font-size:.82rem;font-weight:700;word-break:break-word}
+.refcard dd{margin:0;font-size:.875rem;color:var(--dim)}
+.refcard table{width:100%;border-collapse:collapse;font-size:.875rem;margin-top:.5rem}
+.refcard td{padding:.4rem .25rem;border-bottom:1px solid var(--border)}
+.refcard tr:last-child td{border-bottom:0}
+.refcard td.mono{font-weight:700}
+.refcard td.dim{color:var(--dim)}
+.refcard .pair{display:flex;gap:.5rem;font-size:.875rem}
+.refcard .pair dt{width:6rem;flex:none}
+.refcard .note{font-size:.875rem;color:var(--dim);margin:.5rem 0 0}
+.refsearch{position:relative;margin-top:1rem;max-width:28rem}
+.refsearch input{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.55rem .8rem .55rem 2.2rem;font-size:.875rem;outline:none;min-height:2.5rem}
+.refsearch input:focus{border-color:var(--accent2)}
+.refsearch .sic{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.empty{margin-top:1.25rem;color:var(--dim);font-size:.95rem}
+
+/* terminal */
+.termgrid{margin-top:1.25rem;display:grid;gap:1rem}
+@media(min-width:1024px){.termgrid{grid-template-columns:1fr 300px}}
+.term{border:1px solid #3A2E22;background:#171310;border-radius:1rem;overflow:hidden;box-shadow:0 14px 34px rgba(50,30,8,.25)}
+.term .tbar{display:flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.1);padding:.6rem 1rem}
+.term .dot{width:.75rem;height:.75rem;border-radius:999px}
+.term .ttitle{margin-left:.5rem;display:flex;gap:.35rem;align-items:center;font-size:.75rem;font-weight:600;color:#D8C7AE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term .reset{margin-left:auto;display:flex;gap:.25rem;align-items:center;border-radius:.4rem;padding:.3rem .5rem;font-size:.75rem;font-weight:600;color:#D8C7AE}
+.term .reset:hover{background:rgba(255,255,255,.1)}
+.term .screen{height:420px;overflow-y:auto;padding:.8rem 1rem;font-family:var(--mono);font-size:.82rem;line-height:1.65;color:#E8DCC8}
+.term .line{white-space:pre-wrap;word-break:break-word}
+.term form{display:flex;align-items:center;gap:.5rem}
+.term label{flex:none;font-weight:700;color:#8FE3B0}
+.term input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-family:var(--mono);font-size:.82rem;color:#FFF6EA;caret-color:#E9B44C;min-height:1.6rem;padding:0}
+.term input::placeholder{color:#8A7A63}
+.challenges{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1rem}
+.challenges h3{margin:0;font-size:1rem}
+.challenges p{margin:.25rem 0 0;font-size:.875rem;color:var(--dim)}
+.challenges ul{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-direction:column;gap:.65rem}
+.challenges li{display:flex;gap:.5rem;font-size:.875rem;line-height:1.45}
+.challenges li svg{margin-top:1px;color:var(--border)}
+.challenges li.done svg{color:var(--green)}
+.challenges li.done .lbl{font-weight:600;text-decoration:line-through;opacity:.7}
+.challenges li .hint{display:block;font-family:var(--mono);font-size:.75rem;color:var(--dim)}
+.quickcmds{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.quickcmds button{font-family:var(--mono);font-size:.78rem;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.35rem .7rem}
+.quickcmds button:hover{background:var(--surface2)}
+
+/* home strip */
+.homestrip{margin-bottom:1.25rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center}
+.homestrip h2{margin:0;font-size:1.15rem;font-weight:800}
+.homestrip p{margin:.25rem 0 0;color:var(--dim);font-size:.9rem;line-height:1.55;max-width:36rem}
+.homestrip .stats{display:flex;gap:1.25rem;margin-left:auto}
+.homestrip .stat{text-align:center}
+.homestrip .stat b{display:block;font-size:1.3rem}
+.homestrip .stat span{font-size:.72rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem .8rem 6rem;color:var(--dim);font-size:.85rem;line-height:1.6}
+@media(min-width:1024px){footer{padding-bottom:2rem}}
+footer .inner{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+
+/* animation */
+@keyframes flowdash{to{stroke-dashoffset:-26}}
+.flow-line{animation:flowdash .9s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.centre-bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes stepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-in{animation:stepin .35s ease both}
+@media (prefers-reduced-motion:reduce){.flow-line,.centre-bob,.step-in{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <button type="button" id="menuBtn" class="iconbtn" aria-label="Open course menu"></button>
+    <a class="brand" href="#" id="brandLink">
+      <span class="mark" aria-hidden="true">&gt;_</span>
+      <span><b>Linux Visualized</b><small>Linux A–Z · Beginner → Advanced · Free for everyone</small></span>
+    </a>
+    <nav class="modes" id="modeNav" aria-label="Course sections"></nav>
+    <div class="progresspill" id="progressPill" aria-label="Your progress"></div>
+    <div class="searchbox">
+      <span class="sic" id="searchIcon"></span>
+      <input id="topicSearch" type="search" aria-label="Search topics" placeholder="Search topics…" autocomplete="off" />
+      <ul class="searchresults" id="searchResults" hidden></ul>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button type="button" class="scrim" id="drawerScrim" aria-label="Close course menu"></button>
+  <div class="panel">
+    <button type="button" class="iconbtn" id="drawerClose" aria-label="Close menu" style="align-self:flex-start"></button>
+    <div id="drawerNav" style="flex:1;min-height:0;display:flex"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="side" id="sideNav"></aside>
+  <main id="main"></main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span><strong>Linux Visualized A–Z</strong> — learn Linux visually, step by step. Free for everyone.</span>
+    <span>Your progress is saved in your own browser on this device.</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+// Original Linux A–Z curriculum: beginner → advanced.
+// Every lesson is a short visual story told in numbered steps.
+
+
+
+
+const s = (t, kind, body, insight, cmd, out) => ({ t, kind, body, insight, cmd, out });
+
+const CHAPTERS = [
+  {
+    id: "foundations",
+    title: "Foundations",
+    blurb: "What Linux is, and how a machine wakes up into it.",
+    lessons: [
+      {
+        id: "what-is-linux",
+        title: "What Is Linux?",
+        sub: "The free operating system kernel that quietly runs phones, servers, supercomputers — and maybe your laptop.",
+        mins: 6, level: "Beginner", center: "LINUX",
+        nodes: ["Kernel", "Shell", "Apps", "Hardware"],
+        learn: ["What Linux actually is", "Kernel vs. operating system", "Why it's everywhere", "Free & open source"],
+        steps: [
+          s("Meet Linux", "Concept", "Linux is the core program — the kernel — that sits between your apps and the hardware. It decides who gets CPU time, memory, files and devices, so hundreds of programs can run at once without colliding.", "Android, most web servers, every top supercomputer and your smart TV all run a Linux kernel."),
+          s("One kernel, many flavours", "Concept", "Nobody installs 'just Linux'. You install a distribution (distro) — Ubuntu, Fedora, Debian, Arch — which bundles the kernel with a desktop, tools and an app store. Same engine, different car body.", "Distros differ in looks and package tools, but the terminal skills in this course work on all of them."),
+          s("Free as in freedom", "Concept", "Linux is open source: anyone can read its code, fix it, and share it. Thousands of developers worldwide improve it, and companies give it away because the ecosystem around it is worth more than a licence fee.", "The licence is the GPL: share your changes the same way you received them."),
+          s("Why learn it?", "Recap", "Servers, cloud, DevOps, security, embedded devices and AI infrastructure all speak Linux. Learning it once pays off everywhere — and the terminal you master here is the same one professionals use daily.", "Try it: open the Playground tab and type uname -a to meet your (simulated) kernel.", "uname -a", "Linux penguin 6.8.0-31-generic x86_64 GNU/Linux"),
+        ],
+        quiz: { q: "What is Linux, strictly speaking?", opts: ["A desktop theme", "The kernel — the core that manages hardware", "An app store", "A programming language"], answer: 1, why: "Linux is the kernel. A distro packages it with tools and a desktop to make a full OS." },
+      },
+      {
+        id: "kernel-shell-apps",
+        title: "Kernel, Shell & Apps",
+        sub: "Three layers, one conversation: you type, the shell translates, the kernel acts.",
+        mins: 7, level: "Beginner", center: "KERNEL",
+        nodes: ["You", "Shell (bash)", "Kernel", "CPU · RAM · Disk"],
+        learn: ["The layer cake", "What a shell does", "System calls", "User vs kernel mode"],
+        steps: [
+          s("The layer cake", "Concept", "Picture four layers: hardware at the bottom, the kernel above it, then the shell and system tools, then your apps on top. Each layer only talks to the one below — that's what keeps the system safe and sane."),
+          s("The shell is your translator", "Concept", "When you type ls, the shell (usually bash or zsh) parses your words, finds the program, and asks the kernel to run it. The shell itself does almost no work — it's a very smart receptionist.", "Desktop windows are just another translator; the shell is the original, precise one.", "echo $SHELL", "/bin/bash"),
+          s("System calls: asking permission", "Deep dive", "Apps can't touch hardware directly. They make system calls — open(), read(), write(), fork() — formal requests the kernel checks and performs. This gatekeeping is why one crashed app doesn't crash the machine.", "There are ~450 system calls; strace lets you watch them live (advanced chapter)."),
+          s("Two modes, one CPU", "Recap", "The CPU runs in user mode for apps (restricted) and kernel mode for the kernel (all-powerful). Every system call is a controlled hop between the two — thousands of times per second.", "This split is the foundation of Linux security."),
+        ],
+        quiz: { q: "How does an app read a file?", opts: ["It talks to the disk directly", "It asks the kernel via a system call", "The shell reads it", "It uses kernel mode itself"], answer: 1, why: "Apps stay in user mode and request everything through system calls." },
+      },
+      {
+        id: "boot-process",
+        title: "From Power-On to Login",
+        sub: "Firmware, bootloader, kernel, systemd — the relay race that happens before you see a login screen.",
+        mins: 8, level: "Beginner", center: "BOOT",
+        nodes: ["UEFI / BIOS", "GRUB", "Kernel + initramfs", "systemd → login"],
+        learn: ["UEFI hands off", "GRUB's job", "Kernel takes over", "systemd starts services"],
+        steps: [
+          s("Firmware wakes first", "Concept", "Press power and the UEFI/BIOS firmware runs: it checks RAM and devices (POST), then looks for a bootloader on disk. Nothing of Linux has loaded yet — this is the motherboard's own software."),
+          s("GRUB picks a kernel", "Concept", "The GRUB bootloader shows the menu you may have seen, loads the chosen kernel plus a tiny starter filesystem (initramfs) into memory, and jumps to it. Dual-booting Windows? This is where the choice happens.", "Hold Shift/Esc at boot on many machines to see the GRUB menu."),
+          s("The kernel takes over", "Deep dive", "The kernel unpacks itself, probes hardware, loads drivers, mounts the real root filesystem, and starts exactly one program: PID 1. Everything else descends from it.", "Run dmesg to read the kernel's boot diary.", "dmesg | head", "[    0.000000] Linux version 6.8.0 ..."),
+          s("systemd brings up the world", "Recap", "PID 1 is systemd. It starts services in parallel — networking, logging, display manager — following dependency rules, then presents your login. Boot in seconds is systemd's party trick.", "systemctl status shows what it started.", "systemctl --failed", "0 loaded units listed."),
+        ],
+        quiz: { q: "What is PID 1 on a modern Linux system?", opts: ["The shell", "GRUB", "systemd", "The kernel"], answer: 2, why: "The kernel starts systemd as PID 1; it then starts everything else." },
+      },
+      {
+        id: "distros",
+        title: "Choosing a Distro",
+        sub: "Ubuntu, Debian, Fedora, Arch, Mint — how to pick, try safely, and install without fear.",
+        mins: 7, level: "Beginner", center: "DISTRO",
+        nodes: ["Debian family", "Red Hat family", "Arch family", "Live USB trial"],
+        learn: ["The big families", "Stable vs rolling", "Try before installing", "Install safely"],
+        steps: [
+          s("Three great families", "Concept", "Most distros descend from Debian (Ubuntu, Mint), Red Hat (Fedora, RHEL) or Arch (Manjaro, EndeavourOS). Families share package tools: apt, dnf, pacman. Learn one family well; the rest feel familiar."),
+          s("Stable or rolling?", "Concept", "Stable releases (Debian, Ubuntu LTS) change slowly and rarely break — ideal for servers and beginners. Rolling releases (Arch) deliver the newest software daily — exciting, occasionally spicy.", "Beginner pick: Linux Mint or Ubuntu LTS. Server pick: Debian or Ubuntu Server."),
+          s("Try it live, risk-free", "Try it", "Download an ISO, write it to a USB stick (balenaEtcher / Rufus), boot from it and choose 'Try'. Linux runs entirely from USB and RAM — your disk is untouched until you click Install."),
+          s("Install & dual-boot", "Watch out", "Back up first. The installer can shrink Windows and sit beside it (dual-boot), or take the whole disk. Give Linux at least 30 GB, and let it create swap or a swap file automatically.", "Virtual machines (VirtualBox, GNOME Boxes) are the zero-risk practice ground."),
+        ],
+        quiz: { q: "What does a 'live USB' let you do?", opts: ["Install without a disk", "Run Linux from USB without installing", "Speed up Windows", "Skip the bootloader"], answer: 1, why: "Live mode runs the full system from USB/RAM so you can test before installing." },
+      },
+    ],
+  },
+  {
+    id: "terminal",
+    title: "Terminal & Shell",
+    blurb: "Your command centre. Everything in Linux is reachable from here.",
+    lessons: [
+      {
+        id: "terminal-basics",
+        title: "Meet the Terminal",
+        sub: "A window, a prompt, and total control. Learn to read the prompt and run your first commands.",
+        mins: 6, level: "Beginner", center: "TERMINAL",
+        nodes: ["Prompt", "Command", "Output", "Exit code"],
+        learn: ["Reading the prompt", "Running commands", "Clearing & cancelling", "Exit codes"],
+        steps: [
+          s("Reading the prompt", "Concept", "The prompt you@penguin:~$ tells you who you are, which machine, and where you are (~ is your home). The $ means normal user; # would mean root, the all-powerful account.", "Your prompt is customisable — that's the PS1 variable, later."),
+          s("Type, Enter, output", "Try it", "Type a command, press Enter, read the output, get a fresh prompt. That's the whole loop. Commands are case-sensitive: ls works, LS doesn't.", "Try these in the Playground now.", "whoami && hostname && date", "you\npenguin\nFri Dec 18 14:45:00 IST 2026"),
+          s("Escape hatches", "Try it", "Ctrl+C cancels a running command. Ctrl+L (or clear) wipes the screen. Ctrl+D means 'end of input'. The ↑ arrow recalls previous commands — you'll use it constantly.", "Stuck in a pager like less? Press q to quit."),
+          s("Exit codes whisper success", "Deep dive", "Every command ends with a number: 0 means success, anything else means trouble. Scripts check this number ($?) to decide what to do next. Silence + prompt back usually means it worked.", "Unix philosophy: no news is good news.", "echo $?", "0"),
+        ],
+        quiz: { q: "What does exit code 0 mean?", opts: ["The command printed nothing", "Success", "Failure", "Root access"], answer: 1, why: "0 = success; non-zero values describe different failures." },
+      },
+      {
+        id: "anatomy-command",
+        title: "Anatomy of a Command",
+        sub: "command -options arguments — once you see the pattern, every tool becomes readable.",
+        mins: 7, level: "Beginner", center: "COMMAND",
+        nodes: ["Command", "Options -la", "Arguments", "Paths"],
+        learn: ["Options vs arguments", "Short & long flags", "Combining flags", "Quoting spaces"],
+        steps: [
+          s("The universal pattern", "Concept", "Almost every command reads: name, then options (how), then arguments (what). ls -la /home means: list, in long format including hidden files, the /home directory.", "", "ls -la /home", "drwxr-xr-x 3 you you 4096 Dec 18 you"),
+          s("Short and long flags", "Concept", "Short flags use one dash and can bundle: -la = -l -a. Long flags use two dashes and read like English: --all --human-readable. Same meaning, different typing effort.", "When in doubt, the long form documents itself in scripts."),
+          s("Spaces need quotes", "Watch out", "The shell splits on spaces, so My File.txt looks like two arguments. Quote it: ls \"My File.txt\" — or escape the space: My\\ File.txt. Tab-completion handles this for you automatically.", "Press Tab to autocomplete names. Press it twice to see options."),
+          s("Wildcards expand first", "Deep dive", "Before running your command, the shell expands patterns: *.txt becomes every text file, ?.log matches one character, [abc] a set. The command never sees the star — the shell already replaced it.", "echo *.txt is a safe way to preview what a pattern matches.", "echo *.txt", "notes.txt todo.txt report.txt"),
+        ],
+        quiz: { q: "In ls -la /home, what is /home?", opts: ["An option", "An argument (what to act on)", "A flag", "A wildcard"], answer: 1, why: "Options (-la) say how; arguments (/home) say what." },
+      },
+      {
+        id: "getting-help",
+        title: "Getting Help: man & --help",
+        sub: "Linux documents itself. The manual is on your machine, offline, forever.",
+        mins: 5, level: "Beginner", center: "MAN PAGE",
+        nodes: ["man cmd", "cmd --help", "apropos", "tldr / examples"],
+        learn: ["Reading man pages", "Quick --help", "Searching by keyword", "Sections 1–8"],
+        steps: [
+          s("man is the manual", "Try it", "man ls opens the full manual: synopsis, every option, examples. Navigate with arrows/Space, search with /word, quit with q. It works offline because it ships with the system.", "", "man ls", "LS(1)   User Commands   LS(1)\nNAME\n  ls - list directory contents"),
+          s("--help for the quick version", "Try it", "Most commands accept --help for a one-screen summary. Perfect when you just forgot one flag. Some older tools use -h instead.", "", "grep --help | head -3", "Usage: grep [OPTION]... PATTERNS [FILE]..."),
+          s("Forgot the command's name?", "Concept", "apropos keyword (or man -k) searches manual descriptions. apropos copy finds cp, scp, rsync and friends. whatis gives a one-line summary of a known command.", "", "apropos password", "passwd (1) - change user password"),
+          s("Sections & tldr", "Recap", "Man pages live in sections: 1 = user commands, 5 = file formats, 8 = admin tools. man 5 passwd shows the file format, not the command. For friendly examples, the community tldr tool is gold.", "tldr tar beats memorising tar flags, every time."),
+        ],
+        quiz: { q: "Which key quits a man page?", opts: ["Esc", "q", "Ctrl+X", "Enter"], answer: 1, why: "Man pages use the less pager; q quits." },
+      },
+      {
+        id: "history-shortcuts",
+        title: "History & Keyboard Superpowers",
+        sub: "Ctrl+R, !!, aliases — the tricks that make terminal veterans look like wizards.",
+        mins: 6, level: "Beginner", center: "SHELL",
+        nodes: ["history", "Ctrl+R search", "!! repeat", "Aliases"],
+        learn: ["Recall commands", "Reverse search", "Bang shortcuts", "Make aliases"],
+        steps: [
+          s("Your shell remembers", "Try it", "history lists past commands with numbers. !42 re-runs number 42. Your history file (~/.bash_history) persists across sessions — a diary of everything you've typed.", "", "history | tail -3", "  41  ls -la\n  42  cd projects\n  43  git status"),
+          s("Ctrl+R: search as you type", "Try it", "Press Ctrl+R and type a fragment — the shell finds the most recent matching command live. Press Ctrl+R again for older matches, Enter to run, Esc to edit first. This one shortcut saves hours.", "Ctrl+A / Ctrl+E jump to line start/end; Ctrl+U deletes the line."),
+          s("Bang tricks", "Deep dive", "!! repeats the last command (sudo !! = retry with admin rights). !$ is the last argument — mkdir project && cd !$ walks into the folder you just made.", "", "sudo !!", "sudo apt update"),
+          s("Aliases: your own shortcuts", "Try it", "alias ll='ls -lah' creates a personal command. Put aliases in ~/.bashrc to keep them forever. Good aliases: .. for cd .., gs for git status, update for your package refresh.", "Don't alias over real commands until you know them well.", "alias ll='ls -lah'", ""),
+        ],
+        quiz: { q: "What does sudo !! do?", opts: ["Deletes history", "Re-runs the last command with sudo", "Opens two shells", "Clears the screen"], answer: 1, why: "!! expands to the previous command." },
+      },
+      {
+        id: "shell-config",
+        title: "Shell Config & Environment",
+        sub: ".bashrc, PATH, variables — teach your shell who you are and where things live.",
+        mins: 8, level: "Intermediate", center: "ENV",
+        nodes: [".bashrc", "PATH", "Variables", "export"],
+        learn: ["Startup files", "How PATH finds commands", "Variables & export", "Prompt customising"],
+        steps: [
+          s("Startup files run first", "Concept", "Every new terminal reads ~/.bashrc (interactive shells) — aliases, prompt, functions live there. Login shells read ~/.profile too. Edit, then source ~/.bashrc to apply without reopening.", "", "source ~/.bashrc", ""),
+          s("PATH: where commands hide", "Deep dive", "When you type ls, the shell searches each directory in $PATH in order. That's why your own scripts need ./script.sh — the current folder is deliberately not in PATH, for safety.", "", "echo $PATH", "/usr/local/bin:/usr/bin:/bin:/home/you/.local/bin"),
+          s("Variables & export", "Try it", "name=You sets a shell variable; export name shares it with child programs (environment variable). HOME, USER, EDITOR, LANG are set for you. env lists them all.", "No spaces around = in assignments. name = You runs a command called name.", "export EDITOR=nano && env | grep EDITOR", "EDITOR=nano"),
+          s("Make it yours", "Recap", "PS1 shapes your prompt; tools like Starship make it beautiful and informative (git branch, exit status). A good prompt is a dashboard you glance at hundreds of times a day.", "Keep .bashrc in git — your setup becomes portable."),
+        ],
+        quiz: { q: "Why must you run ./myscript.sh instead of myscript.sh?", opts: ["Scripts need sudo", "Current directory isn't in PATH", "It's a bash bug", "File isn't executable"], answer: 1, why: "For safety, . is excluded from PATH, so you give the explicit path." },
+      },
+    ],
+  },
+  {
+    id: "files",
+    title: "Files & Directories",
+    blurb: "Everything is a file. Learn the tree, then move through it at speed.",
+    lessons: [
+      {
+        id: "fhs-tree",
+        title: "The Filesystem Tree (FHS)",
+        sub: "One tree, root at /, no drive letters. Every folder has a job — learn the map once.",
+        mins: 8, level: "Beginner", center: "/ ROOT",
+        nodes: ["/home users", "/etc config", "/var logs/data", "/usr programs"],
+        learn: ["Single tree, root /", "Key directories", "/etc, /var, /usr, /tmp", "Home & ~"],
+        steps: [
+          s("One tree to rule them all", "Concept", "Linux has no C: or D:. Everything hangs from a single root, /. Disks, USB sticks, even devices appear as folders inside the tree. Paths read like addresses: /home/you/notes.txt.", "Absolute paths start with /; relative paths start where you stand."),
+          s("The neighbourhoods", "Concept", "/home holds user files. /etc holds system config (text files!). /var holds changing data — logs, databases. /usr holds installed programs. /tmp is scratch space wiped on reboot.", "/etc being plain text is a superpower: config is readable, editable, versionable.", "ls /", "bin  etc  home  proc  sys  tmp  usr  var"),
+          s("Special folders", "Deep dive", "/dev contains device files (disks, terminals). /proc and /sys are windows into the kernel — files that aren't really files, generated on read. /opt is for add-on software; /mnt and /media for mounted drives.", "cat /proc/cpuinfo reads your CPU straight from the kernel."),
+          s("Home sweet ~", "Try it", "Your home (/home/you) is yours to fill; the rest of the tree belongs to the system. ~ is shorthand for home, ~/Documents means Documents inside it. Hidden files start with a dot: ~/.bashrc.", "", "cd ~ && pwd", "/home/you"),
+        ],
+        quiz: { q: "Where do system configuration files live?", opts: ["/var", "/etc", "/usr", "/tmp"], answer: 1, why: "/etc = editable text configuration for the whole system." },
+      },
+      {
+        id: "navigate",
+        title: "Navigate: pwd, ls, cd",
+        sub: "Know where you are, see what's there, move with intent. The three commands you'll type most.",
+        mins: 6, level: "Beginner", center: "NAVIGATE",
+        nodes: ["pwd where", "ls what's here", "cd move", ".. up / - back"],
+        learn: ["pwd & ls flags", "cd shortcuts", "Relative vs absolute", "ls -l decoded"],
+        steps: [
+          s("Where am I? pwd", "Try it", "pwd prints your working directory — your current location in the tree. Every relative path is interpreted from here. Lost? pwd, then cd ~ to go home.", "", "pwd", "/home/you/projects"),
+          s("What's here? ls", "Try it", "ls lists; ls -a includes hidden dotfiles; ls -l shows the long view — permissions, owner, size, date; ls -lh makes sizes human (KB/MB). ls -lt sorts by time, newest first.", "", "ls -lh", "-rw-r--r-- 1 you you 2.1K Dec 18 notes.txt\ndrwxr-xr-x 2 you you 4.0K Dec 18 photos"),
+          s("Move: cd", "Try it", "cd folder enters, cd .. goes up one, cd ../.. up two, cd - returns to the previous folder, cd alone goes home. Tab-completion makes long paths painless.", "cd - is the undo button for navigation.", "cd /etc && cd -", "/home/you"),
+          s("Reading ls -l", "Deep dive", "First character: d directory, - file, l link. Next nine: permissions for owner/group/others. Then links, owner, group, size, date, name. You'll decode permissions fully in Chapter 5.", "tree gives a beautiful visual map of folders."),
+        ],
+        quiz: { q: "What does cd - do?", opts: ["Goes home", "Goes up one level", "Returns to the previous directory", "Deletes the folder"], answer: 2, why: "cd - toggles back to where you just were." },
+      },
+      {
+        id: "create-move-delete",
+        title: "Create, Copy, Move, Delete",
+        sub: "touch, mkdir, cp, mv, rm — handle files confidently, including the dangerous one.",
+        mins: 7, level: "Beginner", center: "FILES",
+        nodes: ["touch / mkdir", "cp copy", "mv move/rename", "rm delete ⚠"],
+        learn: ["Create files & folders", "Copy recursively", "Move = rename", "rm safety"],
+        steps: [
+          s("Create: touch & mkdir", "Try it", "touch file.txt creates an empty file (or updates its timestamp). mkdir photos makes a folder; mkdir -p a/b/c builds the whole nested path in one go.", "", "mkdir -p projects/linux/notes && touch projects/linux/notes/day1.txt", ""),
+          s("Copy: cp", "Try it", "cp source dest copies a file; cp -r folder dest copies a whole tree (recursive); cp -i asks before overwriting. Copying to a folder keeps the name: cp notes.txt backup/.", "", "cp -r projects projects-backup", ""),
+          s("Move & rename: mv", "Concept", "mv old new renames; mv file folder/ relocates. Same command because moving within a disk is just renaming the path — instant, even for huge files.", "Moving across disks copies then deletes, so it takes time."),
+          s("Delete: rm — no recycle bin", "Watch out", "rm file deletes forever. rm -r folder deletes a tree; rm -rf forces without asking. There is no undo and no trash can in the terminal. Read the path twice, especially with wildcards and variables.", "Famous disaster: rm -rf / — modern rm refuses, but rm -rf ~/ with a stray space still bites. Use trash-cli if you want a safety net.", "rm -i old-notes.txt", "rm: remove regular file 'old-notes.txt'?"),
+        ],
+        quiz: { q: "What does mkdir -p a/b/c do?", opts: ["Fails if a doesn't exist", "Creates the full nested path", "Creates a private folder", "Prints the path"], answer: 1, why: "-p creates parent directories as needed." },
+      },
+      {
+        id: "find-files",
+        title: "Find Anything: find & locate",
+        sub: "Search by name, size, age, type — the filesystem answers questions.",
+        mins: 8, level: "Intermediate", center: "FIND",
+        nodes: ["find by name", "find by size/age", "-exec act", "locate / which"],
+        learn: ["find patterns", "Size & time filters", "Act on results", "locate & which"],
+        steps: [
+          s("find walks the tree", "Try it", "find . -name '*.log' searches from here down for log files. -iname ignores case. find is live and exact — it walks the real filesystem, so it's always current.", "", "find ~ -name '*.pdf'", "/home/you/docs/linux-guide.pdf"),
+          s("Filter by size, age, type", "Try it", "find /var -size +100M finds big files; -mtime -7 means modified in the last 7 days; -type d directories only, -type f files only. Combine filters freely — they're ANDed.", "Disk full? find ~ -size +500M is your detective.", "find ~ -type f -mtime -1", "/home/you/notes.txt"),
+          s("Act on what you find", "Deep dive", "-exec runs a command per result: find . -name '*.tmp' -delete cleans temp files; -exec ls -lh {} \\; lists details. Always preview with plain find before adding -delete.", "xargs is the other classic partner: find ... | xargs grep pattern."),
+          s("Fast cousins: locate & which", "Recap", "locate searches a prebuilt index — instant but possibly stale (updated nightly by updatedb). which python3 tells you which binary will run; type reveals aliases and builtins too.", "", "which python3", "/usr/bin/python3"),
+        ],
+        quiz: { q: "find . -name '*.log' -mtime -7 finds…", opts: ["Logs older than 7 days", "Log files modified in the last 7 days", "7 log files", "Logs in /var only"], answer: 1, why: "-mtime -7 = modified less than 7 days ago." },
+      },
+      {
+        id: "links",
+        title: "Links: Hard & Symbolic",
+        sub: "One file, many names. Shortcuts that are smarter than copies.",
+        mins: 7, level: "Intermediate", center: "LINKS",
+        nodes: ["Inode = real file", "Hard link", "Symlink → path", "ls -l shows →"],
+        learn: ["Inodes explained", "Hard links", "Symbolic links", "When each breaks"],
+        steps: [
+          s("Files are inodes", "Deep dive", "A filename is just a label pointing to an inode — the real record holding data, size, permissions. ls -i shows inode numbers. Directories are lists mapping names to inodes.", "", "ls -i notes.txt", "524301 notes.txt"),
+          s("Hard links: extra labels", "Concept", "ln notes.txt notes-copy.txt creates a second name for the same inode. Edit either, both change — it's one file. Delete one name, the data survives under the other. Hard links can't cross disks or point to folders.", "Backups tools use hard links to store many snapshots cheaply."),
+          s("Symlinks: signposts", "Try it", "ln -s /etc/nginx/nginx.conf ~/nginx.conf creates a symbolic link — a tiny file containing a path, like a shortcut. It can point anywhere, even to folders or other disks.", "", "ls -l ~/nginx.conf", "lrwxrwxrwx 1 you you 22 Dec 18 nginx.conf -> /etc/nginx/nginx.conf"),
+          s("When links break", "Watch out", "Move the target and a symlink dangles (points nowhere) — ls shows it in red. Hard links never dangle because they are the file. Prefer symlinks for everyday shortcuts; they're visible and flexible.", "readlink -f link shows the final real path."),
+        ],
+        quiz: { q: "You delete the original of a hard-linked file. The other name…", opts: ["Breaks", "Still works — same inode", "Becomes a copy", "Needs repair"], answer: 1, why: "Hard links share one inode; data lives until the last name is removed." },
+      },
+      {
+        id: "archives",
+        title: "Archives & Compression",
+        sub: "tar, zip, gzip — bundle a thousand files into one, then squeeze it.",
+        mins: 6, level: "Beginner", center: "TAR",
+        nodes: ["tar bundle", "gzip / xz squeeze", "zip universal", "Extract safely"],
+        learn: ["tar create/extract", "Compression levels", "zip & unzip", "List before extracting"],
+        steps: [
+          s("tar bundles, gzip squeezes", "Concept", "tar packs many files into one archive keeping permissions and structure; gzip/xz then compress it. file.tar.gz = tarred then gzipped. The classic backup and source-code format.", "tar stands for tape archive — a fossil from the reel-to-reel era."),
+          s("Create & extract", "Try it", "Create: tar -czf backup.tar.gz projects/ (c=create, z=gzip, f=file). Extract: tar -xzf backup.tar.gz. Swap z for J to use xz (smaller, slower) or drop it for no compression.", "", "tar -czf backup.tar.gz projects/ && ls -lh backup.tar.gz", "-rw-r--r-- 1 you you 4.2M Dec 18 backup.tar.gz"),
+          s("Look before you unpack", "Watch out", "tar -tzf archive.tar.gz lists contents without extracting. Good archives unpack into one folder; bad ones spray files everywhere ('tarbomb'). List first, extract into a fresh folder if unsure.", "", "tar -tzf backup.tar.gz | head", "projects/\nprojects/notes.txt"),
+          s("zip for sharing", "Recap", "zip -r photos.zip photos/ and unzip photos.zip — the format Windows and macOS friends expect. For single files, gzip file.txt makes file.txt.gz; gunzip reverses it.", "7z gives the tightest squeeze when size really matters."),
+        ],
+        quiz: { q: "In tar -xzf, what does x mean?", opts: ["Compress", "Extract", "Exclude", "Execute"], answer: 1, why: "c = create, x = extract, t = list, z = gzip, f = file." },
+      },
+    ],
+  },
+];
+// chapters appended below via second export merge
+
+CHAPTERS.push(
+  {
+    id: "text",
+    title: "Viewing & Editing Text",
+    blurb: "Linux runs on text files. Read them, search them, transform them.",
+    lessons: [
+      {
+        id: "view-text",
+        title: "cat, less, head & tail",
+        sub: "Four ways to read a file — from dumping it all to watching it grow live.",
+        mins: 6, level: "Beginner", center: "TEXT",
+        nodes: ["cat all", "less page", "head first", "tail -f follow"],
+        learn: ["cat small files", "less navigation", "head/tail slices", "Follow logs live"],
+        steps: [
+          s("cat: pour it out", "Try it", "cat file.txt prints the whole file. Perfect for short files; a flood for long ones. cat -n adds line numbers. Its real job is concatenating: cat a.txt b.txt joins them.", "", "cat /etc/hostname", "penguin"),
+          s("less: read with control", "Try it", "less big.log opens a pager: Space pages down, b up, /word searches, n jumps to next match, q quits. It loads instantly even for gigabyte files because it reads only what you view.", "less is more — literally: it replaced the older more pager."),
+          s("head & tail: the ends", "Try it", "head -20 file shows the first 20 lines; tail -20 the last 20. Config headers and recent log entries, without the flood.", "", "head -3 /etc/passwd", "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin"),
+          s("tail -f: watch it live", "Deep dive", "tail -f /var/log/syslog follows a growing file in real time — the classic way to watch a service work (or fail). Ctrl+C stops. journalctl -f does the same for systemd logs.", "Debugging mantra: tail -f the log, reproduce the problem, read what appears."),
+        ],
+        quiz: { q: "Best command to watch a log file grow in real time?", opts: ["cat log", "head log", "tail -f log", "less log"], answer: 2, why: "tail -f follows appended lines as they're written." },
+      },
+      {
+        id: "grep",
+        title: "grep: Search Inside Files",
+        sub: "Find any word in any file, instantly. The most useful command you'll ever learn.",
+        mins: 8, level: "Beginner", center: "GREP",
+        nodes: ["grep pattern", "-r recursive", "-i -n -v flags", "Regex power"],
+        learn: ["Basic search", "Recursive search", "Useful flags", "Regex basics"],
+        steps: [
+          s("Search one file", "Try it", "grep error app.log prints every line containing 'error'. Matches are highlighted. grep is case-sensitive by default; -i ignores case.", "", "grep -i error app.log", "2026-12-18 ERROR disk almost full"),
+          s("Search a whole tree", "Try it", "grep -r TODO ~/projects searches every file under projects, printing filename:line for each match. Add -n for line numbers, -l for just the filenames.", "This is how developers find where a function is defined.", "grep -rn TODO projects/", "projects/app.py:42:# TODO add caching"),
+          s("Invert & count", "Concept", "-v inverts (lines NOT matching — great for filtering noise). -c counts matches. -w matches whole words only, so 'cat' won't match 'category'.", "", "grep -vc '^#' /etc/hosts", "4"),
+          s("Regex: patterns, not just words", "Deep dive", "grep speaks regular expressions: ^start, end$, [0-9]+ numbers, error|fail either word (with -E). A little regex turns grep into a superpower — and it works in sed, vim and every programming language too.", "grep -E 'error|warning|fail' log — one pass, three patterns."),
+        ],
+        quiz: { q: "What does grep -v do?", opts: ["Verbose output", "Shows lines that do NOT match", "Matches whole words", "Counts matches"], answer: 1, why: "-v inverts the match — perfect for filtering out noise." },
+      },
+      {
+        id: "pipes-redirection",
+        title: "Pipes & Redirection",
+        sub: "The Unix superpower: small tools chained together, output flowing like water.",
+        mins: 9, level: "Intermediate", center: "PIPE |",
+        nodes: ["stdout → file", "stdin ← file", "pipe | chain", "stderr 2>"],
+        learn: ["Redirect > and >>", "Pipes chain tools", "stdin/stdout/stderr", "tee & /dev/null"],
+        steps: [
+          s("Output to a file: >", "Try it", "ls > files.txt writes output into a file instead of the screen (overwriting). >> appends instead. This is how logs, reports and backups are born.", "Watch out: > truncates the file before the command even runs.", "echo 'hello linux' > greeting.txt && cat greeting.txt", "hello linux"),
+          s("Pipes: output becomes input", "Try it", "The | pipe feeds one command's output into the next: ps aux | grep nginx | wc -l counts nginx processes. Each tool does one job; the pipe composes them into exactly the tool you need.", "This composability is the core Unix philosophy.", "ls /usr/bin | wc -l", "1847"),
+          s("Three streams", "Deep dive", "Every program has stdin (input, 0), stdout (normal output, 1) and stderr (errors, 2). cmd > out.txt 2> err.txt separates them; cmd > all.txt 2>&1 merges them; cmd 2>/dev/null silences errors.", "/dev/null is the void: anything written there vanishes."),
+          s("tee: split the stream", "Recap", "tee writes to a file AND the screen: make 2>&1 | tee build.log lets you watch while saving. Combined with sort, uniq, cut, wc, head — you have a data-processing toolkit in every terminal.", "", "ls | sort | head -3", "bin\nboot\ndev"),
+        ],
+        quiz: { q: "What does cmd >> file.txt do?", opts: ["Overwrites file.txt", "Appends output to file.txt", "Reads file.txt as input", "Deletes file.txt"], answer: 1, why: "> overwrites, >> appends." },
+      },
+      {
+        id: "sed-awk",
+        title: "sed & awk: Transform Text",
+        sub: "Find-and-replace across files, slice columns, crunch logs — without opening an editor.",
+        mins: 9, level: "Intermediate", center: "SED/AWK",
+        nodes: ["sed s/old/new/", "sed -i in place", "awk columns $1", "awk patterns"],
+        learn: ["sed substitution", "Edit in place safely", "awk fields", "Log crunching"],
+        steps: [
+          s("sed: stream editor", "Try it", "sed 's/old/new/' file replaces the first 'old' per line; add g for all: s/old/new/g. It prints the result — the original file is untouched until you say so.", "", "echo 'I love Windows' | sed 's/Windows/Linux/'", "I love Linux"),
+          s("Edit in place: -i", "Watch out", "sed -i 's/8080/80/' config.txt rewrites the file itself. Powerful and irreversible — use sed -i.bak to keep a backup copy first. Test without -i, then commit.", "", "sed -i.bak 's/debug=false/debug=true/' app.conf", ""),
+          s("awk: column surgeon", "Try it", "awk splits lines into fields: awk '{print $1}' prints the first column. -F: sets the separator. df -h | awk '{print $5}' extracts disk usage percentages.", "", "awk -F: '{print $1}' /etc/passwd | head -3", "root\ndaemon\nbin"),
+          s("awk crunches logs", "Deep dive", "awk can filter, sum and count: awk '$9==404 {c++} END {print c}' access.log counts 404s in a web log. It's a full programming language hiding in a one-liner tool.", "Modern alternatives: jq for JSON, csvkit for CSV — same spirit."),
+        ],
+        quiz: { q: "What does sed -i.bak do?", opts: ["Ignores errors", "Edits in place, keeping a .bak backup", "Runs in background", "Backs up to cloud"], answer: 1, why: "-i edits the file; the .bak suffix saves the original." },
+      },
+      {
+        id: "editors",
+        title: "Editors: nano & vim",
+        sub: "Edit config files on any machine — nano for today, vim for forever.",
+        mins: 8, level: "Beginner", center: "EDITOR",
+        nodes: ["nano friendly", "vim modes", "vim survival keys", "VS Code & GUI"],
+        learn: ["nano basics", "vim modes explained", "Save & quit vim", "Choosing an editor"],
+        steps: [
+          s("nano: the friendly one", "Try it", "nano file.txt opens an editor with shortcuts printed at the bottom: Ctrl+O save, Ctrl+X exit, Ctrl+W search. Zero learning curve — perfect for quick config edits.", "^O in nano means Ctrl+O. The ^ is caret notation for Ctrl."),
+          s("vim: modes are the idea", "Concept", "vim has modes: Normal (move & command), Insert (type text, press i), Visual (select). Esc returns to Normal. It feels strange for a day, then editing becomes thought-speed — and vim exists on virtually every Linux machine ever.", "The joke 'how do I exit vim?' exists because modes confuse everyone at first."),
+          s("vim survival kit", "Try it", "i insert · Esc normal · :w save · :q quit · :wq both · :q! quit without saving · dd delete line · yy copy line · p paste · /word search · u undo. That set covers 90% of real use.", "", "vim notes.txt", "~  (press i to type, Esc then :wq to save & quit)"),
+          s("GUI & modern options", "Recap", "On a desktop, VS Code, GNOME Text Editor or Kate are lovely. On a server over SSH, it's nano or vim. Learn nano now, vim gradually — your future self on a broken server at 2am will thank you.", "Set EDITOR=nano (or vim) so git and other tools open your favourite."),
+        ],
+        quiz: { q: "How do you save and quit vim?", opts: ["Ctrl+S", "Esc, then :wq", "Ctrl+X", "Alt+F4"], answer: 1, why: "Esc to Normal mode, :wq writes and quits." },
+      },
+    ],
+  },
+  {
+    id: "permissions",
+    title: "Users, Groups & Permissions",
+    blurb: "Who can do what — the security model that protects every file.",
+    lessons: [
+      {
+        id: "users-groups",
+        title: "Users & Groups",
+        sub: "Every file has an owner, every process runs as someone. Meet the cast.",
+        mins: 7, level: "Beginner", center: "USERS",
+        nodes: ["root UID 0", "Your user", "Groups", "/etc/passwd"],
+        learn: ["UIDs & root", "Groups share access", "/etc/passwd & shadow", "id, whoami, groups"],
+        steps: [
+          s("Everyone has a number", "Concept", "Users are numbers (UIDs) with names attached. root is UID 0 — the superuser who can do anything. Normal users start at 1000. Names are for humans; the kernel checks numbers.", "", "id", "uid=1000(you) gid=1000(you) groups=1000(you),27(sudo)"),
+          s("Groups: shared access", "Concept", "Groups bundle users so files can be shared with a team, not one person. Being in the sudo group lets you administer; docker group controls containers; www-data runs web servers.", "", "groups", "you sudo docker"),
+          s("Where users live", "Deep dive", "/etc/passwd lists users (readable by all — no passwords inside, despite the name). Password hashes hide in /etc/shadow, readable only by root. /etc/group lists groups.", "The 'x' in passwd means 'password is in shadow'.", "grep you /etc/passwd", "you:x:1000:1000:You:/home/you:/bin/bash"),
+          s("Create & manage", "Try it", "sudo adduser priya creates a user with home folder and prompts. usermod -aG docker priya adds her to a group (-a = append, never forget it or you replace her groups). passwd changes passwords.", "userdel -r removes a user and their home — check twice."),
+        ],
+        quiz: { q: "What is root's UID?", opts: ["1", "1000", "0", "999"], answer: 2, why: "UID 0 is the superuser; the kernel treats it as all-powerful." },
+      },
+      {
+        id: "permission-bits",
+        title: "Permission Bits Decoded",
+        sub: "rwxr-xr-- — nine characters that decide who can read, write and run everything.",
+        mins: 8, level: "Beginner", center: "rwxr-xr--",
+        nodes: ["Owner rwx", "Group r-x", "Others r--", "755 / 644 numbers"],
+        learn: ["r, w, x meanings", "Owner/group/others", "Octal numbers", "Directory permissions"],
+        steps: [
+          s("Three audiences, three rights", "Concept", "Permissions come in triplets: owner, group, others. Each triplet grants read (r), write (w), execute (x) — or - for denied. rwxr-xr-- = owner full, group read+execute, others read only.", "", "ls -l script.sh", "-rwxr-xr-- 1 you you 120 Dec 18 script.sh"),
+          s("What x means where", "Deep dive", "On a file, x = can run it as a program. On a directory, x = can enter/traverse it, r = can list names, w = can create/delete files inside. A folder with --x lets you access known files but not list them.", "Deleting a file needs w on its folder, not on the file itself."),
+          s("Numbers: 4+2+1", "Concept", "Each triplet is a digit: r=4, w=2, x=1, added together. rwx=7, r-x=5, r--=4, rw-=6. So 755 = rwxr-xr-x (programs, folders), 644 = rw-r--r-- (normal files), 600 = private.", "755 and 644 cover most of life; 777 is almost always wrong."),
+          s("Special bits peek", "Recap", "Beyond the nine: setuid (run as owner — passwd uses it), setgid, and the sticky bit on /tmp (only owners delete their files). ls shows them as s/t in place of x.", "find / -perm -4000 lists setuid programs — a security audit classic."),
+        ],
+        quiz: { q: "What does chmod 644 give others?", opts: ["Read + write", "Read only", "Execute only", "Nothing"], answer: 1, why: "644 = rw-r--r-- : owner rw, group r, others r." },
+      },
+      {
+        id: "chmod-chown",
+        title: "chmod & chown in Practice",
+        sub: "Make scripts executable, lock down keys, fix ownership — safely.",
+        mins: 7, level: "Beginner", center: "CHMOD",
+        nodes: ["chmod +x", "chmod 600 keys", "chown user:group", "-R recursive ⚠"],
+        learn: ["Symbolic chmod", "Numeric chmod", "chown ownership", "Recursive caution"],
+        steps: [
+          s("Make it executable", "Try it", "chmod +x script.sh adds execute for everyone; chmod u+x only the owner. Symbolic form: who (u/g/o/a) + or - which right. chmod go-w file removes group/other write.", "", "chmod +x deploy.sh && ./deploy.sh", "Deploying... done"),
+          s("Lock down secrets", "Try it", "SSH keys and config secrets must be private: chmod 600 ~/.ssh/id_ed25519. SSH refuses keys that others can read — a guardrail you'll meet in the networking chapter.", "700 for ~/.ssh folder itself, 600 for the key inside."),
+          s("Change the owner", "Try it", "sudo chown priya notes.txt gives the file to priya; chown priya:devs sets group too. Only root can give files away — otherwise quotas and accountability break.", "", "sudo chown -R www-data:www-data /var/www/site", ""),
+          s("Recursive: powerful, dangerous", "Watch out", "chmod -R and chown -R apply to whole trees. One wrong path (chmod -R 777 /) can break a system beyond easy repair. Prefer targeted fixes; if you must recurse, double-check the path and use --preserve-root defaults.", "Never chmod 777 to 'fix' a permission error — find the real owner/right needed."),
+        ],
+        quiz: { q: "Correct permissions for an SSH private key?", opts: ["777", "644", "600", "755"], answer: 2, why: "600 = owner read/write only. SSH enforces this." },
+      },
+      {
+        id: "sudo-root",
+        title: "sudo & the Root Account",
+        sub: "Borrow superpowers for one command, with a paper trail.",
+        mins: 7, level: "Beginner", center: "SUDO",
+        nodes: ["sudo one command", "sudo -i shell", "/etc/sudoers", "Audit trail"],
+        learn: ["Why not root login", "sudo usage", "Who may sudo", "sudo safety"],
+        steps: [
+          s("Why sudo exists", "Concept", "Logging in as root means every typo is potentially fatal and nothing is attributable. sudo grants admin rights for a single command, asks your password, and logs who did what. Least privilege, with receipts.", "Ubuntu locks the root password entirely — sudo is the only door."),
+          s("Using sudo", "Try it", "sudo apt update runs one command as root. sudo -i opens a root shell (use sparingly, exit promptly). sudo -u www-data cmd runs as another user — handy for testing service accounts.", "", "sudo whoami", "root"),
+          s("Who may sudo?", "Deep dive", "/etc/sudoers (edited only via visudo, which syntax-checks) defines who can run what as whom. The sudo/admin group gets full rights. Fine-grained rules can allow just one command, e.g. restarting a service.", "A syntax error in sudoers can lock out admin access — hence visudo."),
+          s("sudo safety habits", "Watch out", "Read commands before sudo-ing them, especially pasted from the internet. sudo rm, sudo chmod -R and curl | sudo bash deserve a pause and a second read. Your password prompt is a speed bump — use it.", "curl example.com/script.sh | sh runs strangers' code. Download, read, then run."),
+        ],
+        quiz: { q: "Why edit sudoers with visudo?", opts: ["It's faster", "It syntax-checks before saving", "It encrypts the file", "Root requires it"], answer: 1, why: "visudo prevents a typo from locking everyone out of sudo." },
+      },
+    ],
+  },
+  {
+    id: "processes",
+    title: "Processes & Services",
+    blurb: "Programs in motion: watch them, signal them, keep them running.",
+    lessons: [
+      {
+        id: "ps-top",
+        title: "Processes: ps, top & htop",
+        sub: "Every running program is a process with an ID, a parent, and an appetite.",
+        mins: 8, level: "Intermediate", center: "PROCESS",
+        nodes: ["PID & parent", "ps snapshot", "top live view", "States R/S/Z"],
+        learn: ["PID & PPID", "ps aux decoded", "top/htop live", "Process states"],
+        steps: [
+          s("Programs become processes", "Concept", "Run a program and the kernel creates a process: memory, open files, a PID, and a parent that spawned it. pstree draws the family tree rooted at systemd (PID 1).", "", "pstree -p | head -5", "systemd(1)─┬─sshd(812)───bash(1042)───vim(1105)"),
+          s("ps: the snapshot", "Try it", "ps aux lists every process: user, PID, %CPU, %MEM, state, command. ps aux | grep nginx filters; ps -ef shows parent PIDs. It's a photograph — rerun for a new one.", "", "ps aux | head -3", "USER  PID %CPU %MEM STAT COMMAND\nroot    1  0.0  0.1  Ss   /sbin/init"),
+          s("top & htop: live dashboard", "Try it", "top refreshes every few seconds, sorted by CPU. htop is the friendlier, colour version with mouse support and tree view (F5). Press q to quit, k to kill, M to sort by memory.", "Load average 1.0 ≈ one core fully busy. Compare with nproc."),
+          s("Process states", "Deep dive", "R running, S sleeping (waiting), D uninterruptible (usually disk), Z zombie (finished, parent hasn't collected it), T stopped. Many D or Z processes hint at trouble.", "Zombies consume no CPU — they're entries awaiting cleanup."),
+        ],
+        quiz: { q: "What is a zombie process?", opts: ["A virus", "Finished process whose parent hasn't reaped it", "A process using 100% CPU", "A kernel thread"], answer: 1, why: "Zombies are dead; only their exit status remains until the parent collects it." },
+      },
+      {
+        id: "signals-kill",
+        title: "Signals & kill",
+        sub: "Ask nicely with TERM, force with KILL. How Linux talks to running programs.",
+        mins: 7, level: "Intermediate", center: "SIGNAL",
+        nodes: ["SIGTERM polite", "SIGKILL force", "SIGHUP reload", "killall / pkill"],
+        learn: ["What signals are", "TERM vs KILL", "Reload with HUP", "pkill patterns"],
+        steps: [
+          s("Signals are messages", "Concept", "kill doesn't just kill — it sends signals. SIGTERM (15) asks a program to shut down cleanly; SIGINT (2) is Ctrl+C; SIGHUP (1) often means 'reload your config'.", "", "kill -l | head -2", "1) SIGHUP  2) SIGINT  3) SIGQUIT  9) SIGKILL  15) SIGTERM"),
+          s("TERM first, KILL last", "Try it", "kill 1042 sends TERM: the app saves state and exits. kill -9 1042 sends SIGKILL — the kernel destroys it instantly, no cleanup, possible data loss. Always try TERM, wait, then escalate.", "If -9 doesn't work, the process is stuck in D state (disk) — investigate storage."),
+          s("Kill by name", "Try it", "pkill nginx signals all matching processes; killall firefox likewise. pkill -f matches the full command line. Preview with pgrep -a nginx to see exactly who will be signalled.", "", "pgrep -a nginx", "812 nginx: master process\n813 nginx: worker process"),
+          s("Reload without downtime", "Recap", "Many daemons reload config on SIGHUP or via systemctl reload — new settings, zero dropped connections. That's how web servers apply changes gracefully.", "kill -HUP $(cat /run/nginx.pid) is the classic manual reload."),
+        ],
+        quiz: { q: "Which signal cannot be caught or ignored?", opts: ["SIGTERM", "SIGHUP", "SIGKILL (9)", "SIGINT"], answer: 2, why: "SIGKILL is enforced by the kernel — instant, no cleanup." },
+      },
+      {
+        id: "jobs",
+        title: "Jobs: Background & Foreground",
+        sub: "Run things behind the scenes, bring them back, keep them alive after logout.",
+        mins: 7, level: "Intermediate", center: "JOBS",
+        nodes: ["cmd & background", "Ctrl+Z suspend", "fg / bg / jobs", "nohup & tmux"],
+        learn: ["& background", "Suspend & resume", "jobs list", "Survive logout"],
+        steps: [
+          s("The ampersand", "Try it", "sleep 60 & runs in the background and returns your prompt instantly, printing a job number and PID. Perfect for long downloads or servers while you keep working.", "", "python3 -m http.server 8000 &", "[1] 2210"),
+          s("Suspend & resume", "Try it", "Ctrl+Z freezes the foreground job. bg resumes it in the background; fg brings it back to the foreground. jobs lists everything your shell is juggling.", "", "jobs", "[1]+  Running   python3 -m http.server 8000 &"),
+          s("Surviving logout", "Deep dive", "Background jobs die when you log out (SIGHUP). nohup cmd & ignores that signal; disown detaches a running job. Better: tmux or screen — full terminal sessions that persist and reattach from anywhere.", "tmux new -s work … detach Ctrl+B d … tmux attach -t work. Life-changing over SSH."),
+          s("Waiting & chaining", "Recap", "wait pauses until background jobs finish — scripts use it to parallelise: run three downloads with &, then wait, then continue. Parallelism with two characters.", ""),
+        ],
+        quiz: { q: "What does Ctrl+Z do?", opts: ["Kills the job", "Suspends (freezes) the foreground job", "Backgrounds it running", "Clears the screen"], answer: 1, why: "Ctrl+Z suspends; bg resumes it in background, fg in foreground." },
+      },
+      {
+        id: "systemd",
+        title: "systemd Services",
+        sub: "Start, stop, enable, inspect — run servers the proper way.",
+        mins: 9, level: "Intermediate", center: "SYSTEMD",
+        nodes: ["systemctl start", "enable at boot", "status & logs", "Unit files"],
+        learn: ["systemctl verbs", "Enable vs start", "Reading status", "Write a unit"],
+        steps: [
+          s("Services are units", "Concept", "systemd manages units: services, timers, mounts, sockets. systemctl list-units shows them; each service has a unit file describing how to run it, as whom, and what to do on failure.", "", "systemctl list-units --type=service | head -5", "ssh.service  loaded active running OpenBSD Secure Shell"),
+          s("The daily verbs", "Try it", "sudo systemctl start nginx · stop · restart · reload · status nginx. Status shows state, PID, memory and the last log lines — your first stop when a service misbehaves.", "", "systemctl status ssh", "● ssh.service - OpenBSD Secure Shell server\n   Active: active (running)"),
+          s("Start now vs start at boot", "Concept", "start affects right now; enable creates the boot-time link. enable --now does both. A service can be enabled but stopped, or running but not enabled — classic confusion, now solved.", "", "sudo systemctl enable --now nginx", "Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service"),
+          s("Write your own unit", "Deep dive", "A unit file in /etc/systemd/system/myapp.service with [Unit], [Service] ExecStart=/usr/bin/myapp, Restart=on-failure, [Install] WantedBy=multi-user.target. Then daemon-reload, enable --now. Your script is now a proper service with logs and auto-restart.", "journalctl -u myapp -f follows its logs."),
+        ],
+        quiz: { q: "systemctl enable nginx does what?", opts: ["Starts it now", "Makes it start at boot", "Restarts it", "Shows logs"], answer: 1, why: "enable = boot-time; start = right now; --now does both." },
+      },
+    ],
+  },
+);
+
+CHAPTERS.push(
+  {
+    id: "packages",
+    title: "Packages & Software",
+    blurb: "Install anything safely from curated repositories — no sketchy downloads.",
+    lessons: [
+      {
+        id: "package-managers",
+        title: "Package Managers: apt, dnf, pacman",
+        sub: "One command installs software plus everything it needs. The app store, but better.",
+        mins: 8, level: "Beginner", center: "PACKAGES",
+        nodes: ["apt (Debian)", "dnf (Fedora)", "pacman (Arch)", "Dependencies"],
+        learn: ["Install & remove", "Update vs upgrade", "Dependencies solved", "Search packages"],
+        steps: [
+          s("Software from repositories", "Concept", "Your distro maintains repositories — curated, signed collections of software. The package manager downloads, verifies signatures, resolves dependencies and installs. No hunting .exe files on random websites.", "Signatures mean tampered packages are rejected automatically."),
+          s("The apt rhythm", "Try it", "sudo apt update refreshes the catalogue; sudo apt install htop installs; sudo apt remove htop uninstalls; apt search editor finds candidates. update ≠ upgrade: one refreshes lists, the other installs newer versions.", "", "sudo apt update && sudo apt install -y htop", "Setting up htop (3.3.0) ..."),
+          s("Same idea, other families", "Concept", "Fedora/RHEL: sudo dnf install htop. Arch: sudo pacman -S htop, pacman -Syu for full upgrade. openSUSE: zypper. Verbs differ; the mental model is identical.", "pacman -Syu before installing on Arch — partial upgrades break things."),
+          s("Dependencies: the magic", "Deep dive", "Install a video editor and it needs 40 libraries. The package manager builds the dependency graph, fetches everything in the right order, and tracks it all for clean removal (apt autoremove sweeps orphans).", "This solved 'DLL hell' decades before app stores existed."),
+        ],
+        quiz: { q: "What does apt update do?", opts: ["Installs updates", "Refreshes the package catalogue", "Updates the kernel only", "Reboots"], answer: 1, why: "update refreshes lists; upgrade installs the newer versions." },
+      },
+      {
+        id: "repos-ppas",
+        title: "Repositories & Trust",
+        sub: "Where software comes from, how it's verified, and adding new sources safely.",
+        mins: 7, level: "Intermediate", center: "REPOS",
+        nodes: ["Official repos", "Signing keys", "PPA / COPR", "Flatpak & Snap"],
+        learn: ["Repo structure", "GPG verification", "Third-party repos", "Sandboxed formats"],
+        steps: [
+          s("Anatomy of a repo", "Concept", "A repository is a web server with packages plus a signed index. /etc/apt/sources.list.d/ holds your configured sources. apt update downloads indexes; installs fetch .deb files and verify them against the index.", "", "cat /etc/apt/sources.list.d/ubuntu.sources", "Types: deb\nURIs: http://archive.ubuntu.com/ubuntu"),
+          s("Trust but verify", "Deep dive", "Indexes are signed with GPG keys your system trusts. A compromised mirror can't slip you malware — signatures won't match. This chain of trust is why repo software beats random downloads.", "Never add a key/repo from a tutorial you don't understand — it grants that source root-level install rights."),
+          s("Adding sources: PPA & friends", "Watch out", "Ubuntu PPAs and Fedora COPRs let developers publish newer versions. Useful, but each is a new trust decision. Prefer official repos; add third-party ones from the project's own site, and remove them when done.", ""),
+          s("Flatpak, Snap, AppImage", "Recap", "Universal formats bundle dependencies and sandbox apps: Flatpak (Flathub) is the community favourite, Snap is Canonical's, AppImage is a single portable file. Great for desktop apps; native packages remain best for system tools.", "flatpak install flathub org.mozilla.firefox — same everywhere."),
+        ],
+        quiz: { q: "Why are repository packages safer than random downloads?", opts: ["They're smaller", "They're signed and verified against a trusted index", "They install faster", "They need no root"], answer: 1, why: "GPG signatures + curated repos = a verified chain of trust." },
+      },
+      {
+        id: "compile-source",
+        title: "Building from Source",
+        sub: "When no package exists: download, configure, make, install — and keep it tidy.",
+        mins: 8, level: "Advanced", center: "BUILD",
+        nodes: ["./configure", "make compile", "make install", "/usr/local"],
+        learn: ["The classic trio", "Build dependencies", "Install prefixes", "When to compile"],
+        steps: [
+          s("The classic trio", "Try it", "./configure checks your system and generates Makefiles; make compiles (make -j$(nproc) uses all cores); sudo make install copies binaries into place. Three commands, forty years of tradition.", "", "./configure && make -j$(nproc) && sudo make install", "gcc -O2 -o mytool main.c ..."),
+          s("Build dependencies", "Concept", "Compiling needs compilers and -dev header packages: sudo apt install build-essential gets gcc/make; libraries come as libssl-dev etc. Configure errors usually name the missing piece.", "apt build-dep package installs everything needed to build that package."),
+          s("Keep it in /usr/local", "Deep dive", "Self-built software belongs in /usr/local (or ~/.local for per-user) so it never collides with distro packages. ./configure --prefix=$HOME/.local installs without sudo. Track what you install — make uninstall only works if the project supports it.", "checkinstall turns builds into proper .deb packages you can remove cleanly."),
+          s("When compiling makes sense", "Recap", "Newest version, custom features, learning how software is built, or no package exists. Otherwise prefer packages: security updates arrive automatically, removal is clean.", "Rust/Go projects: cargo install / go install — modern, tidy equivalents."),
+        ],
+        quiz: { q: "Where should self-compiled software usually go?", opts: ["/usr", "/etc", "/usr/local", "/bin"], answer: 2, why: "/usr/local is reserved for locally built software, separate from distro packages." },
+      },
+    ],
+  },
+  {
+    id: "networking",
+    title: "Networking",
+    blurb: "Addresses, names, ports, SSH — connect to anything, from anywhere.",
+    lessons: [
+      {
+        id: "ip-dns",
+        title: "IP Addresses & DNS",
+        sub: "How your machine gets an address and turns names into numbers.",
+        mins: 8, level: "Intermediate", center: "NETWORK",
+        nodes: ["IP address", "DHCP / gateway", "DNS lookup", "/etc/hosts"],
+        learn: ["IPv4 & IPv6", "Gateway & DHCP", "DNS resolution", "hosts file"],
+        steps: [
+          s("Your address on the network", "Try it", "ip addr shows interfaces and addresses: lo (loopback, 127.0.0.1 — yourself), eth0/wlan0 with your LAN address like 192.168.1.42. ip route shows the default gateway — your door to the internet.", "", "ip -brief addr", "lo    UNKNOWN 127.0.0.1/8\nwlan0 UP      192.168.1.42/24"),
+          s("DHCP: addresses on loan", "Concept", "Your router's DHCP server leases you an address, gateway and DNS servers automatically. Servers get static addresses instead — their address must never change. NAT lets many private addresses share one public IP.", "192.168.x.x, 10.x.x.x, 172.16–31.x.x are private ranges."),
+          s("DNS: names to numbers", "Try it", "You type example.com; DNS translates to an IP. dig example.com shows the lookup; nslookup and host are simpler cousins. Record types: A (IPv4), AAAA (IPv6), MX (mail), CNAME (alias), TXT (verification).", "", "dig +short example.com", "93.184.215.14"),
+          s("/etc/hosts: local overrides", "Deep dive", "Before asking DNS, the system checks /etc/hosts. Developers map dev.local to 127.0.0.1 here; blocklists map ad domains to 0.0.0.0. Simple, instant, and entirely under your control.", "resolvectl status shows which DNS servers you're using."),
+        ],
+        quiz: { q: "What does DNS do?", opts: ["Assigns IP addresses", "Translates names to IP addresses", "Encrypts traffic", "Routes packets"], answer: 1, why: "DNS is the phone book: name → IP. DHCP assigns addresses." },
+      },
+      {
+        id: "ping-curl",
+        title: "ping, curl & wget",
+        sub: "Is it reachable? What does it say? Download it. The network toolkit.",
+        mins: 7, level: "Beginner", center: "CURL",
+        nodes: ["ping reachability", "curl fetch APIs", "wget download", "Headers & status"],
+        learn: ["ping & latency", "curl essentials", "wget mirroring", "HTTP status codes"],
+        steps: [
+          s("ping: are you there?", "Try it", "ping example.com sends ICMP echoes and times replies — reachability plus latency in one. Ctrl+C stops and summarises. No reply doesn't always mean down; some hosts ignore ping.", "", "ping -c 3 example.com", "64 bytes from 93.184.215.14: time=21.4 ms"),
+          s("curl: the universal fetcher", "Try it", "curl https://example.com prints the page. curl -I shows headers only; -o file saves; -L follows redirects; -X POST -d 'data' talks to APIs. curl is how you debug anything HTTP.", "", "curl -I https://example.com", "HTTP/2 200\ncontent-type: text/html"),
+          s("wget: download & mirror", "Concept", "wget URL saves files; wget -c resumes interrupted downloads; wget -r mirrors a site section. Where curl is a scalpel for requests, wget is a truck for files.", ""),
+          s("Reading status codes", "Recap", "2xx success (200 OK), 3xx redirect (301/302), 4xx your fault (404 not found, 403 forbidden), 5xx server's fault (500, 502, 503). Half of web debugging is reading these three digits.", "curl -w '%{http_code}' prints just the code for scripts."),
+        ],
+        quiz: { q: "HTTP 404 means…", opts: ["Server crashed", "Redirect", "Not found (client-side issue)", "Forbidden by firewall"], answer: 2, why: "4xx = client error; 404 = the resource doesn't exist there." },
+      },
+      {
+        id: "ssh",
+        title: "SSH: Remote Control, Securely",
+        sub: "Log into any Linux machine on Earth, copy files, tunnel ports — encrypted.",
+        mins: 9, level: "Intermediate", center: "SSH",
+        nodes: ["ssh user@host", "Key pairs", "scp / rsync", "Tunnels & config"],
+        learn: ["Connect & fingerprint", "Key authentication", "Copy with scp/rsync", "~/.ssh/config"],
+        steps: [
+          s("Your first connection", "Try it", "ssh you@server.example.com asks for a password and drops you into a shell on that machine. First time, it shows the host fingerprint — verify it, then it's remembered in ~/.ssh/known_hosts.", "", "ssh you@192.168.1.50", "Welcome to Ubuntu 24.04 LTS\nyou@server:~$"),
+          s("Keys beat passwords", "Try it", "ssh-keygen -t ed25519 creates a key pair; ssh-copy-id user@host installs the public half. Now login is instant and far stronger than a password. Private key stays secret (chmod 600); public key can go anywhere.", "Disable password login after keys work: PasswordAuthentication no in sshd_config."),
+          s("Move files: scp & rsync", "Try it", "scp file.txt user@host:~/ copies over SSH. rsync -avz folder/ user@host:backup/ syncs only changes, resumes, preserves permissions — the backup tool of choice. Trailing slash matters: folder/ means contents.", "", "rsync -avz --progress projects/ you@server:backup/", "sending incremental file list\nnotes.txt  2.1K 100%"),
+          s("Config & tunnels", "Deep dive", "~/.ssh/config lets you define Host myserver with hostname, user, key and port — then ssh myserver just works. ssh -L 8080:localhost:80 host tunnels a remote port to your machine: view internal dashboards securely.", "Jump hosts: ssh -J bastion internal-server hops through a gateway."),
+        ],
+        quiz: { q: "Which key do you copy to the server?", opts: ["Private key", "Public key (.pub)", "Both", "Neither — passwords only"], answer: 1, why: "Public key goes on the server; the private key never leaves your machine." },
+      },
+      {
+        id: "ports-firewall",
+        title: "Ports & Firewalls",
+        sub: "Which services listen where, and how to lock the doors you don't use.",
+        mins: 8, level: "Intermediate", center: "FIREWALL",
+        nodes: ["Ports 22/80/443", "ss listening", "ufw rules", "Default deny"],
+        learn: ["Well-known ports", "See listeners with ss", "ufw basics", "Firewall mindset"],
+        steps: [
+          s("Ports are doors", "Concept", "An IP is the building; ports are doors. SSH 22, HTTP 80, HTTPS 443, DNS 53, Postgres 5432. A service 'listens' on its port; clients knock. 65,535 doors per address — most should stay shut.", ""),
+          s("Who's listening? ss", "Try it", "ss -tulpn lists listening TCP/UDP ports with process names. netstat is the older equivalent. Run it on any server and you'll know its exposed surface in seconds.", "", "sudo ss -tulpn | head -5", "tcp LISTEN 0 4096 0.0.0.0:22 users:((\"sshd\",pid=812))"),
+          s("ufw: friendly firewall", "Try it", "sudo ufw allow ssh · sudo ufw allow 443/tcp · sudo ufw enable. ufw status shows rules. Default policy: deny incoming, allow outgoing — then open only what you serve.", "Allow SSH before enabling ufw on a remote server, or you'll lock yourself out.", "sudo ufw status", "Status: active\n22/tcp ALLOW Anywhere\n443/tcp ALLOW Anywhere"),
+          s("Firewall mindset", "Recap", "Expose the minimum, prefer key-only SSH, consider fail2ban to ban brute-forcers, and remember cloud security groups are a second firewall layer. Defence in depth, always.", "nmap scans a host's open ports — use it on your own machines to audit."),
+        ],
+        quiz: { q: "Before enabling ufw on a remote server, you must…", opts: ["Reboot", "Allow SSH (port 22) first", "Disable SSH", "Open all ports"], answer: 1, why: "Otherwise the firewall blocks your own session — lockout." },
+      },
+    ],
+  },
+  {
+    id: "disks",
+    title: "Disks & Filesystems",
+    blurb: "Partitions, mounts, space — where your bytes actually live.",
+    lessons: [
+      {
+        id: "partitions",
+        title: "Disks & Partitions",
+        sub: "lsblk draws the map: disks, partitions, and what each is for.",
+        mins: 8, level: "Intermediate", center: "DISK",
+        nodes: ["lsblk map", "Partitions", "EFI / root / swap", "GPT vs MBR"],
+        learn: ["Block devices", "Partition layout", "Swap explained", "lsblk & fdisk"],
+        steps: [
+          s("Everything's a block device", "Concept", "Disks appear as /dev/sda, NVMe as /dev/nvme0n1. Partitions slice them: sda1, sda2, nvme0n1p1. lsblk draws the tree with sizes and mount points — start every disk investigation here.", "", "lsblk", "nvme0n1     476G\n├─nvme0n1p1   1G  /boot/efi\n└─nvme0n1p2 475G  /"),
+          s("A typical layout", "Concept", "EFI partition (bootloaders, FAT32), root / (system + files), optionally separate /home (reinstall without losing data), and swap. Servers often split /var so logs can't fill the root.", ""),
+          s("Swap: overflow memory", "Deep dive", "When RAM fills, swap (partition or file) holds idle pages. Slower than RAM by far, but prevents crashes. Hibernation stores RAM's contents in swap. Modern installs often use a swap file — flexible and easy to resize.", "free -h shows RAM and swap usage at a glance.", "free -h", "Mem: 15Gi  6.2Gi used  8.1Gi available\nSwap: 4.0Gi  0B used"),
+          s("Partition tools", "Watch out", "fdisk -l lists; parted and GParted (GUI) resize. Partition edits are surgery: back up, work from live USB when touching system disks, and never interrupt a resize.", "GPT is the modern partition table (UEFI); MBR is legacy BIOS-era."),
+        ],
+        quiz: { q: "What is swap for?", opts: ["Faster RAM", "Overflow space when RAM fills", "Bootloader storage", "File sharing"], answer: 1, why: "Swap holds memory pages when RAM is full — slower, but prevents OOM kills." },
+      },
+      {
+        id: "mount-fstab",
+        title: "Mounting & /etc/fstab",
+        sub: "Attach filesystems into the tree, automatically at boot.",
+        mins: 8, level: "Intermediate", center: "MOUNT",
+        nodes: ["mount attach", "Mount point", "UUID in fstab", "umount safely"],
+        learn: ["Mount concept", "Manual mount", "fstab & UUIDs", "Safe unmount"],
+        steps: [
+          s("Mounting grafts a filesystem", "Concept", "A partition becomes usable when mounted onto a directory (mount point). Mount /dev/sdb1 on /mnt/data and its files appear there. The directory's old contents hide until unmount.", "", "sudo mount /dev/sdb1 /mnt/data && ls /mnt/data", "photos  backups"),
+          s("See what's mounted", "Try it", "mount alone lists everything; df -h is the readable version; findmnt draws the tree. Desktops auto-mount USB drives under /media/you/.", "", "df -h /", "Filesystem  Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2 475G 180G 271G 40% /"),
+          s("/etc/fstab: mount at boot", "Deep dive", "fstab lines say what mounts where, with options. Use UUIDs (blkid shows them) — device names can shuffle between boots, UUIDs never change. Test with sudo mount -a before rebooting; a bad fstab can stall boot.", "", "grep -v '^#' /etc/fstab", "UUID=9f3a-…  /  ext4  defaults  0 1"),
+          s("Unmount before unplugging", "Watch out", "umount /mnt/data flushes writes and detaches. 'Target is busy' means a process is using it — lsof /mnt/data finds who. Yanking drives mid-write corrupts filesystems.", "sync forces pending writes to disk — the careful person's friend."),
+        ],
+        quiz: { q: "Why use UUIDs in fstab instead of /dev/sdb1?", opts: ["Shorter", "Device names can change between boots; UUIDs don't", "Faster mounting", "Required by ext4"], answer: 1, why: "Enumeration order isn't guaranteed; UUIDs are stable identity." },
+      },
+      {
+        id: "df-du-inodes",
+        title: "Space: df, du & Inodes",
+        sub: "Disk full? Find what's eating it — including the invisible culprit.",
+        mins: 7, level: "Intermediate", center: "SPACE",
+        nodes: ["df filesystems", "du folders", "ncdu explorer", "Inodes full"],
+        learn: ["df overview", "du drill-down", "ncdu interactive", "Inode exhaustion"],
+        steps: [
+          s("df: the big picture", "Try it", "df -h shows each filesystem's size, used, available, %. df -h / answers 'is root full?' instantly. 100% on / breaks logins and services — treat 90% as an alarm.", "", "df -h", "/dev/nvme0n1p2 475G 180G 271G 40% /"),
+          s("du: drill down", "Try it", "du -sh ~/Downloads sizes one folder; du -h --max-depth=1 ~ | sort -hr ranks your home's biggest children. Follow the biggest number down the tree to the culprit.", "", "du -sh ~/* | sort -hr | head -3", "42G  /home/you/videos\n8.1G /home/you/.cache"),
+          s("ncdu: explore visually", "Concept", "ncdu scans and lets you navigate sizes with arrow keys, deleting as you go. The fastest 'why is my disk full' tool ever made. duf is a prettier df; dust a prettier du.", ""),
+          s("Inodes: the invisible full", "Deep dive", "Each file needs an inode. Millions of tiny files can exhaust inodes while gigabytes remain free — df -i reveals it. Culprits: caches, mail spools, session files. Delete or archive the swarm.", "No space left' + df shows free space = check inodes."),
+        ],
+        quiz: { q: "df shows free space but writes fail with 'No space left'. Check…", opts: ["RAM", "Inodes with df -i", "CPU", "Network"], answer: 1, why: "Inode exhaustion mimics a full disk." },
+      },
+      {
+        id: "filesystems-lvm",
+        title: "Filesystems, LVM & RAID",
+        sub: "ext4, btrfs, xfs — and the layers that make storage flexible and resilient.",
+        mins: 9, level: "Advanced", center: "FS",
+        nodes: ["ext4 default", "btrfs snapshots", "LVM resize", "RAID redundancy"],
+        learn: ["Choosing a filesystem", "Journaling", "LVM layers", "RAID levels"],
+        steps: [
+          s("Pick your filesystem", "Concept", "ext4: the reliable default. xfs: huge files, enterprise. btrfs: snapshots, compression, checksums — roll back a bad update like time travel. FAT32/exFAT for USB sticks that visit Windows.", "Journaling (all three) means crash recovery in seconds, not hours of fsck."),
+          s("btrfs snapshots", "Deep dive", "Copy-on-write makes snapshots nearly free: snapshot before an upgrade, roll back if it breaks. Tools like Timeshift automate this. Subvolumes separate / and /home within one partition.", ""),
+          s("LVM: flexible volumes", "Concept", "LVM layers: physical volumes → volume group (pool) → logical volumes (flexible partitions). Resize, snapshot and span disks without repartitioning. Add a disk to the pool, grow /home live.", "", "sudo lvs", "LV   VG     Attr   LSize\nroot ubuntu -wi-ao 200G"),
+          s("RAID: survive disk death", "Recap", "RAID1 mirrors (2 disks, survive 1), RAID5/6 parity across many, RAID10 mirrors+stripes. RAID is uptime, not backup — deletion and ransomware replicate instantly. Backups remain non-negotiable.", "mdadm manages software RAID; ZFS combines FS+RAID+snapshots in one."),
+        ],
+        quiz: { q: "RAID protects against…", opts: ["Accidental deletion", "Disk hardware failure", "Ransomware", "Fire"], answer: 1, why: "RAID = redundancy against disk failure. Backups handle everything else." },
+      },
+    ],
+  },
+);
+
+CHAPTERS.push(
+  {
+    id: "scripting",
+    title: "Shell Scripting & Automation",
+    blurb: "Turn commands you repeat into programs that run themselves.",
+    lessons: [
+      {
+        id: "first-script",
+        title: "Your First Script",
+        sub: "Shebang, variables, arguments — automate the boring stuff.",
+        mins: 8, level: "Intermediate", center: "SCRIPT",
+        nodes: ["#!/bin/bash", "Variables $name", "Arguments $1 $@", "chmod +x run"],
+        learn: ["Shebang line", "Variables & quoting", "Positional arguments", "Exit codes"],
+        steps: [
+          s("A script is saved commands", "Try it", "Create backup.sh starting with #!/bin/bash (the shebang — tells the kernel which interpreter to use), then commands as you'd type them. chmod +x, then ./backup.sh runs it.", "", "cat backup.sh", "#!/bin/bash\necho \"Backing up $HOME\"\ntar -czf ~/backup-$(date +%F).tar.gz ~/projects"),
+          s("Variables hold values", "Try it", "name=\"You\" assigns; echo \"Hello $name\" expands. Quote variables (\"$name\") so spaces don't split them. $(command) captures output: today=$(date +%F).", "Single quotes prevent expansion: '$name' prints literally.", "today=$(date +%F); echo \"Today is $today\"", "Today is 2026-12-18"),
+          s("Arguments from the caller", "Concept", "$1, $2 are positional arguments; $@ is all of them; $# is the count; $0 the script name. ./greet.sh Priya → $1 is Priya. read -p 'Name? ' name asks interactively.", ""),
+          s("Fail loudly: set -euo pipefail", "Deep dive", "Professional scripts start with set -euo pipefail: exit on error, error on unset variables, pipes fail if any stage fails. Without it, a failed cd followed by rm can delete the wrong folder.", "shellcheck lints scripts and catches classic bugs — install it."),
+        ],
+        quiz: { q: "What does the shebang #!/bin/bash do?", opts: ["Comments the file", "Tells the kernel which interpreter runs the script", "Makes it executable", "Runs as root"], answer: 1, why: "The kernel reads the shebang to choose the interpreter." },
+      },
+      {
+        id: "conditionals-loops",
+        title: "Conditionals & Loops",
+        sub: "if, for, while, case — scripts that decide and repeat.",
+        mins: 9, level: "Intermediate", center: "LOGIC",
+        nodes: ["if [ test ]", "for loops", "while read", "case matching"],
+        learn: ["Test expressions", "for over files", "while loops", "case statements"],
+        steps: [
+          s("if: decide", "Try it", "if [ -f config.txt ]; then echo exists; else echo missing; fi. Tests: -f file, -d directory, -z empty string, -eq numeric equal, = string equal. Spaces inside [ ] are mandatory.", "", "if [ -d ~/projects ]; then echo 'projects ready'; fi", "projects ready"),
+          s("for: repeat over things", "Try it", "for f in *.log; do gzip \"$f\"; done compresses every log. for i in {1..5} counts. Quote \"$f\" — filenames with spaces are waiting to break unquoted scripts.", "", "for f in *.txt; do echo \"found: $f\"; done", "found: notes.txt\nfound: todo.txt"),
+          s("while: repeat until", "Concept", "while read -r line; do echo \"$line\"; done < file.txt processes line by line. while ! ping -c1 host; do sleep 5; done waits for a server to wake. Loops plus conditions = real automation.", ""),
+          s("case: match cleanly", "Recap", "case \"$1\" in start) …;; stop) …;; *) echo usage;; esac — the tidy way to build command-line tools with subcommands, like systemctl itself.", "Functions bundle reusable logic: backup() { tar …; } then call backup."),
+        ],
+        quiz: { q: "In bash, [ -d path ] tests whether path is…", opts: ["A file", "A directory", "Deleted", "Readable"], answer: 1, why: "-d directory, -f file, -e exists, -r readable." },
+      },
+      {
+        id: "cron-timers",
+        title: "Scheduling: cron & Timers",
+        sub: "Backups at 2am, reports on Mondays — set it and forget it.",
+        mins: 7, level: "Intermediate", center: "CRON",
+        nodes: ["crontab -e", "5 time fields", "systemd timers", "Logging output"],
+        learn: ["Cron syntax", "Edit your crontab", "Environment gotchas", "systemd timers"],
+        steps: [
+          s("Cron's five fields", "Concept", "minute hour day-of-month month day-of-week, then the command. 0 2 * * * = daily 2:00am. */15 * * * * = every 15 minutes. 0 9 * * 1 = Mondays 9am. Stars mean 'every'.", "crontab.guru translates expressions into English — bookmark it."),
+          s("Your personal crontab", "Try it", "crontab -e edits your schedule; crontab -l lists it. Each line is a job. System-wide jobs live in /etc/crontab and /etc/cron.d/.", "", "crontab -l", "0 2 * * * /home/you/scripts/backup.sh >> ~/backup.log 2>&1"),
+          s("Cron gotchas", "Watch out", "Cron runs with a minimal environment and PATH — use absolute paths everywhere. Output goes to local mail nobody reads, so redirect to a log file. Test the exact command in a clean shell first.", ""),
+          s("systemd timers: the modern way", "Recap", "Timers pair with services: OnCalendar=daily, Persistent=true (catch up missed runs after downtime), logs in journalctl. More verbose than cron, far more observable. anacron covers laptops that sleep through schedules.", "systemctl list-timers shows what's scheduled and when it last ran."),
+        ],
+        quiz: { q: "Cron line '0 2 * * * cmd' runs…", opts: ["Every 2 hours", "Daily at 2:00am", "On the 2nd of each month", "Every minute"], answer: 1, why: "Minute 0, hour 2, every day/month/weekday." },
+      },
+      {
+        id: "text-toolkit",
+        title: "The Text Toolkit: sort, cut, uniq, wc",
+        sub: "Slice, sort, count and summarise data with one-liners.",
+        mins: 8, level: "Intermediate", center: "TOOLKIT",
+        nodes: ["sort order", "uniq dedupe", "cut columns", "wc count"],
+        learn: ["sort options", "uniq needs sort", "cut fields", "Composing pipelines"],
+        steps: [
+          s("sort: put it in order", "Try it", "sort names.txt alphabetical; sort -n numeric; sort -hr human sizes reversed (biggest first — pairs with du); sort -t: -k3 sorts passwd by UID.", "", "du -sh ~/* | sort -hr | head -2", "42G videos\n8.1G .cache"),
+          s("uniq: collapse duplicates", "Concept", "uniq removes adjacent duplicates — so sort first. sort access.log | uniq -c counts occurrences: the classic 'top talkers' pipeline ends with sort -nr | head.", "", "cut -d' ' -f1 access.log | sort | uniq -c | sort -nr | head -3", "  512 192.168.1.10\n  301 192.168.1.11"),
+          s("cut & tr: slice and swap", "Try it", "cut -d: -f1 /etc/passwd extracts usernames. tr 'a-z' 'A-Z' uppercases; tr -d '\\r' strips Windows line endings. Small, sharp, composable.", ""),
+          s("wc & head/tail in pipelines", "Recap", "wc -l counts lines, -w words, -c bytes. Combined: grep -c, sort, uniq, head — you can answer most 'how many / which biggest / top ten' questions about any text data in one line.", "jq does the same for JSON; Miller (mlr) for CSV."),
+        ],
+        quiz: { q: "Why sort before uniq?", opts: ["uniq is slow", "uniq only removes adjacent duplicates", "sort adds counts", "Required by POSIX"], answer: 1, why: "uniq compares neighbours; sorting groups duplicates together." },
+      },
+    ],
+  },
+  {
+    id: "admin",
+    title: "System Administration & Security",
+    blurb: "Logs, updates, backups, monitoring — keep systems healthy and safe.",
+    lessons: [
+      {
+        id: "logs-journal",
+        title: "Logs & journalctl",
+        sub: "When something breaks, the logs already know. Learn to interrogate them.",
+        mins: 8, level: "Intermediate", center: "LOGS",
+        nodes: ["/var/log files", "journalctl", "-u service -f", "Priority filters"],
+        learn: ["Where logs live", "journalctl queries", "Follow a service", "Time filters"],
+        steps: [
+          s("Logs live in /var/log", "Concept", "syslog (general), auth.log (logins & sudo), nginx/access.log, dpkg.log (package history). Rotated and compressed automatically by logrotate so they don't eat the disk.", "", "ls -lh /var/log | head -5", "-rw-r----- 1 syslog adm 2.1M Dec 18 syslog"),
+          s("journalctl: the unified journal", "Try it", "systemd collects every service's output into one journal. journalctl -u nginx shows one service; -f follows live; -b this boot; -p err errors only; --since '1 hour ago' time-travels.", "", "journalctl -u ssh --since today | tail -3", "Dec 18 14:02 sshd: Accepted publickey for you"),
+          s("Investigate like a pro", "Deep dive", "Service failed? systemctl status → journalctl -u service -n 50 → look for the first error, not the last. Boot problems: journalctl -b -1 (previous boot). Auth attacks: grep Failed /var/log/auth.log | wc -l.", "journalctl --disk-usage and vacuum: journalctl --vacuum-time=7d."),
+          s("Reading log lines", "Recap", "Timestamp, host, process[pid], message. Severity levels from emerg to debug. Most lines are routine; errors announce themselves with ERROR/failed/denied — grep -i for them.", ""),
+        ],
+        quiz: { q: "journalctl -u nginx -f does what?", opts: ["Deletes nginx logs", "Follows nginx's logs live", "Fixes nginx", "Shows file sizes"], answer: 1, why: "-u filters to a unit, -f follows new lines." },
+      },
+      {
+        id: "updates-hardening",
+        title: "Updates & Hardening",
+        sub: "Patch promptly, expose little, verify everything.",
+        mins: 8, level: "Intermediate", center: "SECURE",
+        nodes: ["Security updates", "Auto-updates", "Minimal surface", "Fail2ban / MFA"],
+        learn: ["Patch cadence", "Unattended upgrades", "Remove unused services", "SSH hardening"],
+        steps: [
+          s("Patching is security #1", "Try it", "Most breaches exploit known, patched holes. sudo apt update && sudo apt upgrade weekly at minimum; reboot when the kernel updates (check /var/run/reboot-required).", "", "apt list --upgradable 2>/dev/null | head -3", "openssl/noble-security 3.0.13 amd64 [upgradable]"),
+          s("Automate the boring safety", "Concept", "unattended-upgrades (Debian/Ubuntu) applies security patches automatically; dnf-automatic does the same on Fedora. Servers should never wait for a human to patch a critical CVE.", ""),
+          s("Shrink the surface", "Deep dive", "Every listening service is a door. ss -tulpn, disable what you don't use, firewall the rest. SSH: key-only auth, PermitRootLogin no, fail2ban to ban brute-forcers, non-standard port optional (security through obscurity, but cuts log noise).", "Lynis audits a system and lists hardening suggestions."),
+          s("Users & passwords", "Recap", "Unique accounts per human, sudo only for admins, strong unique passwords in a manager, MFA where possible. Audit with last (login history) and who (current sessions).", "last -n 5 shows recent logins — spot the unfamiliar."),
+        ],
+        quiz: { q: "Highest-impact security habit?", opts: ["Changing SSH port", "Applying security updates promptly", "Hiding the hostname", "Disabling logs"], answer: 1, why: "Known-vulnerability patching stops most real-world attacks." },
+      },
+      {
+        id: "backups",
+        title: "Backups That Actually Restore",
+        sub: "3-2-1 rule, rsync snapshots, and testing restores before you need them.",
+        mins: 8, level: "Intermediate", center: "BACKUP",
+        nodes: ["3-2-1 rule", "rsync snapshots", "tar archives", "Test restores"],
+        learn: ["3-2-1 strategy", "rsync backup", "Snapshot tools", "Restore testing"],
+        steps: [
+          s("The 3-2-1 rule", "Concept", "3 copies of data, on 2 different media, 1 off-site. Laptop + external drive + cloud satisfies it. RAID is not a copy; sync (Dropbox) is not backup — deletions sync too.", "Backup = versioned history you can rewind."),
+          s("rsync snapshots", "Try it", "rsync -a --delete ~/projects/ /mnt/backup/projects/ mirrors with permissions preserved. Add --link-dest for dated snapshots that share unchanged files via hard links — many restore points, little space.", "", "rsync -av --delete ~/projects/ backup@server:projects/", "sending incremental file list"),
+          s("Dedicated tools", "Concept", "restic and borg: encrypted, deduplicated, incremental backups to local disk, SFTP or cloud storage, with snapshots and pruning. Timeshift snapshots the system; Déjà Dup backs up home with a GUI.", "restic init, restic backup ~, restic snapshots — three commands to safety."),
+          s("Test the restore", "Watch out", "An untested backup is a hope, not a backup. Restore a file monthly; restore a whole folder quarterly. Automate with cron/systemd timers and alert on failure — silent backup failure is the classic tragedy.", "Time your restore. That's your real recovery time."),
+        ],
+        quiz: { q: "The 3-2-1 rule means…", opts: ["3 backups daily", "3 copies, 2 media, 1 off-site", "3 servers, 2 users, 1 admin", "Backup at 3, 2 and 1 o'clock"], answer: 1, why: "Copies × media × off-site protects against disk, theft and disaster." },
+      },
+      {
+        id: "monitoring",
+        title: "Monitoring & Performance",
+        sub: "CPU, memory, disk, network — find the bottleneck with evidence.",
+        mins: 9, level: "Advanced", center: "MONITOR",
+        nodes: ["uptime load", "vmstat / iostat", "free & pressure", "iotop / nethogs"],
+        learn: ["Load average", "Memory pressure", "Disk I/O wait", "USE method"],
+        steps: [
+          s("Load average decoded", "Try it", "uptime shows load over 1/5/15 minutes: runnable + waiting processes. Compare to nproc (cores). Load 8 on 4 cores = queueing; load 8 on 16 cores = half idle.", "", "uptime && nproc", "load average: 2.31, 1.87, 1.42\n8"),
+          s("Memory: free is misleading", "Deep dive", "free -h: focus on 'available', not 'free' — Linux uses spare RAM as cache and releases it on demand. Watch swap usage growing and the OOM killer in logs (dmesg | grep -i oom) for real pressure.", "Cache is not waste; it's speed you already paid for."),
+          s("Disk & network bottlenecks", "Try it", "iostat -x 1 shows disk utilisation and await; vmstat 1 summarises CPU/memory/IO. High %wa (I/O wait) in top means CPUs idle waiting on disk. iotop names the process hammering storage.", "", "vmstat 1 3", "r b  swpd free buff cache si so bi bo in cs us sy id wa"),
+          s("The USE method", "Recap", "For each resource check Utilisation, Saturation, Errors. It turns 'server slow' into a systematic hunt: CPU saturated? Memory swapping? Disk awaiting? Network dropping? Evidence first, tuning second.", "Prometheus + Grafana graph it all; sar keeps history."),
+        ],
+        quiz: { q: "Load average 8.0 on a 4-core machine means…", opts: ["Perfectly balanced", "Processes are queueing — overloaded", "8% CPU used", "Memory full"], answer: 1, why: "Load > cores means work waits for CPU." },
+      },
+    ],
+  },
+  {
+    id: "advanced",
+    title: "Advanced & Putting It Together",
+    blurb: "Kernel internals, containers, virtualisation, and the troubleshooting mindset.",
+    lessons: [
+      {
+        id: "kernel-internals",
+        title: "Kernel Internals: /proc, /sys, Modules",
+        sub: "Peek inside the kernel and tune it while it runs.",
+        mins: 9, level: "Advanced", center: "KERNEL",
+        nodes: ["/proc processes", "/sys devices", "Kernel modules", "sysctl tuning"],
+        learn: ["/proc magic files", "/sys device tree", "Loadable modules", "sysctl parameters"],
+        steps: [
+          s("/proc: processes as files", "Try it", "Each process gets /proc/<pid>/ with cmdline, status, fd/ (open files), maps (memory). /proc/cpuinfo, /proc/meminfo, /proc/loadavg report the whole system. Files of size 0 that contain everything — generated on read.", "", "cat /proc/loadavg && ls /proc/$$/fd | wc -l", "0.42 0.35 0.28 1/512 2210"),
+          s("/sys: the device tree", "Deep dive", "/sys exposes devices, drivers and power controls: brightness, CPU frequency governors, battery. udev watches it to create /dev nodes and react to hotplug events.", "echo powersave > /sys/.../scaling_governor — tuning by writing files."),
+          s("Modules: loadable drivers", "Try it", "lsmod lists loaded kernel modules; modinfo describes one; sudo modprobe name loads, modprobe -r unloads. Drivers ship as modules so the core kernel stays lean; DKMS rebuilds out-of-tree ones on kernel updates.", "", "lsmod | head -4", "Module  Size  Used by\nsnd_hda_intel 61440 1"),
+          s("sysctl: tune at runtime", "Recap", "sysctl net.ipv4.ip_forward=1 enables routing; vm.swappiness controls swap eagerness. Persist in /etc/sysctl.d/. Hundreds of knobs — change one at a time, measure, document.", "sysctl -a dumps every knob. Grep it, don't read it."),
+        ],
+        quiz: { q: "Files in /proc have size 0 but contain data because…", opts: ["They're compressed", "The kernel generates content on read", "They're corrupted", "They're symlinks"], answer: 1, why: "/proc is a virtual filesystem — content is synthesised when read." },
+      },
+      {
+        id: "containers",
+        title: "Containers: Docker & Podman",
+        sub: "Apps in isolated boxes sharing one kernel — how modern software ships.",
+        mins: 10, level: "Advanced", center: "CONTAINER",
+        nodes: ["Images", "Containers", "Volumes", "Dockerfile"],
+        learn: ["Container vs VM", "Run & manage", "Images & layers", "Volumes & ports"],
+        steps: [
+          s("Boxes, not machines", "Concept", "A container packages an app with its libraries, isolated by kernel namespaces (own process/network/mount view) and cgroups (CPU/memory limits). It shares the host kernel, so it starts in milliseconds, not minutes like a VM.", "Namespaces = what you can see. cgroups = what you can use."),
+          s("Run your first container", "Try it", "docker run -d -p 8080:80 nginx starts a web server; docker ps lists it; docker logs shows output; docker exec -it <id> sh opens a shell inside; docker stop ends it. Podman is the daemonless, rootless alternative with identical commands.", "", "docker run -d -p 8080:80 --name web nginx && curl -I localhost:8080", "HTTP/1.1 200 OK"),
+          s("Images & Dockerfiles", "Deep dive", "An image is layered filesystem snapshots; a Dockerfile is the recipe: FROM python:3.12, COPY app, RUN pip install, CMD. Layers cache, so rebuilds are fast. Registries (Docker Hub, GHCR) distribute images like package repos.", "Pin versions (nginx:1.27) — 'latest' is a moving target."),
+          s("Volumes & networking", "Recap", "Containers are disposable; data lives in volumes (-v data:/var/lib/db) that outlive them. Compose files declare multi-container apps (web + db + cache) in YAML: docker compose up. This is the backbone of modern deployment.", "Never store precious data only inside a container's writable layer."),
+        ],
+        quiz: { q: "Containers differ from VMs because they…", opts: ["Run Windows", "Share the host kernel", "Need no images", "Use more RAM"], answer: 1, why: "Shared kernel + namespaces/cgroups = fast, light isolation." },
+      },
+      {
+        id: "virtualization",
+        title: "Virtualisation & KVM",
+        sub: "Whole computers inside your computer, powered by the kernel itself.",
+        mins: 8, level: "Advanced", center: "VM",
+        nodes: ["KVM in kernel", "QEMU emulation", "libvirt / virt-manager", "Cloud = VMs"],
+        learn: ["Hypervisors", "KVM + QEMU", "Manage VMs", "VM vs container"],
+        steps: [
+          s("The kernel is a hypervisor", "Concept", "KVM turns Linux into a type-1 hypervisor: VMs run with near-native speed using CPU virtualisation extensions (VT-x/AMD-V). QEMU provides virtual hardware; together they power most of the world's cloud.", "Check support: grep -c vmx /proc/cpuinfo (Intel) or svm (AMD)."),
+          s("Create a VM", "Try it", "virt-manager (GUI) or virsh (CLI) via libvirt: define CPU/RAM/disk, attach an ISO, install any OS. Snapshots freeze state; clones copy machines. Perfect for testing distros and dangerous experiments.", "", "virsh list --all", "Id  Name      State\n-   ubuntu    shut off"),
+          s("VM or container?", "Concept", "VM: full OS isolation, any kernel, heavier. Container: shared kernel, milliseconds, denser. Clouds run containers inside VMs to get both. Choose by isolation need, not fashion.", ""),
+          s("Where this leads", "Recap", "Proxmox turns a spare PC into a home-lab hypervisor. OpenStack and every public cloud are KVM at planetary scale. The skills from this course — systemd, networking, storage — are exactly what runs it all.", ""),
+        ],
+        quiz: { q: "KVM is…", opts: ["A container runtime", "Linux kernel's built-in hypervisor", "A text editor", "A firewall"], answer: 1, why: "KVM + QEMU = full virtualisation with near-native speed." },
+      },
+      {
+        id: "troubleshooting",
+        title: "Troubleshooting Playbook",
+        sub: "A calm, repeatable method for when things break at the worst moment.",
+        mins: 9, level: "Advanced", center: "DEBUG",
+        nodes: ["Reproduce", "Check logs", "Isolate layer", "Change one thing"],
+        learn: ["The method", "Layer isolation", "Golden commands", "Document fixes"],
+        steps: [
+          s("The method", "Concept", "1) Reproduce it. 2) Read the exact error. 3) Check what changed recently. 4) Logs before guesses. 5) Change one thing at a time. 6) Verify the fix. 7) Write it down. Panic is not a step.", "'What changed?' solves half of all incidents."),
+          s("Isolate the layer", "Deep dive", "Network: ping IP → ping name (DNS?) → curl port. Service: systemctl status → journalctl -u → ss -tulpn (listening?) → config test (nginx -t). Disk: df -h → df -i → du. Work outside-in, prove each layer.", "It works on localhost but not remotely = firewall or bind address, almost every time."),
+          s("Golden commands", "Try it", "systemctl --failed · journalctl -p err -b · dmesg | tail · df -h · free -h · ss -tulpn · ip a · namei -l path (permission chain). Ten commands diagnose 90% of Linux problems.", "", "systemctl --failed && journalctl -p err -b --no-pager | tail -5", "0 loaded units listed."),
+          s("You are now dangerous (in a good way)", "Recap", "You've covered Linux A–Z: kernel to containers, terminal to troubleshooting. Next: run a home server, contribute to open source, chase RHCSA/LFCS certification, or automate something you hate doing manually. The terminal is yours.", "Keep a lab notebook of commands that saved you. Future you says thanks."),
+        ],
+        quiz: { q: "First step when a service breaks?", opts: ["Reinstall it", "Check status and logs; ask what changed", "Reboot immediately", "chmod 777 everything"], answer: 1, why: "Evidence first: status, logs, recent changes — then act." },
+      },
+    ],
+  },
+);
+
+const ALL_LESSONS =
+  CHAPTERS.flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c.title, chapterId: c.id, index: 0 })));
+ALL_LESSONS.forEach((l, i) => { l.index = i; });
+
+const CHEATSHEET = [
+  { group: "Navigate", rows: [["pwd", "Where am I"], ["ls -lah", "List all, long, human sizes"], ["cd .. / cd - / cd ~", "Up / back / home"], ["tree -L 2", "Visual folder map"]] },
+  { group: "Files", rows: [["touch f · mkdir -p a/b", "Create file / nested folders"], ["cp -r a b · mv a b", "Copy tree / move-rename"], ["rm -i f · rm -rf dir", "Delete (careful!)"], ["find . -name '*.log'", "Find by name"], ["tar -czf a.tgz dir/", "Archive + compress"], ["tar -xzf a.tgz", "Extract archive"]] },
+  { group: "Text", rows: [["cat · less · head · tail -f", "Read files"], ["grep -rn pattern dir/", "Search recursively"], ["sed 's/old/new/g' f", "Find & replace"], ["awk '{print $1}' f", "First column"], ["sort | uniq -c | sort -nr", "Count & rank"]] },
+  { group: "Permissions", rows: [["chmod +x script.sh", "Make executable"], ["chmod 600 key · 755 dir", "Private / public"], ["chown user:group file", "Change owner"], ["sudo command", "Run as root once"]] },
+  { group: "Processes", rows: [["ps aux · top · htop", "See processes"], ["kill PID · kill -9 PID", "TERM, then force"], ["cmd & · jobs · fg", "Background control"], ["systemctl status svc", "Service state"]] },
+  { group: "Network", rows: [["ip a · ip route", "Addresses & gateway"], ["ping host · dig name", "Reachability & DNS"], ["curl -I url · wget url", "Fetch / download"], ["ssh user@host", "Remote login"], ["ss -tulpn", "Listening ports"]] },
+  { group: "System", rows: [["df -h · du -sh * · free -h", "Disk & memory"], ["journalctl -u svc -f", "Follow service logs"], ["lsblk · mount · umount", "Disks"], ["uptime · dmesg | tail", "Load & kernel log"]] },
+];
+
+</script>
+<script>
+"use strict";
+/* Linux Visualized A-Z — public edition. Progress lives in each visitor's browser. */
+var $ = function (sel, root) { return (root || document).querySelector(sel); };
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+var ICONS = {
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>',
+  menu: '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>',
+  x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  checkCircle: '<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14 9 11"/>',
+  circle: '<circle cx="12" cy="12" r="9"/>',
+  chevD: '<polyline points="6 9 12 15 18 9"/>',
+  chevR: '<polyline points="9 18 15 12 9 6"/>',
+  chevL: '<polyline points="15 18 9 12 15 6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+  spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
+  grad: '<path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><line x1="22" y1="9" x2="22" y2="14"/>',
+  term: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+  rotate: '<polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/>'
+};
+function icon(name, size) {
+  size = size || 16;
+  return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+}
+
+/* ---------- progress (per-visitor, this browser only) ---------- */
+var STORE_KEY = "linux-visualized-a-z-progress-v1";
+var store = { lessons: {}, challenges: {}, lastLesson: null, lastMode: null };
+try {
+  var raw = window.localStorage.getItem(STORE_KEY);
+  if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === "object") store = Object.assign(store, parsed); }
+} catch (e) { /* private mode: keep in-memory */ }
+function persist() {
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+function lessonRec(id) { return store.lessons[id] || {}; }
+function saveLesson(id, patch) {
+  store.lessons[id] = Object.assign({}, store.lessons[id], patch);
+  persist();
+}
+function completedSet() {
+  var s = new Set();
+  ALL_LESSONS.forEach(function (l) { if (lessonRec(l.id).completed) s.add(l.id); });
+  return s;
+}
+function quizSet() {
+  var s = new Set();
+  ALL_LESSONS.forEach(function (l) { if (lessonRec(l.id).quizCorrect) s.add(l.id); });
+  return s;
+}
+
+/* ---------- state ---------- */
+var state = {
+  mode: "tutorials",
+  lessonId: (store.lastLesson && ALL_LESSONS.some(function (l) { return l.id === store.lastLesson; })) ? store.lastLesson : ALL_LESSONS[0].id,
+  step: 0,
+  openChapters: new Set(),
+  quizPick: null,
+  exerciseChapter: "all",
+  exercisePicks: {},
+  refSearch: "",
+  confirmReset: false
+};
+(function initStep() {
+  var rec = lessonRec(state.lessonId);
+  var lesson = ALL_LESSONS.find(function (l) { return l.id === state.lessonId; });
+  state.step = (rec && !rec.completed && typeof rec.step === "number") ? Math.min(rec.step, lesson.steps.length) : 0;
+  state.openChapters.add(lesson.chapterId);
+  CHAPTERS.forEach(function (c) { if (c.lessons.some(function (l) { return lessonRec(l.id).completed; })) state.openChapters.add(c.id); });
+})();
+
+function lesson() { return ALL_LESSONS.find(function (l) { return l.id === state.lessonId; }) || ALL_LESSONS[0]; }
+
+function setHash() {
+  var h = state.mode === "tutorials"
+    ? "#/" + state.lessonId + "/" + (state.step + 1)
+    : "#/" + state.mode;
+  try { history.replaceState(null, "", h); } catch (e) {}
+}
+function readHash() {
+  var m = /^#\/([a-z0-9-]+)(?:\/(\d+))?$/.exec(window.location.hash || "");
+  if (!m) return false;
+  if (["playground", "exercises", "reference"].indexOf(m[1]) >= 0) { state.mode = m[1]; return true; }
+  var target = ALL_LESSONS.find(function (l) { return l.id === m[1]; });
+  if (!target) return false;
+  state.mode = "tutorials";
+  state.lessonId = target.id;
+  state.step = m[2] ? Math.max(0, Math.min(parseInt(m[2], 10) - 1, target.steps.length)) : 0;
+  state.openChapters.add(target.chapterId);
+  return true;
+}
+
+/* ---------- diagram (isometric plate, animated) ---------- */
+function diagramSVG(lsn, step) {
+  var active = step % 4;
+  var pos = [{ x: 118, y: 92 }, { x: 482, y: 92 }, { x: 118, y: 300 }, { x: 482, y: 300 }];
+  var fills = ["#F3C6A5", "#F6DFA7", "#C9D8BE", "#D8E2EC"];
+  var cx = 300, cy = 196, out = "";
+  out += '<svg viewBox="0 0 600 400" role="img" aria-label="Diagram for ' + esc(lsn.title) + ": " + esc(lsn.nodes.join(", ")) + " around " + esc(lsn.center) + '">';
+  out += '<defs><pattern id="grid" width="28" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)"><path d="M28 0H0V16" fill="none" stroke="var(--border)" stroke-width="0.7" opacity="0.55"/></pattern></defs>';
+  out += '<rect x="0" y="0" width="600" height="400" fill="url(#grid)" rx="16"/>';
+  pos.forEach(function (p, i) {
+    var on = i === active;
+    out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="' + (on ? "#D97742" : "#CBB79E") + '" stroke-width="' + (on ? 3.5 : 2) + '" stroke-linecap="round"' + (on ? ' stroke-dasharray="7 6" class="flow-line"' : "") + "/>";
+    if (on) out += '<circle r="5" fill="#C25E3A" stroke="#FFF6EA" stroke-width="2"><animateMotion dur="1.6s" repeatCount="indefinite" path="M' + cx + "," + cy + " L" + p.x + "," + p.y + '"/></circle>';
+  });
+  lsn.nodes.forEach(function (node, i) {
+    var p = pos[i], on = i === active, w = 168, h = 74, lift = on ? -8 : 0;
+    var label = node.length > 24 ? node.slice(0, 23) + "…" : node;
+    out += '<g style="transition:transform .5s ease" transform="translate(0 ' + lift + ')">';
+    out += '<path d="M' + (p.x - w / 2) + "," + (p.y + 14) + " L" + p.x + "," + (p.y + h / 2 + 14) + " L" + (p.x + w / 2) + "," + (p.y + 14) + " L" + (p.x + w / 2) + "," + p.y + " L" + p.x + "," + (p.y + h / 2) + " L" + (p.x - w / 2) + "," + p.y + ' Z" fill="#E7D3B8" stroke="#8A6D4F" stroke-width="1.2"/>';
+    out += '<path d="M' + p.x + "," + (p.y - h / 2) + " L" + (p.x + w / 2) + "," + p.y + " L" + p.x + "," + (p.y + h / 2) + " L" + (p.x - w / 2) + "," + p.y + ' Z" fill="' + (on ? fills[i] : "#FFF6EA") + '" stroke="' + (on ? "#C25E3A" : "#8A6D4F") + '" stroke-width="' + (on ? 2.4 : 1.2) + '" style="transition:fill .4s ease"/>';
+    out += '<g transform="translate(' + p.x + " " + (p.y - 16) + ')">'
+      + '<path d="M-26,0 L0,-13 L26,0 L0,13 Z" fill="' + (on ? "#C25E3A" : "#D9C4A5") + '" stroke="#8A6D4F"/>'
+      + '<path d="M-26,0 L0,13 L0,24 L-26,11 Z" fill="' + (on ? "#A34E2F" : "#C4AB87") + '" stroke="#8A6D4F"/>'
+      + '<path d="M26,0 L0,13 L0,24 L26,11 Z" fill="' + (on ? "#D97742" : "#E2CFA9") + '" stroke="#8A6D4F"/></g>';
+    out += '<text x="' + p.x + '" y="' + (p.y + 30) + '" text-anchor="middle" font-size="13.5" font-weight="' + (on ? 800 : 600) + '" fill="#3D2C1E">' + esc(label) + "</text>";
+    out += '<circle cx="' + (p.x - w / 2 + 16) + '" cy="' + (p.y - 4) + '" r="9" fill="' + (on ? "#C25E3A" : "#EADBC8") + '" stroke="#8A6D4F"/>';
+    out += '<text x="' + (p.x - w / 2 + 16) + '" y="' + p.y + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + (on ? "#FFF6EA" : "#8A6D4F") + '">' + (i + 1) + "</text>";
+    out += "</g>";
+  });
+  out += '<g class="centre-bob">'
+    + '<path d="M' + (cx - 92) + "," + (cy + 26) + " L" + cx + "," + (cy + 72) + " L" + (cx + 92) + "," + (cy + 26) + " L" + (cx + 92) + "," + (cy + 6) + " L" + cx + "," + (cy + 52) + " L" + (cx - 92) + "," + (cy + 6) + ' Z" fill="#C25E3A" stroke="#8A4A2B" stroke-width="1.4"/>'
+    + '<path d="M' + cx + "," + (cy - 52) + " L" + (cx + 92) + "," + (cy + 6) + " L" + cx + "," + (cy + 52) + " L" + (cx - 92) + "," + (cy + 6) + ' Z" fill="#FFF9F0" stroke="#8A4A2B" stroke-width="1.6"/>'
+    + '<text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-size="' + (lsn.center.length > 9 ? 21 : 27) + '" font-weight="900" letter-spacing="1" fill="#1E2A3A">' + esc(lsn.center) + "</text>"
+    + '<g transform="translate(' + cx + " " + (cy - 30) + ')"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#1E2A3A"/>'
+    + '<text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#8FE3B0" font-family="monospace">&gt;_</text></g></g>';
+  out += "</svg>";
+  return out;
+}
+
+/* ---------- chrome: header nav, progress pill, sidebar ---------- */
+var MODES = [
+  ["tutorials", "Tutorials", "book"],
+  ["playground", "Playground", "play"],
+  ["exercises", "Exercises", "list"],
+  ["reference", "Reference", "layers"]
+];
+function renderChrome() {
+  $("#modeNav").innerHTML = MODES.map(function (m) {
+    return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (state.mode === m[0]) + '">' + icon(m[2], 14) + "<span>" + m[1] + "</span></button>";
+  }).join("");
+  var done = completedSet().size;
+  var pct = Math.round((done / ALL_LESSONS.length) * 100);
+  $("#progressPill").innerHTML = '<span class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><i style="width:' + pct + '%"></i></span><span>' + done + "/" + ALL_LESSONS.length + "</span>";
+  var nav = sidebarHTML();
+  $("#sideNav").innerHTML = nav;
+  $("#drawerNav").innerHTML = nav;
+}
+function sidebarHTML() {
+  var completed = completedSet(), quiz = quizSet();
+  var challengesDone = CHALLENGES.filter(function (c) { return store.challenges[c.id]; }).length;
+  var pct = Math.round((completed.size / ALL_LESSONS.length) * 100);
+  var h = '<nav class="coursenav" aria-label="Course lessons">';
+  h += '<div class="head"><b>' + icon("book", 16) + " Course</b><span>" + ALL_LESSONS.length + " lessons · " + CHAPTERS.length + " chapters</span></div>";
+  h += '<div class="chapters">';
+  CHAPTERS.forEach(function (ch, ci) {
+    var doneCount = ch.lessons.filter(function (l) { return completed.has(l.id); }).length;
+    var open = state.openChapters.has(ch.id);
+    h += '<div class="chapter"><button type="button" data-chapter="' + ch.id + '" aria-expanded="' + open + '">'
+      + icon(open ? "chevD" : "chevR", 14)
+      + '<span class="t">' + String(ci + 1).padStart(2, "0") + ". " + esc(ch.title) + '</span><span class="n">' + doneCount + "/" + ch.lessons.length + "</span></button>";
+    if (open) {
+      h += "<ul>" + ch.lessons.map(function (l) {
+        var isDone = completed.has(l.id);
+        return '<li><button type="button" data-lesson="' + l.id + '"' + (l.id === state.lessonId && state.mode === "tutorials" ? ' aria-current="true"' : "") + ">"
+          + '<span class="st' + (isDone ? " done" : "") + '">' + icon(isDone ? "checkCircle" : "circle", 15) + "</span><span>" + esc(l.title) + "</span></button></li>";
+      }).join("") + "</ul>";
+    }
+    h += "</div>";
+  });
+  h += "</div>";
+  h += '<div class="progresscard"><div class="row"><span>Your progress</span><span>' + completed.size + " / " + ALL_LESSONS.length + "</span></div>"
+    + '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><i style="width:' + pct + '%"></i></div>'
+    + "<p>" + icon("trophy", 13) + " " + quiz.size + (quiz.size === 1 ? " quiz" : " quizzes") + " mastered · " + challengesDone + "/" + CHALLENGES.length + " terminal challenges</p>";
+  if (state.confirmReset) {
+    h += '<div class="confirmrow"><button type="button" class="danger" data-reset="yes">Yes, reset all</button><button type="button" class="keep" data-reset="no">Keep progress</button></div>';
+  } else {
+    h += '<button type="button" class="resetbtn" data-reset="ask">' + icon("rotate", 12) + " Reset progress</button>";
+  }
+  h += "</div></nav>";
+  return h;
+}
+
+/* ---------- lesson view ---------- */
+function quizHTML(lsn, pick, context) {
+  var revealed = pick !== null && pick !== undefined;
+  var h = '<div class="opts">';
+  lsn.quiz.opts.forEach(function (opt, i) {
+    var correct = i === lsn.quiz.answer;
+    var cls = revealed && correct ? "correct" : revealed && pick === i ? "wrong" : "";
+    h += '<button type="button" class="' + cls + '" data-quiz="' + context + ":" + lsn.id + ":" + i + '"' + (revealed ? " disabled" : "") + ">"
+      + '<span class="letter">' + String.fromCharCode(65 + i) + "</span>" + esc(opt)
+      + (revealed && correct ? '<span class="mark">' + icon("check", 16) + "</span>" : "")
+      + (revealed && pick === i && !correct ? '<span class="mark">' + icon("x", 16) + "</span>" : "")
+      + "</button>";
+  });
+  h += "</div>";
+  if (revealed) {
+    h += '<div class="why step-in" role="status"><p><strong>' + (pick === lsn.quiz.answer ? "Correct — nicely done." : "Not quite — here’s why:") + "</strong></p><p>" + esc(lsn.quiz.why) + "</p></div>";
+  }
+  return h;
+}
+
+function renderLesson() {
+  var lsn = lesson();
+  var completed = completedSet();
+  var totalSteps = lsn.steps.length + 1;
+  var isQuiz = state.step >= lsn.steps.length;
+  var cur = lsn.steps[Math.min(state.step, lsn.steps.length - 1)];
+  var doneCount = completed.size;
+  var h = "";
+
+  if (lsn.index === 0 && state.step === 0 && doneCount === 0) {
+    var totalMins = ALL_LESSONS.reduce(function (a, l) { return a + l.mins; }, 0);
+    h += '<section class="homestrip"><div><h2>Learn Linux, visually — completely A to Z</h2>'
+      + "<p>Short animated lessons in the style of OS Visualized, from your very first command to containers and troubleshooting. No sign-up: just start, and your progress saves in your browser.</p></div>"
+      + '<div class="stats"><div class="stat"><b>' + ALL_LESSONS.length + '</b><span>Lessons</span></div>'
+      + '<div class="stat"><b>' + CHAPTERS.length + '</b><span>Chapters</span></div>'
+      + '<div class="stat"><b>' + Math.round(totalMins / 60) + 'h</b><span>Of lessons</span></div></div></section>';
+  }
+
+  h += '<div class="lesson-grid"><section>';
+  h += '<div class="lesson-head"><div><h1>' + esc(lsn.title) + '</h1><p class="sub">' + esc(lsn.sub) + "</p></div>"
+    + '<div class="badges"><span class="pill outline">Lesson ' + (lsn.index + 1) + " of " + ALL_LESSONS.length + '</span>'
+    + '<span class="pill peach">' + esc(lsn.chapter) + "</span>"
+    + '<span class="meta"><span class="pill">' + esc(lsn.level) + "</span><span>" + icon("clock", 12) + " " + lsn.mins + " min</span>"
+    + (completed.has(lsn.id) ? '<span class="done">' + icon("check", 13) + " Done</span>" : "")
+    + "</span></div></div>";
+
+  h += '<div class="diagram">' + diagramSVG(lsn, isQuiz ? lsn.steps.length - 1 : state.step) + "</div>";
+
+  if (cur && cur.cmd && !isQuiz) {
+    h += '<div class="cmdbox step-in"><div class="bar"><span>terminal</span>'
+      + '<button type="button" data-goto="playground">Try in Playground →</button></div>'
+      + '<pre><span class="prompt">you@penguin:~$</span> ' + esc(cur.cmd) + (cur.out ? "\n" + esc(cur.out) : "") + "</pre></div>";
+  }
+  h += "</section>";
+
+  h += '<aside class="side-cards"><div class="card step-in">';
+  h += '<div class="stepmeta"><span class="of">Step ' + (state.step + 1) + " of " + totalSteps + '</span>'
+    + '<span class="kind">● ' + (isQuiz ? "Quiz" : esc(cur.kind)) + "</span></div>";
+  if (!isQuiz && cur) {
+    h += "<h2>" + esc(cur.t) + '</h2><p class="body">' + esc(cur.body) + "</p>";
+    if (cur.insight) {
+      h += '<div class="insight"><b>' + icon("spark", 15) + " Insight</b><p>" + esc(cur.insight) + "</p></div>";
+    }
+  } else {
+    h += "<h2>" + icon("grad", 22) + ' Quick check</h2><p class="quizq">' + esc(lsn.quiz.q) + "</p>" + quizHTML(lsn, state.quizPick, "lesson");
+  }
+  h += "</div>";
+
+  h += '<div class="card"><div class="learn-head"><h3>' + icon("target", 16) + " You’ll learn</h3><span>"
+    + Math.min(state.step + 1, lsn.learn.length) + "/" + lsn.learn.length + "</span></div><ul class=\"learn\">";
+  lsn.learn.forEach(function (item, i) {
+    var doneItem = i < state.step || isQuiz;
+    var current = i === state.step && !isQuiz;
+    h += '<li class="' + (current ? "current" : doneItem ? "" : "dim") + '">'
+      + (doneItem || current
+        ? '<span class="' + (current ? "cur" : "done") + '">' + icon("checkCircle", 17) + "</span>"
+        : '<span class="todo">' + icon("circle", 17) + "</span>")
+      + "<span>" + esc(item) + "</span></li>";
+  });
+  h += '</ul><p class="savenote">' + icon("bulb", 14)
+    + "<span>Progress saves automatically in your browser — leave anytime and pick up right where you stopped.</span></p></div>";
+  h += "</aside></div>";
+
+  /* step bar */
+  h += '<div class="stepbar"><div class="inner">'
+    + '<div class="where"><span class="mark">' + icon("book", 17) + "</span><span><small>Lesson "
+    + (lsn.index + 1) + " of " + ALL_LESSONS.length + " · " + lsn.mins + " min</small><b>" + esc(lsn.title) + "</b></span></div>"
+    + '<div class="stepdots" role="tablist" aria-label="Lesson steps">';
+  lsn.steps.forEach(function (st, i) {
+    var lbl = st.t.length > 22 ? st.t.slice(0, 21) + "…" : st.t;
+    h += '<button type="button" role="tab" data-step="' + i + '" aria-selected="' + (state.step === i) + '" aria-label="Step ' + (i + 1) + ": " + esc(st.t) + '">'
+      + (i + 1) + (state.step === i ? '<span class="lbl">' + esc(lbl) + "</span>" : "") + "</button>";
+  });
+  h += '<button type="button" role="tab" data-step="' + lsn.steps.length + '" aria-selected="' + isQuiz + '" aria-label="Quiz step">'
+    + icon("grad", 15) + (isQuiz ? '<span class="lbl">Quiz</span>' : "") + "</button></div>";
+  h += '<div class="stepnav"><button type="button" class="btn" data-nav="prev"' + (state.step === 0 ? " disabled" : "") + ">"
+    + icon("chevL", 16) + '<span class="hide-sm">Previous</span></button>';
+  if (isQuiz) {
+    var label = lsn.index + 1 >= ALL_LESSONS.length ? "Finish course" : completed.has(lsn.id) ? "Next lesson" : "Complete & next";
+    h += '<button type="button" class="btn primary" data-nav="finish">' + label + " " + icon("chevR", 16) + "</button>";
+  } else {
+    h += '<button type="button" class="btn primary" data-nav="next">Next ' + icon("chevR", 16) + "</button>";
+  }
+  h += "</div></div></div>";
+
+  $("#main").innerHTML = h;
+}
+
+/* ---------- exercises ---------- */
+function renderExercises() {
+  var quiz = quizSet();
+  var h = '<section class="page"><h1>' + icon("list", 28) + " Exercises</h1>"
+    + '<p class="lede">One question per lesson, ' + ALL_LESSONS.length + " in total. You’ve mastered " + quiz.size
+    + ". Answers save to your progress in this browser.</p>";
+  h += '<div class="chips"><button type="button" data-exchapter="all" aria-pressed="' + (state.exerciseChapter === "all") + '">All chapters</button>'
+    + CHAPTERS.map(function (c) {
+      return '<button type="button" data-exchapter="' + c.id + '" aria-pressed="' + (state.exerciseChapter === c.id) + '">' + esc(c.title) + "</button>";
+    }).join("") + "</div>";
+  h += '<div class="exgrid">';
+  ALL_LESSONS.filter(function (l) { return state.exerciseChapter === "all" || l.chapterId === state.exerciseChapter; })
+    .forEach(function (l) {
+      var pick = state.exercisePicks[l.id];
+      h += '<article class="excard"><div class="top"><span class="chap">' + esc(l.chapter) + "</span>"
+        + (quiz.has(l.id) ? '<span class="mastered">' + icon("trophy", 13) + " Mastered</span>" : "")
+        + '</div><button type="button" class="titlebtn" data-lesson="' + l.id + '">' + esc(l.title) + "</button>"
+        + '<p class="quizq">' + esc(l.quiz.q) + "</p>" + quizHTML(l, pick === undefined ? null : pick, "exercise") + "</article>";
+    });
+  h += "</div></section>";
+  $("#main").innerHTML = h;
+}
+
+/* ---------- reference ---------- */
+function renderReference() {
+  var q = state.refSearch.trim().toLowerCase();
+  var h = '<section class="page"><h1>' + icon("layers", 28) + " Reference</h1>"
+    + '<p class="lede">The cheat sheet you’ll actually use. Search any command or task.</p>'
+    + '<div class="refsearch"><span class="sic">' + icon("search", 15) + '</span>'
+    + '<input id="refSearchInput" type="search" aria-label="Search cheat sheet" placeholder="Search commands… e.g. grep, disk, permission" value="' + esc(state.refSearch) + '" autocomplete="off" /></div>';
+  h += '<div class="refgrid">';
+  var any = false;
+  CHEATSHEET.forEach(function (g) {
+    var rows = g.rows.filter(function (r) { return !q || (r[0] + " " + r[1] + " " + g.group).toLowerCase().indexOf(q) >= 0; });
+    if (!rows.length) return;
+    any = true;
+    h += '<div class="refcard"><h3>' + esc(g.group) + "</h3><dl>"
+      + rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("")
+      + "</dl></div>";
+  });
+  if (!q || "permission chmod 755 644 600".indexOf(q) >= 0) {
+    any = true;
+    h += '<div class="refcard"><h3>Permissions at a glance</h3><table><tbody>'
+      + [["755", "rwxr-xr-x", "Programs & folders"], ["644", "rw-r--r--", "Normal files"], ["600", "rw-------", "Private keys & secrets"], ["700", "rwx------", "Private folders (~/.ssh)"], ["777", "rwxrwxrwx", "Avoid — everyone can write"]]
+        .map(function (r) { return '<tr><td class="mono">' + r[0] + '</td><td class="mono">' + r[1] + '</td><td class="dim">' + r[2] + "</td></tr>"; }).join("")
+      + '</tbody></table><p class="note">r=4, w=2, x=1 — add per audience: owner, group, others.</p></div>';
+    h += '<div class="refcard"><h3>Filesystem map</h3><dl>'
+      + [["/home", "User files"], ["/etc", "System config (text)"], ["/var/log", "Logs"], ["/usr/bin", "Installed programs"], ["/tmp", "Scratch, wiped on reboot"], ["/proc · /sys", "Kernel windows"], ["/dev", "Devices as files"], ["/opt", "Add-on software"]]
+        .map(function (r) { return '<div class="pair"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("")
+      + "</dl></div>";
+    h += '<div class="refcard"><h3>Keyboard shortcuts</h3><dl>'
+      + [["Ctrl+C", "Cancel command"], ["Ctrl+R", "Search history"], ["Ctrl+L", "Clear screen"], ["Ctrl+A / E", "Line start / end"], ["Tab", "Autocomplete"], ["↑ / ↓", "Previous / next command"], ["!! · !$", "Last command / last argument"]]
+        .map(function (r) { return '<div class="pair"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("")
+      + "</dl></div>";
+  }
+  h += "</div>";
+  if (!any) h += '<p class="empty">No commands match “' + esc(state.refSearch) + '”. Try “grep”, “disk” or “ssh”.</p>';
+  h += "</section>";
+  $("#main").innerHTML = h;
+  var input = $("#refSearchInput");
+  input.addEventListener("input", function () {
+    state.refSearch = input.value;
+    var pos = input.selectionStart;
+    renderReference();
+    var again = $("#refSearchInput");
+    again.focus();
+    try { again.setSelectionRange(pos, pos); } catch (e) {}
+  });
+}
+
+/* ---------- practice terminal ---------- */
+var CHALLENGES = [
+  { id: "ch-pwd", label: "Find where you are with pwd", hint: "Just type: pwd", test: function (c) { return c.trim() === "pwd"; } },
+  { id: "ch-ls", label: "List files in long format (ls -la)", hint: "ls -la shows hidden files too", test: function (c) { return /^ls\s+-\w*l/.test(c.trim()); } },
+  { id: "ch-cat", label: "Read notes.txt with cat", hint: "cat notes.txt (from home)", test: function (c) { return /^cat\s+.*notes\.txt/.test(c.trim()); } },
+  { id: "ch-cd", label: "Enter the projects folder with cd", hint: "cd projects", test: function (c) { return /^cd\s+projects\/?$/.test(c.trim()); } },
+  { id: "ch-grep", label: "grep for ERROR in app.log", hint: "cd projects first, then grep ERROR app.log", test: function (c) { return /^grep\s+.*ERROR/.test(c.trim()); } },
+  { id: "ch-mkdir", label: "Create a folder with mkdir", hint: "mkdir practice", test: function (c) { return /^mkdir\s+\S+/.test(c.trim()); } },
+  { id: "ch-echo", label: "Write a file with echo >", hint: "echo hello > greeting.txt", test: function (c) { return /^echo\s+.+>\s*\S+/.test(c.trim()); } },
+  { id: "ch-pipe", label: "Use a pipe | to chain commands", hint: "ls | wc -l", test: function (c) { return c.indexOf("|") >= 0; } },
+  { id: "ch-ps", label: "See running processes with ps", hint: "ps aux", test: function (c) { return /^ps(\s|$)/.test(c.trim()); } },
+  { id: "ch-history", label: "View your command history", hint: "history", test: function (c) { return c.trim() === "history"; } }
+];
+function initialFs() {
+  return { type: "dir", children: {
+    home: { type: "dir", children: { you: { type: "dir", children: {
+      "notes.txt": { type: "file", content: "Linux A-Z notes\n- everything is a file\n- pipes are superpowers\n- chmod 600 for keys" },
+      "todo.txt": { type: "file", content: "1. Finish permissions chapter\n2. Set up SSH keys\n3. Backup with rsync" },
+      projects: { type: "dir", children: {
+        "hello.sh": { type: "file", content: "#!/bin/bash\necho \"Hello, Linux!\"" },
+        "app.log": { type: "file", content: "INFO server started\nWARN disk 80% full\nERROR connection refused\nINFO retry succeeded" }
+      } },
+      photos: { type: "dir", children: { "penguin.jpg": { type: "file", content: "(binary image data)" } } }
+    } } } },
+    etc: { type: "dir", children: {
+      hostname: { type: "file", content: "penguin" },
+      passwd: { type: "file", content: "root:x:0:0:root:/root:/bin/bash\nyou:x:1000:1000:You:/home/you:/bin/bash" },
+      hosts: { type: "file", content: "127.0.0.1 localhost\n127.0.1.1 penguin" }
+    } },
+    var: { type: "dir", children: { log: { type: "dir", children: {
+      syslog: { type: "file", content: "Dec 18 14:02 penguin sshd[812]: Accepted publickey for you\nDec 18 14:03 penguin systemd[1]: Started Daily apt activities" }
+    } } } },
+    usr: { type: "dir", children: { bin: { type: "dir", children: {} } } },
+    tmp: { type: "dir", children: {} }
+  } };
+}
+var term = {
+  fs: initialFs(),
+  cwd: ["home", "you"],
+  lines: ["Welcome to Penguin Linux 6.8 (simulated — safe to break!)", "Type help to see commands, or start with the challenges.", ""],
+  history: [],
+  histIdx: -1
+};
+function termPrompt() {
+  return "you@penguin:" + (term.cwd.join("/") === "home/you" ? "~" : "/" + term.cwd.join("/")) + "$";
+}
+function resolvePath(cwd, path) {
+  var parts;
+  if (!path || path === "~") return ["home", "you"];
+  if (path.indexOf("~/") === 0) parts = ["home", "you"].concat(path.slice(2).split("/"));
+  else if (path.charAt(0) === "/") parts = path.split("/");
+  else parts = cwd.concat(path.split("/"));
+  var out = [];
+  parts.forEach(function (p) {
+    if (!p || p === ".") return;
+    if (p === "..") out.pop(); else out.push(p);
+  });
+  return out;
+}
+function getNode(fs, parts) {
+  var cur = fs;
+  for (var i = 0; i < parts.length; i++) {
+    if (cur.type !== "dir" || !cur.children || !cur.children[parts[i]]) return null;
+    cur = cur.children[parts[i]];
+  }
+  return cur;
+}
+var TERM_HELP = [
+  "Available commands (simulated Linux):",
+  "  pwd  ls [-la] [path]  cd [path]  cat <file>  echo <text> [> file]",
+  "  mkdir <dir>  touch <file>  rm <file>  grep <pattern> <file>",
+  "  whoami  hostname  date  uname [-a]  ps [aux]  df -h  free -h",
+  "  ip a  ping <host>  history  clear  help  sudo <cmd> (try it)",
+  "  Pipes work: ls | wc -l    ·    Tab completes, ↑ recalls history"
+];
+function cloneFs(fs) { return JSON.parse(JSON.stringify(fs)); }
+function runOne(raw, st) {
+  var curFs = st.fs, curCwd = st.cwd, nextFs = curFs;
+  var cmdline = raw.trim();
+  if (!cmdline) return { out: [], fs: nextFs, cwd: curCwd };
+  var redirect = /^echo\s+(.+?)\s*>\s*(\S+)$/.exec(cmdline);
+  if (redirect) {
+    var text = redirect[1].replace(/^["']|["']$/g, "");
+    var parts = resolvePath(curCwd, redirect[2]);
+    if (parts.length) {
+      nextFs = cloneFs(curFs);
+      var parent = getNode(nextFs, parts.slice(0, -1));
+      var name = parts[parts.length - 1];
+      if (parent && parent.type === "dir" && parent.children) parent.children[name] = { type: "file", content: text };
+      else return { out: ["bash: " + redirect[2] + ": No such directory"], fs: curFs, cwd: curCwd };
+    }
+    return { out: [], fs: nextFs, cwd: curCwd };
+  }
+  var words = cmdline.split(/\s+/);
+  var cmd = words[0], args = words.slice(1);
+  var plain = args.filter(function (a) { return a.charAt(0) !== "-"; });
+  var arg = plain.join(" ");
+  var flags = args.filter(function (a) { return a.charAt(0) === "-"; }).join("");
+  function R(out, fs, cwd, clear) { return { out: out, fs: fs || nextFs, cwd: cwd || curCwd, clear: !!clear }; }
+  switch (cmd) {
+    case "help": return R(TERM_HELP.slice());
+    case "clear": return R([], null, null, true);
+    case "pwd": return R(["/" + curCwd.join("/")]);
+    case "whoami": return R(["you"]);
+    case "hostname": return R(["penguin"]);
+    case "date": return R([new Date().toString()]);
+    case "uname": return R([flags.indexOf("a") >= 0 ? "Linux penguin 6.8.0-31-generic x86_64 GNU/Linux" : "Linux"]);
+    case "echo": return R([args.join(" ").replace(/^["']|["']$/g, "")]);
+    case "history": return R(term.history.concat([raw]).map(function (h, i) { return "  " + (i + 1) + "  " + h; }));
+    case "ls": {
+      var lp = resolvePath(curCwd, arg);
+      var node = getNode(curFs, lp);
+      if (!node) return R(["ls: cannot access '" + arg + "': No such file or directory"]);
+      if (node.type === "file") return R([arg]);
+      var names = Object.keys(node.children || {}).sort();
+      if (flags.indexOf("l") >= 0) {
+        var rows = names.map(function (n) {
+          var child = node.children[n], isDir = child.type === "dir";
+          var size = isDir ? "4.0K" : Math.max(1, (child.content || "").length) + "B";
+          return (isDir ? "drwxr-xr-x" : "-rw-r--r--") + " 1 you you " + size.padStart(5) + " Dec 18 " + n + (isDir ? "/" : "");
+        });
+        return R(flags.indexOf("a") >= 0
+          ? ["drwxr-xr-x 1 you you 4.0K Dec 18 ./", "drwxr-xr-x 1 you you 4.0K Dec 18 ../"].concat(rows)
+          : rows);
+      }
+      return R([names.map(function (n) { return node.children[n].type === "dir" ? n + "/" : n; }).join("  ") || "(empty)"]);
+    }
+    case "cd": {
+      if (arg === "-") return R(["(previous directory — try cd ~ to go home)"]);
+      var cp = resolvePath(curCwd, arg);
+      var cnode = getNode(curFs, cp);
+      if (!cnode) return R(["bash: cd: " + arg + ": No such file or directory"]);
+      if (cnode.type !== "dir") return R(["bash: cd: " + arg + ": Not a directory"]);
+      return R([], null, cp);
+    }
+    case "cat": case "head": case "tail": {
+      if (!arg) return R([cmd + ": missing operand — try " + cmd + " notes.txt"]);
+      var fnode = getNode(curFs, resolvePath(curCwd, arg));
+      if (!fnode) return R([cmd + ": " + arg + ": No such file or directory"]);
+      if (fnode.type === "dir") return R([cmd + ": " + arg + ": Is a directory"]);
+      var all = (fnode.content || "").split("\n");
+      return R(cmd === "head" ? all.slice(0, 10) : cmd === "tail" ? all.slice(-10) : all);
+    }
+    case "grep": {
+      var pattern = plain[0] || "", file = plain[1] || "";
+      var gnode = getNode(curFs, resolvePath(curCwd, file));
+      if (!gnode || gnode.type !== "file") return R(["grep: " + (file || "(no file)") + ": No such file — try grep ERROR projects/app.log"]);
+      var hits = (gnode.content || "").split("\n").filter(function (l) {
+        return flags.indexOf("i") >= 0 ? l.toLowerCase().indexOf(pattern.toLowerCase()) >= 0 : l.indexOf(pattern) >= 0;
+      });
+      return R(hits.length ? hits : ["(no lines matching '" + pattern + "')"]);
+    }
+    case "mkdir": case "touch": {
+      if (!arg) return R([cmd + ": missing operand"]);
+      var mp = resolvePath(curCwd, arg);
+      nextFs = cloneFs(curFs);
+      var mparent = getNode(nextFs, mp.slice(0, -1));
+      var mname = mp[mp.length - 1];
+      if (!mparent || mparent.type !== "dir" || !mparent.children) return R([cmd + ": cannot create '" + arg + "': No such directory"], curFs);
+      if (mparent.children[mname]) return R(cmd === "mkdir" ? ["mkdir: cannot create directory '" + arg + "': File exists"] : [], curFs);
+      mparent.children[mname] = cmd === "mkdir" ? { type: "dir", children: {} } : { type: "file", content: "" };
+      return R([], nextFs);
+    }
+    case "rm": {
+      var target = plain.join(" ");
+      if (target === "/" || target === "/*" || target === "~") return R(["rm: it is dangerous to operate recursively on '/' — nice try. (simulated, nothing deleted)"]);
+      var rp = resolvePath(curCwd, target);
+      nextFs = cloneFs(curFs);
+      var rparent = getNode(nextFs, rp.slice(0, -1));
+      var rname = rp[rp.length - 1];
+      if (!rparent || !rparent.children || !rparent.children[rname]) return R(["rm: cannot remove '" + target + "': No such file or directory"], curFs);
+      if (rparent.children[rname].type === "dir" && flags.indexOf("r") < 0) return R(["rm: cannot remove '" + target + "': Is a directory (use rm -r)"], curFs);
+      delete rparent.children[rname];
+      return R([], nextFs);
+    }
+    case "ps": return R([
+      "USER       PID %CPU %MEM STAT COMMAND",
+      "root         1  0.0  0.1  Ss   /sbin/init (systemd)",
+      "root       812  0.0  0.2  Ss   sshd",
+      "you       1042  0.1  0.3  Ss   -bash",
+      "you       2210  2.4  1.1  Sl   python3 -m http.server"
+    ]);
+    case "df": return R(["Filesystem      Size  Used Avail Use% Mounted on", "/dev/nvme0n1p2  475G  180G  271G  40% /", "tmpfs           7.8G     0  7.8G   0% /dev/shm"]);
+    case "free": return R(["               total   used   free  available", "Mem:            15Gi  6.2Gi  2.1Gi      8.1Gi", "Swap:          4.0Gi      0  4.0Gi"]);
+    case "ip": return R(["lo    UNKNOWN 127.0.0.1/8", "wlan0 UP      192.168.1.42/24"]);
+    case "ping": {
+      var host = arg || "example.com";
+      return R(["PING " + host + ": 64 bytes, time=21.4 ms", "PING " + host + ": 64 bytes, time=19.8 ms", "--- 2 transmitted, 2 received, 0% loss"]);
+    }
+    case "sudo": return R(["[sudo] password for you: ••••••••"].concat(args.length ? runOne(args.join(" "), st).out : ["usage: sudo <command>"]));
+    case "chmod": case "chown": return R(["(" + cmd + " applied — simulated)"]);
+    case "apt": case "dnf": case "pacman": return R(["(simulated " + cmd + ": package lists refreshed, nothing to install here — the real thing is in the packages chapter)"]);
+    case "exit": return R(["logout — just kidding, this terminal is yours. Type help."]);
+    case "vim": case "nano": return R(["(" + cmd + " would open here on a real system. Lesson: " + (cmd === "vim" ? "Esc then :wq to save & quit" : "Ctrl+O save, Ctrl+X exit") + ")"]);
+    case "wc": return R(["(wc counts lines/words — try: ls | wc -l)"]);
+    default: return R(["bash: " + cmd + ": command not found — type help for available commands"]);
+  }
+}
+function executeCommand(raw) {
+  var trimmed = raw.trim();
+  var echoLine = termPrompt() + " " + raw;
+  if (!trimmed) { term.lines.push(echoLine); return; }
+  term.history.push(trimmed);
+  term.histIdx = -1;
+  var newDone = false;
+  CHALLENGES.forEach(function (ch) {
+    if (!store.challenges[ch.id] && ch.test(trimmed)) { store.challenges[ch.id] = true; newDone = true; }
+  });
+  if (newDone) persist();
+  var segments = trimmed.split("|").map(function (x) { return x.trim(); });
+  var st = { fs: term.fs, cwd: term.cwd };
+  var out = [], cleared = false;
+  segments.forEach(function (seg, i) {
+    if (i === 0) {
+      var r = runOne(seg, st);
+      out = r.out; st = { fs: r.fs, cwd: r.cwd }; cleared = !!r.clear;
+    } else if (/^wc\s+-l/.test(seg)) out = [String(out.length)];
+    else if (/^grep\s+/.test(seg)) { var p = seg.split(/\s+/)[1] || ""; out = out.filter(function (l) { return l.indexOf(p) >= 0; }); }
+    else if (/^head/.test(seg)) out = out.slice(0, 10);
+    else if (/^tail/.test(seg)) out = out.slice(-10);
+    else if (/^sort/.test(seg)) out = out.slice().sort();
+    else out = out.concat(["bash: pipe to '" + seg.split(" ")[0] + "' not simulated — try wc -l, grep, head, sort"]);
+  });
+  term.fs = st.fs;
+  term.cwd = st.cwd;
+  term.lines = cleared ? [] : term.lines.concat([echoLine], out);
+  if (newDone) renderChrome();
+}
+function renderPlayground() {
+  var doneCount = CHALLENGES.filter(function (c) { return store.challenges[c.id]; }).length;
+  var h = '<section class="page"><h1>' + icon("term", 28) + " Practice Terminal</h1>"
+    + '<p class="lede">A safe simulated Linux machine. Real commands, real filesystem behaviour — break anything, hit Reset, try again. Complete the challenges to lock in the basics.</p>'
+    + '<div class="termgrid"><div>'
+    + '<div class="term"><div class="tbar">'
+    + '<span class="dot" style="background:#E0654A"></span><span class="dot" style="background:#E9B44C"></span><span class="dot" style="background:#7A9B76"></span>'
+    + '<span class="ttitle">' + icon("term", 14) + " you@penguin: ~ — bash</span>"
+    + '<button type="button" class="reset" id="termReset" aria-label="Reset terminal">' + icon("rotate", 13) + " Reset</button></div>"
+    + '<div class="screen" id="termScreen">'
+    + term.lines.map(function (l) { return '<div class="line">' + (esc(l) || "&nbsp;") + "</div>"; }).join("")
+    + '<form id="termForm"><label for="termInput">' + esc(termPrompt()) + "</label>"
+    + '<input id="termInput" aria-label="Terminal command input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command… (help)" /></form>'
+    + "</div></div>"
+    + '<div class="quickcmds" aria-label="Quick commands">'
+    + ["help", "pwd", "ls -la", "cat notes.txt", "cd projects", "grep ERROR app.log", "ps aux", "df -h"]
+      .map(function (c) { return '<button type="button" data-quick="' + esc(c) + '">' + esc(c) + "</button>"; }).join("")
+    + "</div></div>"
+    + '<aside class="challenges"><h3>Terminal challenges</h3><p>' + doneCount + " of " + CHALLENGES.length + " done — progress saves in your browser.</p><ul>"
+    + CHALLENGES.map(function (ch) {
+      var done = !!store.challenges[ch.id];
+      return '<li class="' + (done ? "done" : "") + '">' + icon("checkCircle", 18)
+        + '<span><span class="lbl">' + esc(ch.label) + "</span>"
+        + (done ? "" : '<span class="hint">' + esc(ch.hint) + "</span>") + "</span></li>";
+    }).join("")
+    + "</ul></aside></div></section>";
+  $("#main").innerHTML = h;
+
+  var screen = $("#termScreen"), input = $("#termInput");
+  screen.scrollTop = screen.scrollHeight;
+  screen.addEventListener("click", function () { input.focus(); });
+  $("#termForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    executeCommand(input.value);
+    renderPlayground();
+    $("#termInput").focus();
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!term.history.length) return;
+      term.histIdx = term.histIdx === -1 ? term.history.length - 1 : Math.max(0, term.histIdx - 1);
+      input.value = term.history[term.histIdx] || "";
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (term.histIdx === -1) return;
+      term.histIdx += 1;
+      if (term.histIdx >= term.history.length) { term.histIdx = -1; input.value = ""; }
+      else input.value = term.history[term.histIdx] || "";
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      var parts = input.value.split(/\s+/);
+      var last = parts[parts.length - 1] || "";
+      if (!last) return;
+      var node = getNode(term.fs, term.cwd);
+      var matches = Object.keys((node && node.children) || {}).filter(function (n) { return n.indexOf(last) === 0; });
+      if (matches.length === 1) { parts[parts.length - 1] = matches[0]; input.value = parts.join(" ") + " "; }
+      else if (matches.length > 1) {
+        term.lines.push(termPrompt() + " " + input.value, matches.join("  "));
+        var keep = input.value;
+        renderPlayground();
+        var again = $("#termInput");
+        again.value = keep;
+        again.focus();
+      }
+    } else if ((e.key === "l" || e.key === "L") && e.ctrlKey) {
+      e.preventDefault();
+      term.lines = [];
+      renderPlayground();
+      $("#termInput").focus();
+    }
+  });
+  $("#termReset").addEventListener("click", function () {
+    term.fs = initialFs();
+    term.cwd = ["home", "you"];
+    term.lines = ["Terminal reset. Fresh Penguin Linux, ready when you are.", ""];
+    renderPlayground();
+    $("#termInput").focus();
+  });
+}
+
+/* ---------- actions ---------- */
+function render() {
+  renderChrome();
+  if (state.mode === "tutorials") renderLesson();
+  else if (state.mode === "playground") renderPlayground();
+  else if (state.mode === "exercises") renderExercises();
+  else renderReference();
+  setHash();
+}
+function setMode(mode) {
+  state.mode = mode;
+  store.lastMode = mode;
+  persist();
+  closeDrawer();
+  render();
+  window.scrollTo({ top: 0 });
+}
+function openLesson(id) {
+  var target = ALL_LESSONS.find(function (l) { return l.id === id; });
+  if (!target) return;
+  state.lessonId = id;
+  state.quizPick = null;
+  var rec = lessonRec(id);
+  state.step = (rec && !rec.completed && typeof rec.step === "number") ? Math.min(rec.step, target.steps.length) : 0;
+  state.openChapters.add(target.chapterId);
+  state.mode = "tutorials";
+  store.lastLesson = id;
+  store.lastMode = "tutorials";
+  persist();
+  closeDrawer();
+  render();
+  window.scrollTo({ top: 0 });
+}
+function goStep(next) {
+  var lsn = lesson();
+  state.step = Math.max(0, Math.min(next, lsn.steps.length));
+  saveLesson(lsn.id, { step: state.step, completed: !!lessonRec(lsn.id).completed });
+  render();
+}
+function finishLesson() {
+  var lsn = lesson();
+  saveLesson(lsn.id, { step: state.step, completed: true });
+  var next = ALL_LESSONS[lsn.index + 1];
+  if (next) openLesson(next.id);
+  else render();
+}
+function answerQuiz(context, lessonId, pick) {
+  var lsn = ALL_LESSONS.find(function (l) { return l.id === lessonId; });
+  if (!lsn) return;
+  var correct = pick === lsn.quiz.answer;
+  if (correct || !lessonRec(lessonId).quizCorrect) saveLesson(lessonId, { quizCorrect: correct });
+  if (context === "lesson") state.quizPick = pick;
+  else state.exercisePicks[lessonId] = pick;
+  render();
+}
+function closeDrawer() {
+  var d = $("#drawer");
+  d.classList.remove("open");
+  d.setAttribute("aria-hidden", "true");
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", function (e) {
+  var el = e.target.closest("[data-mode],[data-lesson],[data-chapter],[data-step],[data-nav],[data-quiz],[data-exchapter],[data-reset],[data-goto],[data-quick]");
+  if (!el) return;
+  if (el.dataset.mode) setMode(el.dataset.mode);
+  else if (el.dataset.lesson) openLesson(el.dataset.lesson);
+  else if (el.dataset.chapter) {
+    var id = el.dataset.chapter;
+    if (state.openChapters.has(id)) state.openChapters.delete(id); else state.openChapters.add(id);
+    renderChrome();
+  }
+  else if (el.dataset.step !== undefined && el.dataset.step !== "") goStep(parseInt(el.dataset.step, 10));
+  else if (el.dataset.nav === "prev") goStep(state.step - 1);
+  else if (el.dataset.nav === "next") goStep(state.step + 1);
+  else if (el.dataset.nav === "finish") finishLesson();
+  else if (el.dataset.quiz) {
+    var parts = el.dataset.quiz.split(":");
+    answerQuiz(parts[0], parts[1], parseInt(parts[2], 10));
+  }
+  else if (el.dataset.exchapter) { state.exerciseChapter = el.dataset.exchapter; render(); }
+  else if (el.dataset.goto) setMode(el.dataset.goto);
+  else if (el.dataset.quick) {
+    executeCommand(el.dataset.quick);
+    renderPlayground();
+    var input = $("#termInput");
+    if (input) input.focus();
+  }
+  else if (el.dataset.reset === "ask") { state.confirmReset = true; renderChrome(); }
+  else if (el.dataset.reset === "no") { state.confirmReset = false; renderChrome(); }
+  else if (el.dataset.reset === "yes") {
+    store = { lessons: {}, challenges: {}, lastLesson: null, lastMode: null };
+    persist();
+    state.confirmReset = false;
+    state.quizPick = null;
+    state.exercisePicks = {};
+    state.lessonId = ALL_LESSONS[0].id;
+    state.step = 0;
+    render();
+    window.scrollTo({ top: 0 });
+  }
+});
+document.addEventListener("keydown", function (e) {
+  if (state.mode !== "tutorials") return;
+  var tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.key === "ArrowRight") {
+    var lsn = lesson();
+    if (state.step < lsn.steps.length) goStep(state.step + 1);
+  } else if (e.key === "ArrowLeft" && state.step > 0) goStep(state.step - 1);
+});
+
+/* header search */
+var searchInput = $("#topicSearch"), searchResults = $("#searchResults");
+searchInput.addEventListener("input", function () {
+  var q = searchInput.value.trim().toLowerCase();
+  if (!q) { searchResults.hidden = true; searchResults.innerHTML = ""; return; }
+  var hits = ALL_LESSONS.filter(function (l) {
+    return (l.title + " " + l.chapter + " " + l.sub).toLowerCase().indexOf(q) >= 0;
+  }).slice(0, 8);
+  if (!hits.length) {
+    searchResults.innerHTML = '<li><button type="button" disabled><b>No lessons match</b><small>Try “ssh”, “grep” or “docker”</small></button></li>';
+  } else {
+    searchResults.innerHTML = hits.map(function (l) {
+      return '<li><button type="button" data-search-lesson="' + l.id + '"><b>' + esc(l.title) + "</b><small>"
+        + esc(l.chapter) + " · " + esc(l.level) + " · " + l.mins + " min</small></button></li>";
+    }).join("");
+  }
+  searchResults.hidden = false;
+});
+searchResults.addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-search-lesson]");
+  if (!btn) return;
+  searchInput.value = "";
+  searchResults.hidden = true;
+  openLesson(btn.dataset.searchLesson);
+});
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".searchbox")) searchResults.hidden = true;
+});
+
+/* drawer + brand */
+$("#menuBtn").innerHTML = icon("menu", 20);
+$("#drawerClose").innerHTML = icon("x", 20);
+$("#searchIcon").innerHTML = icon("search", 15);
+$("#menuBtn").addEventListener("click", function () {
+  var d = $("#drawer");
+  d.classList.add("open");
+  d.setAttribute("aria-hidden", "false");
+});
+$("#drawerClose").addEventListener("click", closeDrawer);
+$("#drawerScrim").addEventListener("click", closeDrawer);
+$("#brandLink").addEventListener("click", function (e) {
+  e.preventDefault();
+  openLesson(ALL_LESSONS[0].id);
+});
+window.addEventListener("hashchange", function () {
+  if (readHash()) render();
+});
+
+/* ---------- init ---------- */
+if (!readHash() && store.lastMode && MODES.some(function (m) { return m[0] === store.lastMode; })) {
+  state.mode = store.lastMode;
+}
+render();
+
+</script>
+</body>
+</html>
