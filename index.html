@@ -133,7 +133,7 @@ main{flex:1;min-width:0;padding:1rem 0 8.5rem}
 .crumbs .sep{margin:0 .35rem;opacity:.6}
 .lesson-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.75rem}
 .lesson-head>div:first-child{flex:1 1 22rem;min-width:min(100%,22rem)}
-.badges{flex:none}
+.badges{flex:0 1 auto;min-width:0;max-width:100%}
 .lesson-head h1{font-size:1.65rem;line-height:1.12;margin:0;font-weight:800;letter-spacing:-.03em}
 @media(min-width:640px){.lesson-head h1{font-size:1.9rem}}
 .lesson-head .sub{margin:.5rem 0 0;color:var(--dim);font-size:.86rem;line-height:1.65;max-width:42rem}
@@ -180,6 +180,53 @@ main{flex:1;min-width:0;padding:1rem 0 8.5rem}
 .learn li.current{font-weight:700}
 .savenote{margin:1rem 0 0;display:flex;gap:.4rem;font-size:.74rem;line-height:1.6;color:var(--dim)}
 .savenote svg{margin-top:2px}
+
+/* what happens when it runs */
+.flowjump{cursor:pointer;min-height:0;font-family:inherit;white-space:normal;text-align:center;max-width:100%}
+.flowjump:hover{transform:translateY(-1px)}
+.flowpanel{scroll-margin-top:5.5rem;margin-top:1rem;border:1.5px solid var(--ink);background:var(--surface);border-radius:14px;padding:1rem;box-shadow:0 3px 0 var(--shadow)}
+.flow-head{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .8rem}
+.flow-head h2{margin:0;font-size:1.02rem;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:.45rem}
+.flow-head h2 .fplay{display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:.5rem;background:var(--flow,#C9E7AE);color:var(--on-pastel);border:1.5px solid var(--ink);box-shadow:0 2px 0 var(--shadow);flex:none}
+.flow-head .fsub{flex-basis:100%;margin:0;color:var(--dim);font-size:.8rem;line-height:1.6}
+.flow-cmd{margin-top:.8rem;background:var(--term-bg);border:1.5px solid var(--ink);border-radius:10px;padding:.6rem .85rem;font-size:.84rem;font-weight:700;color:var(--term-text);overflow-wrap:anywhere;line-height:1.55}
+.flow-cmd .prompt{color:#A9CE8A}
+.flow-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.8rem}
+.flowbtn{display:inline-flex;align-items:center;gap:.35rem;border:1.5px solid var(--ink);background:var(--surface);border-radius:999px;padding:.38rem .8rem;font-size:.78rem;font-weight:700;box-shadow:0 2px 0 var(--shadow);transition:transform .12s,box-shadow .12s;min-height:2.1rem}
+.flowbtn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 3px 0 var(--shadow)}
+.flowbtn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.flowbtn.primary{background:var(--flow,#C9E7AE);color:var(--on-pastel);font-weight:800}
+.flow-count{margin-left:auto;font-size:.74rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+.flow-progress{position:relative;height:.65rem;margin-top:.7rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface2);overflow:hidden}
+.flow-progress i{display:block;height:100%;background:var(--flow,#A9D18E);transition:width .45s ease}
+.flow-track{list-style:none;margin:.85rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+@media(max-width:640px){.flow-track{grid-template-columns:repeat(2,1fr)}}
+.flow-stage{width:100%;height:100%;text-align:left;color:var(--on-pastel);border:1.5px solid var(--border);background:var(--flowtint,#F5EAD2);border-radius:11px;padding:.65rem .7rem;display:flex;flex-direction:column;gap:.3rem;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;min-height:5.4rem}
+.flow-stage:hover{border-color:var(--ink)}
+.flow-stage .frow{display:flex;align-items:center;gap:.45rem}
+.flow-stage .fnum{flex:none;width:1.45rem;height:1.45rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:.74rem;font-weight:800}
+.flow-stage .factor{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5C5546;line-height:1.35}
+.flow-stage .ftitle{font-size:.82rem;font-weight:700;line-height:1.4}
+.flow-stage.done{background:var(--green-bg);color:var(--text)}
+.flow-stage.done .fnum{background:var(--green);color:var(--on-pastel)}
+.flow-stage.active{background:var(--flow,#A9D18E);color:var(--on-pastel);border-color:var(--ink);box-shadow:0 3px 0 var(--shadow);transform:translateY(-3px)}
+.flow-stage.active .factor{color:#4A4436}
+.flow-stage.active .fnum{background:#FAF7EF;color:var(--on-pastel)}
+.flow-detail{margin-top:.85rem;border:1px solid var(--border);background:var(--panel);border-radius:11px;padding:.9rem .95rem}
+.flow-detail .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.flow-detail .dactor{border:1.5px solid var(--ink);background:var(--flow,#A9D18E);color:var(--on-pastel);border-radius:999px;padding:.14rem .65rem;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 0 var(--shadow)}
+.flow-detail h3{margin:0;font-size:.98rem;font-weight:800;letter-spacing:-.01em}
+.flow-detail p{margin:.55rem 0 0;font-size:.86rem;line-height:1.7}
+.stateflow{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:.6rem;margin-top:.85rem}
+.statebox{border:1.5px dashed var(--dim);border-radius:10px;padding:.55rem .7rem;background:var(--surface)}
+.statebox.after{border-style:solid;border-color:var(--ink);background:var(--flowtint,#F5EAD2);color:var(--on-pastel);box-shadow:0 2.5px 0 var(--shadow)}
+.statebox .sl{display:block;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.statebox.after .sl{color:var(--flowdeep,#4E7A3A)}
+.statebox .sv{display:block;margin-top:.2rem;font-size:.82rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.statearrow{display:grid;place-items:center;font-size:1.05rem;font-weight:800;color:var(--flowdeep,#4E7A3A)}
+@media(max-width:640px){.stateflow{grid-template-columns:1fr}.statearrow{transform:rotate(90deg);padding:.1rem 0}.flow-count{margin-left:0}}
+@keyframes flowpulse{0%,100%{box-shadow:0 3px 0 var(--shadow)}50%{box-shadow:0 5px 0 var(--shadow)}}
+.flowpanel.playing .flow-stage.active{animation:flowpulse 1.1s ease-in-out infinite}
 
 /* quiz */
 .opts{margin-top:.85rem;display:flex;flex-direction:column;gap:.55rem}
@@ -324,7 +371,7 @@ footer .inner{max-width:1560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5r
 @keyframes nodepop{from{transform:translateY(2px)}to{transform:translateY(-6px)}}
 .node-active{animation:nodepop .55s ease both}
 .diagram svg{animation:stepin .4s ease both}
-@media (prefers-reduced-motion:reduce){.flow-line,.centre-bob,.step-in,.node-active,.diagram svg{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.flow-line,.centre-bob,.step-in,.node-active,.diagram svg,.flowpanel.playing .flow-stage.active{animation:none}.flow-stage,.flow-progress i{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1241,6 +1288,370 @@ const ALL_LESSONS =
   CHAPTERS.flatMap((c, ci) => c.lessons.map((l) => ({ ...l, chapter: c.title, chapterId: c.id, chapterIndex: ci, index: 0 })));
 ALL_LESSONS.forEach((l, i) => { l.index = i; });
 
+/* What happens when it runs: a specific execution trace for every lesson.
+   Stage = [title, actor, plain-English detail, state before, state after]. */
+const RUN_FLOWS = {
+  "what-is-linux": { cmd: "uname -a", stages: [
+    ["You type the command", "Terminal", "The terminal sends the line to your shell when you press Enter. Nothing has run yet — it is still just text.", "Prompt waiting", "uname -a entered"],
+    ["Shell finds the program", "Shell", "bash checks whether uname is a builtin (it is not), then searches the directories in PATH and finds /usr/bin/uname.", "Words: uname, -a", "Program: /usr/bin/uname"],
+    ["A process is born", "Shell → Kernel", "The shell forks a child process and the child calls execve() to replace itself with uname. Your shell waits for it to finish.", "One shell process", "Shell + uname process"],
+    ["uname asks the kernel", "Kernel", "uname makes the uname() system call. The kernel copies its own identity — name, hostname, release, machine — into the process's memory. No disk is read.", "Question in user mode", "Kernel data copied out"],
+    ["Answer printed, prompt returns", "Process → Terminal", "uname formats the fields, write()s them to stdout and exits with code 0. The shell sees success and prints a fresh prompt.", "Data in memory", "Linux penguin 6.8.0 … x86_64"]
+  ]},
+  "kernel-shell-apps": { cmd: "ls", stages: [
+    ["You type ls", "Terminal", "Your keystrokes go to the shell, the translator layer. Apps never talk to hardware directly.", "Prompt waiting", "ls entered"],
+    ["Shell parses and searches PATH", "Shell", "bash splits the line into words, sees no builtin named ls, and finds /bin/ls by searching PATH left to right.", "Text: ls", "Program: /bin/ls"],
+    ["fork + execve", "Shell → Kernel", "bash forks a child; the child execve()s /bin/ls, becoming the ls program with your terminal as its stdout.", "Shell only", "Shell + ls process"],
+    ["ls asks the kernel for entries", "Kernel · VFS", "ls calls openat() on the current directory, then getdents64() to read directory entries. The kernel checks your permissions and switches the CPU to kernel mode for each call.", "Directory on disk", "Entry names in memory"],
+    ["Names written, exit code 0", "Process → Terminal", "ls sorts and colours the names, write()s them to the terminal and exits 0. Control hops back to user mode and your prompt.", "Names in memory", "Listing on screen"]
+  ]},
+  "boot-process": { cmd: "Power button → login screen", stages: [
+    ["Firmware wakes the hardware", "UEFI / BIOS", "The motherboard firmware runs POST checks on RAM and devices, then looks for a bootloader on the EFI system partition. Linux has not loaded yet.", "Machine off", "Hardware checked"],
+    ["GRUB loads kernel + initramfs", "GRUB", "GRUB reads the chosen kernel and a tiny starter filesystem (initramfs) into RAM and jumps to the kernel, passing boot options like root=UUID=…", "Kernel on disk", "Kernel in memory"],
+    ["Kernel takes over", "Kernel", "The kernel decompresses, probes hardware, loads drivers, uses initramfs to find and mount the real root filesystem, then starts exactly one program.", "Firmware in charge", "Root filesystem mounted"],
+    ["systemd becomes PID 1", "systemd", "The kernel execs systemd as PID 1. Every other process on the machine will descend from it.", "No user processes", "PID 1 running"],
+    ["Services start, login appears", "systemd", "systemd starts units in parallel by dependency — journal, networking, display manager — until it reaches the graphical or multi-user target and shows a login.", "Bare kernel", "Login screen ready"]
+  ]},
+  "distros": { cmd: "Live USB → Try / Install", stages: [
+    ["Firmware boots the USB stick", "UEFI / BIOS", "You pick the USB device in the boot menu. Firmware loads GRUB from the stick instead of your internal disk.", "Disk untouched", "Booting from USB"],
+    ["Live system runs from RAM", "Kernel", "The kernel mounts a compressed squashfs image read-only, layered with a writable overlay in RAM. The full desktop runs without installing anything.", "ISO on USB", "Desktop in memory"],
+    ["Installer probes the machine", "Installer", "Choosing Install starts a program that detects disks, network, timezone and existing operating systems such as Windows.", "Unknown hardware", "Install plan ready"],
+    ["Disk is prepared and filled", "Installer → Kernel", "The installer partitions and formats (usually ext4 or btrfs), copies the system files, creates your user, and installs GRUB into the EFI partition.", "Empty or shared disk", "Linux installed"],
+    ["Reboot into your distro", "GRUB → Kernel", "Firmware now finds GRUB on the internal disk, which loads your kernel and root filesystem. The live overlay is gone; changes now persist.", "Live session", "Installed system"]
+  ]},
+  "terminal-basics": { cmd: "whoami && hostname && date", stages: [
+    ["Shell reads the whole line", "Shell", "bash parses three commands joined by &&, meaning: run the next only if the previous exits with code 0.", "One line of text", "Three commands queued"],
+    ["whoami runs first", "Process → Kernel", "bash forks and execs whoami, which calls geteuid() for your numeric user ID, then looks the name up in /etc/passwd.", "UID unknown to you", "you"],
+    ["Success unlocks hostname", "Shell", "whoami exits 0, so bash runs hostname. It asks the kernel for the machine name with the uname() system call.", "Exit code 0", "penguin"],
+    ["date reads the clock", "Process → Kernel", "date calls clock_gettime() for the current time, applies your timezone rules, and formats it for humans.", "Raw epoch seconds", "Fri Dec 18 14:45 IST 2026"],
+    ["Last exit code is the verdict", "Shell", "The pipeline's exit code is date's code. $? now holds 0, and the prompt returns ready for the next line.", "Commands finished", "Prompt + $? = 0"]
+  ]},
+  "anatomy-command": { cmd: "ls -la /home", stages: [
+    ["Shell splits words", "Shell", "bash tokenises the line respecting quotes: command ls, option bundle -la, argument /home. No wildcards here, so nothing expands.", "One string", "argv: [ls, -la, /home]"],
+    ["PATH lookup, fork, execve", "Shell → Kernel", "ls is not a builtin, so bash finds /bin/ls, forks a child and execve()s it with that exact argv array.", "Shell only", "ls process running"],
+    ["ls decodes its flags", "Process", "Inside ls, option parsing turns -la into two switches: long format and show hidden dotfiles.", "-la as text", "long + all enabled"],
+    ["Kernel reads the directory", "Kernel · VFS", "openat() opens /home, getdents64() returns entries, and because of -l, ls stat()s every entry for owner, size, date and permissions.", "/home on disk", "Metadata in memory"],
+    ["Formatted rows to stdout", "Process → Terminal", "ls aligns the columns, write()s them out and exits 0. Errors, if any, would go to stderr instead.", "Raw metadata", "drwxr-xr-x … you"]
+  ]},
+  "getting-help": { cmd: "man ls", stages: [
+    ["Shell launches man", "Shell → Kernel", "man is an external program: bash finds /usr/bin/man, forks and execve()s it with argv [man, ls].", "Prompt waiting", "man process running"],
+    ["man finds the page on disk", "Process", "man searches the manual paths for ls.1 (section 1, user commands), usually a compressed file like /usr/share/man/man1/ls.1.gz.", "Topic: ls", "Page file located"],
+    ["Page is decompressed and formatted", "Process", "man decompresses the roff source and formats it to your terminal width, with bold headings and underlined options.", "Compressed source", "Readable text"],
+    ["Pager takes the screen", "less", "man hands the text to the less pager, which switches the terminal to raw mode so Space, /search and q work as single keys.", "Normal terminal", "Paging mode"],
+    ["q quits, prompt returns", "Terminal", "Pressing q exits less, man exits 0, and the shell redraws your prompt. The manual was on your disk all along — no network used.", "Reading the manual", "Back at prompt"]
+  ]},
+  "history-shortcuts": { cmd: "sudo !!   (after: apt update)", stages: [
+    ["History expansion happens first", "Shell", "Before running anything, interactive bash rewrites !! into your previous command, so the line becomes sudo apt update. Aliases expand at this same stage.", "sudo !!", "sudo apt update"],
+    ["Shell forks sudo", "Shell → Kernel", "sudo is an external, setuid-root binary. bash forks and execve()s it; the kernel starts it with root's effective UID so it can check policy.", "Your shell", "sudo process (euid root)"],
+    ["sudo checks policy and password", "sudo · PAM", "sudo consults /etc/sudoers: are you allowed? It asks your password via PAM unless a recent timestamp says you already proved yourself.", "Unverified request", "Authorised as root"],
+    ["apt runs as root", "Process → Kernel", "sudo sets its real UID to 0 and execve()s apt, which can now write the package lists that failed before.", "Permission denied", "Package lists refreshed"],
+    ["Line saved to history", "Shell", "bash records the expanded command in memory and appends it to ~/.bash_history, ready for Ctrl+R or the next !!.", "Command finished", "History updated"]
+  ]},
+  "shell-config": { cmd: "source ~/.bashrc", stages: [
+    ["source is a builtin", "Shell", "source (or .) runs inside your current shell — no fork, no child process. That is exactly why it can change your shell's own settings.", "Old aliases and PATH", "Reading ~/.bashrc"],
+    ["Shell reads the file line by line", "Shell → Kernel", "bash open()s and read()s ~/.bashrc, executing each line as if you typed it: aliases, functions, prompt, variables.", "Config on disk", "Lines executing"],
+    ["Assignments update shell memory", "Shell", "PATH=…:$HOME/.local/bin rewrites the variable in the shell's own memory. Future command lookups search the new directories.", "Old PATH", "New PATH active"],
+    ["export shares with children", "Shell", "export EDITOR=nano marks the variable for the environment, so every program you launch from now on inherits it.", "Shell-only variable", "Inherited by children"],
+    ["Prompt returns, nothing printed", "Terminal", "Silence and exit code 0 mean it worked. A new terminal would do this automatically at startup.", "Stale configuration", "Fresh configuration live"]
+  ]},
+  "fhs-tree": { cmd: "ls /", stages: [
+    ["Shell launches ls", "Shell → Kernel", "bash finds /bin/ls, forks and execve()s it with the argument / — the root of the single tree.", "Prompt waiting", "ls process running"],
+    ["Kernel opens the root directory", "Kernel · VFS", "openat() on / reaches the root filesystem. Entries like home, etc and usr are directories; some, like proc and sys, are mount points for virtual filesystems.", "Tree on disk", "Root directory open"],
+    ["Entries stream back", "Kernel · VFS", "getdents64() returns the names. The kernel does not care what they mean — the FHS layout is a convention humans and distros agree on.", "Names in kernel", "Names in ls"],
+    ["ls prints the map", "Process → Terminal", "Sorted names are write()n to stdout: bin etc home proc sys tmp usr var. Each is a neighbourhood with a job.", "Raw entry list", "The filesystem map"],
+    ["Exit 0, tree unchanged", "Shell", "Reading never modifies the tree. Your working directory is still wherever you were — ls only looked.", "Listing shown", "Prompt returns"]
+  ]},
+  "navigate": { cmd: "cd /etc && pwd", stages: [
+    ["cd must be a builtin", "Shell", "If cd were an external program, it would change its own directory and exit, leaving your shell unmoved. So bash implements cd itself — no fork happens.", "cwd: /home/you", "Parsing cd /etc"],
+    ["Shell calls chdir()", "Shell → Kernel", "bash calls the chdir() system call. The kernel resolves /etc, checks execute permission on each path component, and updates the shell process's working directory.", "cwd: /home/you", "cwd: /etc"],
+    ["Shell updates its bookkeeping", "Shell", "bash sets PWD=/etc and OLDPWD=/home/you. That is what makes cd - able to toggle you back.", "PWD=/home/you", "PWD=/etc, OLDPWD set"],
+    ["&& checks the exit code", "Shell", "cd succeeded with code 0, so bash runs pwd — also a builtin — which prints $PWD (or asks the kernel with getcwd()).", "Moved silently", "/etc printed"],
+    ["Prompt shows the new place", "Terminal", "Your prompt redraws with the new directory. Every relative path from now on is resolved starting at /etc.", "Prompt: ~", "Prompt: /etc"]
+  ]},
+  "create-move-delete": { cmd: "mkdir -p projects/linux/notes && touch projects/linux/notes/day1.txt", stages: [
+    ["Shell queues two commands", "Shell", "bash parses the && list. mkdir runs first; touch only runs if mkdir exits 0.", "Nothing exists yet", "Two commands queued"],
+    ["mkdir creates each level", "Process → Kernel", "mkdir -p walks the path and calls mkdir() for each missing component. The kernel creates inodes and directory entries, applying your umask to the default 777 mode.", "No projects folder", "projects/linux/notes created"],
+    ["touch opens with O_CREAT", "Process → Kernel", "touch calls openat() with O_CREAT: the kernel creates an empty file if missing, or leaves contents untouched if it exists.", "No day1.txt", "Empty day1.txt exists"],
+    ["Timestamps are refreshed", "Kernel · VFS", "touch then calls utimensat() to set access and modification times to now — its original job, even when the file already existed.", "Old timestamps", "Timestamps = now"],
+    ["Silence means success", "Shell", "Neither command prints anything; both exit 0. ls would now show the new tree. rm, by contrast, would unlink() entries with no recycle bin.", "Empty workspace", "Folder tree + file ready"]
+  ]},
+  "find-files": { cmd: "find ~ -name '*.pdf'", stages: [
+    ["Quotes protect the pattern", "Shell", "bash expands ~ to /home/you but the single quotes stop *.pdf expanding here — find must receive the pattern itself, not today's matches.", "find ~ -name '*.pdf'", "argv: [find, /home/you, -name, *.pdf]"],
+    ["find starts walking", "Process → Kernel", "find forks from the shell, then recursively openat()s directories and reads entries with getdents64(), descending depth-first.", "Home directory", "Walking the tree"],
+    ["Each entry is examined", "Process", "For every name, find matches it against the *.pdf pattern in user space and stat()s entries when filters like -size or -mtime need metadata.", "Thousands of entries", "Matches identified"],
+    ["Matches print as found", "Process → Terminal", "Each match is write()n immediately, so results stream while the walk continues. Unreadable folders produce errors on stderr, not silence.", "Searching…", "/home/you/docs/linux-guide.pdf"],
+    ["Exit code reports trouble", "Shell", "find exits 0 if the walk completed, non-zero if some directories could not be read — scripts can react to that.", "Walk finished", "Prompt + exit code"]
+  ]},
+  "links": { cmd: "ln -s /etc/nginx/nginx.conf ~/nginx.conf", stages: [
+    ["Shell expands ~", "Shell", "bash rewrites ~/nginx.conf to /home/you/nginx.conf before ln ever runs. The target path is passed exactly as typed.", "~/nginx.conf", "/home/you/nginx.conf"],
+    ["ln calls symlink()", "Process → Kernel", "ln forks from the shell and calls symlink() with target and link path. The kernel creates a brand-new inode of type symlink.", "No shortcut", "Symlink inode created"],
+    ["The link stores a path, not data", "Kernel · VFS", "Inside the symlink is just the text /etc/nginx/nginx.conf. The target file is not copied, moved or even checked for existence.", "Target untouched", "Signpost pointing at target"],
+    ["Opening follows the signpost", "Kernel · VFS", "When a program open()s ~/nginx.conf, the kernel reads the stored path and restarts resolution there, landing on the real file. ls -l uses readlink() to show the arrow.", "Path: ~/nginx.conf", "Real file: /etc/nginx/nginx.conf"],
+    ["Move the target and it dangles", "Filesystem", "Rename the target and the stored text points nowhere — a dangling link. A hard link would instead share the inode, so it can never dangle.", "Working shortcut", "Dangling if target moves"]
+  ]},
+  "archives": { cmd: "tar -czf backup.tar.gz projects/", stages: [
+    ["Shell launches tar", "Shell → Kernel", "bash forks and execve()s tar with flags c (create), z (gzip), f (file) and the projects/ tree to pack.", "Folder tree", "tar process running"],
+    ["tar walks and reads files", "Process → Kernel", "tar recursively stat()s, open()s and read()s every file, recording names, permissions, owners and timestamps in archive headers.", "Files on disk", "Headers + data streaming"],
+    ["gzip squeezes the stream", "Process", "tar pipes the archive stream through gzip compression, shrinking text dramatically before it reaches the output file.", "Uncompressed stream", "Compressed stream"],
+    ["One file lands on disk", "Kernel · VFS", "write() calls fill backup.tar.gz. On close, the filesystem commits its size and timestamps.", "No archive", "backup.tar.gz (4.2M)"],
+    ["Exit 0 — verify with tar -tzf", "Shell", "Silence and code 0 mean success. Listing with tar -tzf reads the headers back without extracting, proving the bundle is readable.", "Archive written", "Verified, prompt returns"]
+  ]},
+  "view-text": { cmd: "tail -f /var/log/syslog", stages: [
+    ["Shell launches tail", "Shell → Kernel", "bash forks and execve()s tail with -f (follow) and the log path. cat would dump and exit; tail -f plans to stay.", "Prompt waiting", "tail process running"],
+    ["tail seeks to the end", "Process → Kernel", "openat() opens the log, then lseek() jumps near the end so only the last 10 lines are read() and printed — not the whole file.", "Whole log on disk", "Last 10 lines shown"],
+    ["Now it watches for growth", "Kernel", "tail registers for change notifications (inotify) or polls the file size. It sleeps in the kernel, using no CPU, until the file grows.", "Caught up", "Watching quietly"],
+    ["New lines stream live", "Process → Terminal", "When a service appends a line, tail wakes, read()s just the new bytes and write()s them to your screen in real time.", "Log grows", "New line appears"],
+    ["Ctrl+C ends the follow", "Terminal → Process", "Ctrl+C sends SIGINT; tail exits and the shell prompt returns. The log file itself was never modified — tail only read.", "Following live", "Back at prompt"]
+  ]},
+  "grep": { cmd: "grep -rn TODO projects/", stages: [
+    ["Shell launches grep", "Shell → Kernel", "bash forks and execve()s grep. The -r flag means recurse, -n means prefix line numbers.", "Prompt waiting", "grep process running"],
+    ["Pattern compiled, tree walked", "Process", "grep compiles TODO into a matcher, then walks projects/ opening each file with openat(). Binary files are detected and reported briefly.", "Folder of files", "Files opening one by one"],
+    ["Matching happens in user space", "Process → Kernel", "grep read()s files in chunks and scans lines itself — the kernel just supplies bytes. Regex power lives in grep, not the kernel.", "Raw file bytes", "Matching lines found"],
+    ["Matches stream to stdout", "Process → Terminal", "Each hit prints as path:line:text the moment it is found: projects/app.py:42:# TODO add caching.", "Scanning…", "Matches on screen"],
+    ["Exit code tells the story", "Shell", "0 means matches found, 1 means none, 2 means an error. Scripts use this: grep -q pattern file && echo found.", "Search complete", "$? = 0, 1 or 2"]
+  ]},
+  "pipes-redirection": { cmd: "ls /usr/bin | wc -l", stages: [
+    ["Shell sees a pipeline", "Shell", "bash parses the | and plans two processes connected by a pipe, instead of one command writing to your terminal.", "One line", "Two-process plan"],
+    ["pipe() creates a kernel buffer", "Shell → Kernel", "bash calls pipe(), creating a one-way channel in kernel memory with a read end and a write end.", "No channel", "Pipe buffer ready"],
+    ["Two children, rewired", "Shell → Kernel", "bash forks twice. In the ls child, dup2() makes the pipe's write end its stdout; in the wc child, the read end becomes stdin. Then each execve()s its program.", "Shell only", "ls → pipe → wc"],
+    ["Data flows concurrently", "Processes", "ls getdents64()s /usr/bin and write()s names into the pipe; wc read()s and counts newline characters. Both run at the same time; the buffer smooths the flow.", "Names in /usr/bin", "Bytes flowing through pipe"],
+    ["EOF, count, prompt", "Shell", "When ls exits, its write end closes. wc sees end-of-file, prints 1847 and exits. The pipeline's exit code is wc's, and your prompt returns.", "Pipe drained", "1847"]
+  ]},
+  "sed-awk": { cmd: "sed -i.bak 's/debug=false/debug=true/' app.conf", stages: [
+    ["Quotes guard the expression", "Shell", "Single quotes stop bash touching s/debug=false/debug=true/ — sed receives the substitution program verbatim.", "Typed line", "argv passed intact"],
+    ["sed reads the file", "Process → Kernel", "sed open()s and read()s app.conf line by line, applying the regex substitution in user space.", "debug=false", "Line transformed in memory"],
+    ["-i writes a temp file", "Process → Kernel", "With -i, sed writes results to a temporary file in the same directory instead of stdout, preserving permissions where it can.", "Original intact", "New version in temp file"],
+    ["Backup kept, rename swaps", "Kernel · VFS", "The original is preserved as app.conf.bak, then rename() atomically replaces app.conf with the temp file. Readers never see a half-written config.", "app.conf (old)", "app.conf (new) + app.conf.bak"],
+    ["Silent success", "Shell", "No output, exit 0. awk works the same read-transform-print way, but splits lines into fields like $1 for column work.", "debug=false", "debug=true"]
+  ]},
+  "editors": { cmd: "vim notes.txt", stages: [
+    ["Shell launches vim", "Shell → Kernel", "bash forks and execve()s vim. Unlike cat, vim plans to own your terminal until you quit.", "Prompt waiting", "vim process running"],
+    ["File loaded into a buffer", "Process → Kernel", "vim open()s and read()s notes.txt into RAM. What you edit is this buffer — the file on disk is untouched until you save.", "File on disk", "Buffer in memory"],
+    ["Terminal switches to raw mode", "Kernel · TTY", "vim uses ioctl() to take keystrokes one by one and draws the full-screen interface. Modes decide whether keys type text or give commands.", "Line-buffered terminal", "Raw, full-screen editor"],
+    [":w writes the buffer back", "Process → Kernel", "Saving write()s the buffer to notes.txt. Until this moment, a crash would lose your edits but keep the original file.", "Edited buffer only", "File updated on disk"],
+    [":q restores your terminal", "Terminal", "vim exits, the terminal returns to normal mode, and the shell prompt reappears. nano does the same dance with friendlier keys.", "Editor open", "Back at prompt"]
+  ]},
+  "users-groups": { cmd: "id", stages: [
+    ["Shell launches id", "Shell → Kernel", "bash forks and execve()s id. The question it answers: who does the kernel think you are?", "Prompt waiting", "id process running"],
+    ["Kernel reports numeric IDs", "Kernel", "id calls getuid(), getgid() and getgroups(). The kernel only knows numbers: uid 1000, gid 1000, plus supplementary groups like 27 (sudo).", "Identity as numbers", "uid=1000 gid=1000 groups=…,27"],
+    ["Names looked up in databases", "Process", "id translates numbers to names via the name service: /etc/passwd and /etc/group locally, or a directory service on managed machines.", "1000, 27", "you, sudo"],
+    ["One line printed", "Process → Terminal", "uid=1000(you) gid=1000(you) groups=1000(you),27(sudo) is write()n to stdout; exit code 0.", "Raw IDs", "Readable identity"],
+    ["Why it matters", "Kernel", "Every permission check the kernel makes uses these numbers. Root is simply UID 0 — the one number the kernel never refuses.", "Names for humans", "Numbers for the kernel"]
+  ]},
+  "permission-bits": { cmd: "ls -l script.sh", stages: [
+    ["Shell launches ls", "Shell → Kernel", "bash forks and execve()s ls with -l, asking for the long view of one file.", "Prompt waiting", "ls process running"],
+    ["stat() reads the inode", "Kernel · VFS", "ls calls stat() on script.sh. The kernel returns the inode metadata: type, mode bits, owner UID, group GID, size, timestamps — without opening the file.", "Inode on disk", "Metadata in memory"],
+    ["Mode bits decoded", "Process", "ls turns the mode into -rwxr-xr--: regular file, owner rwx, group r-x, others r--. Owner and group numbers become names via /etc/passwd and /etc/group.", "Mode: 0755", "-rwxr-xr-- you you"],
+    ["Row printed", "Process → Terminal", "The formatted line is write()n out and ls exits 0. Nothing about the file changed.", "Raw metadata", "-rwxr-xr-- 1 you you 120 … script.sh"],
+    ["Kernel enforces those bits", "Kernel", "Later, when anyone open()s or execve()s script.sh, the kernel compares their UID/GIDs against these triplets and allows or denies. ls only displayed the rules.", "Bits displayed", "Bits enforced on access"]
+  ]},
+  "chmod-chown": { cmd: "chmod +x deploy.sh", stages: [
+    ["Shell launches chmod", "Shell → Kernel", "bash forks and execve()s chmod with +x and the filename. The +x is an instruction chmod interprets, not the shell.", "deploy.sh: -rw-r--r--", "chmod process running"],
+    ["Current mode read", "Kernel · VFS", "chmod stat()s the file to learn its present mode, then computes the new one by adding execute bits.", "Mode 0644", "Target mode 0755"],
+    ["chmod() system call", "Kernel", "chmod calls chmod()/fchmodat(). The kernel checks you own the file (or hold CAP_FOWNER) — only owners and root may change modes.", "Request in user mode", "Permission verified"],
+    ["Inode updated in place", "Kernel · VFS", "The kernel rewrites the mode bits in the inode and bumps the change time (ctime). File contents and timestamps of content are untouched.", "-rw-r--r--", "-rwxr-xr-x"],
+    ["Now it can execute", "Shell", "Silent exit 0. ./deploy.sh will now pass the kernel's execute check. chown works similarly, changing owner UID/GID instead of bits.", "Not executable", "Executable program"]
+  ]},
+  "sudo-root": { cmd: "sudo apt update", stages: [
+    ["Shell launches sudo", "Shell → Kernel", "sudo is a setuid-root binary: the kernel starts it with root's effective UID, whatever user launched it. That is the one deliberate exception to normal rules.", "Your shell (uid 1000)", "sudo running as euid 0"],
+    ["Policy and password check", "sudo · PAM", "sudo reads /etc/sudoers: may you run apt as root? It prompts for your password through PAM unless a fresh timestamp covers you. Every attempt is logged.", "Unverified request", "Authorised, logged"],
+    ["Identity becomes root", "Kernel", "sudo calls setuid(0) and setgid(0), sets up a clean environment, then execve()s apt. From here the process simply is root.", "sudo process", "apt process (uid 0)"],
+    ["apt does privileged work", "Process → Kernel", "apt can now write /var/lib/apt/lists and lock files that your normal user cannot. The kernel allows it because UID 0 bypasses permission checks.", "Lists stale, locked to you", "Package lists refreshed"],
+    ["Exit code returns to you", "Shell", "apt exits, sudo exits with the same code, and your shell — still uid 1000 — shows the prompt. Power was borrowed for one command only.", "Root command done", "Back to normal user"]
+  ]},
+  "ps-top": { cmd: "ps aux", stages: [
+    ["Shell launches ps", "Shell → Kernel", "bash forks and execve()s ps. It will take a photograph of every process, not a video.", "Prompt waiting", "ps process running"],
+    ["Kernel exposes processes as files", "Kernel · procfs", "ps reads /proc: one directory per PID, with stat, status and cmdline files the kernel generates on read from its task list.", "Kernel task list", "/proc/<pid> entries"],
+    ["Snapshot assembled", "Process", "ps parses CPU time, memory, state (R/S/D/Z/T) and command for each PID, resolving owner UIDs to names.", "Hundreds of processes", "Sorted table in memory"],
+    ["Table printed, ps exits", "Process → Terminal", "The table is write()n out and ps exits 0. By the time you read it, PIDs have already changed — top/htop repeat this read every few seconds.", "Live system", "Frozen snapshot"],
+    ["Parents form a tree", "Kernel", "Every process except PID 1 has a parent that forked it. pstree draws that family tree; orphans are adopted by systemd.", "Flat list", "Family tree from PID 1"]
+  ]},
+  "signals-kill": { cmd: "kill 1042", stages: [
+    ["Shell parses the signal", "Shell", "bash's builtin kill defaults to SIGTERM (15) — the polite request. kill -9 would mean SIGKILL, the uncatchable force.", "kill 1042", "Signal: SIGTERM → PID 1042"],
+    ["kill() system call", "Shell → Kernel", "bash calls kill(1042, SIGTERM). The kernel checks you own process 1042 (or are root) before delivering anything.", "Request sent", "Permission verified"],
+    ["Signal marked pending", "Kernel · Scheduler", "The kernel flags the signal on the target process. It is delivered when the process next runs — signals are notifications, not remote control.", "Process running normally", "SIGTERM pending"],
+    ["Process reacts", "Process", "If the program installed a handler, it cleans up and exits gracefully. With no handler, the default action terminates it. SIGKILL skips this entirely — the kernel destroys the process.", "Running", "Exiting cleanly"],
+    ["Parent collects the remains", "Kernel", "The dead process becomes a zombie until its parent calls wait() to collect the exit status. Then the PID is freed and the shell reports the job done.", "Zombie entry", "PID released"]
+  ]},
+  "jobs": { cmd: "python3 -m http.server 8000 &", stages: [
+    ["Shell sees the &", "Shell", "The trailing & tells bash: run this in the background and give my prompt back immediately.", "Command typed", "Background job planned"],
+    ["Fork, new process group, exec", "Shell → Kernel", "bash forks a child, puts it in its own process group for job control, and execve()s python3. The shell records it as job [1] with its PID.", "Shell only", "[1] 2210 running"],
+    ["Server binds its port", "Process → Kernel", "python calls socket(), bind() to port 8000 and listen(). The kernel now routes incoming connections to this process.", "No listener", "Listening on :8000"],
+    ["Prompt returns at once", "Terminal", "Because bash does not wait, you can keep typing. jobs lists the job; fg would foreground it; Ctrl+Z sends SIGTSTP to freeze a foreground job.", "Server in background", "Prompt free"],
+    ["Logout would send SIGHUP", "Shell", "Closing the terminal sends SIGHUP to jobs. nohup ignores it; tmux avoids it entirely by keeping a session alive on the machine.", "Job tied to terminal", "Survives with nohup/tmux"]
+  ]},
+  "systemd": { cmd: "sudo systemctl enable --now nginx", stages: [
+    ["systemctl talks to PID 1", "Process → systemd", "systemctl does not start nginx itself. It sends a request over D-Bus to systemd, the manager running as PID 1.", "nginx disabled, stopped", "Request sent to systemd"],
+    ["enable creates the boot link", "systemd", "systemd reads nginx.service's [Install] section and creates a symlink in multi-user.target.wants — that link is what makes it start at boot.", "No boot link", "Symlink created"],
+    ["--now starts it immediately", "systemd", "systemd queues a start job, checks dependencies (network, filesystems), and prepares a cgroup to track and limit the service.", "Enabled but stopped", "Start job running"],
+    ["nginx is forked and exec'd", "systemd → Kernel", "systemd forks and execve()s the ExecStart command as the configured user. nginx master process binds port 80 and spawns workers.", "No nginx process", "nginx master + workers"],
+    ["State: enabled and active", "systemd", "systemctl status now shows active (running), and the boot symlink guarantees it returns after reboot. Logs flow to the journal automatically.", "Disabled, stopped", "Enabled, running, logged"]
+  ]},
+  "package-managers": { cmd: "sudo apt update && sudo apt install -y htop", stages: [
+    ["apt update refreshes the catalogue", "Process → Network", "Running as root via sudo, apt downloads signed package indexes from your repositories and verifies their signatures before trusting them.", "Stale catalogue", "Fresh, verified indexes"],
+    ["Resolver builds the plan", "Process", "apt reads the dpkg database of installed packages, finds htop, and computes every dependency needed — libraries, versions, conflicts.", "htop missing", "Install plan ready"],
+    ["Packages downloaded and verified", "Network → Disk", "The .deb files are fetched and checked against hashes in the signed index. A tampered mirror cannot slip in a modified package.", "Plan only", "Verified .deb files cached"],
+    ["dpkg unpacks and configures", "Process → Kernel", "dpkg unpacks files into /usr/bin, /usr/share and friends, runs maintainer scripts, and updates its database. Triggers refresh caches like man pages.", "Files in .deb", "htop installed system-wide"],
+    ["Command available everywhere", "Shell", "Exit 0, prompt returns, and htop is now found via PATH by every user. apt remove would reverse this cleanly using the same database.", "No htop", "htop ready to run"]
+  ]},
+  "repos-ppas": { cmd: "sudo apt update", stages: [
+    ["apt reads its sources", "Process", "apt loads /etc/apt/sources.list.d/* to learn which repositories you trust, and the keyrings that vouch for them.", "Configured sources", "Repo list loaded"],
+    ["Signed index requested", "Network", "For each repo, apt resolves the mirror via DNS, connects over HTTP/HTTPS and downloads the InRelease file — the signed table of contents.", "Mirror contacted", "InRelease downloaded"],
+    ["Signature verified", "Process", "apt checks the GPG signature against your trusted keys. If it fails, apt refuses the repo entirely — this is the chain of trust in action.", "Unverified index", "Signature trusted"],
+    ["Package lists checked by hash", "Network → Disk", "The Packages indexes are downloaded and their hashes compared with the signed InRelease. Only then are they stored in /var/lib/apt/lists.", "Old lists", "Fresh verified lists"],
+    ["Nothing installed yet", "Shell", "update only refreshes knowledge. Installing is a separate step — which is why adding a PPA grants that source real power over future installs.", "Catalogue stale", "Catalogue current"]
+  ]},
+  "compile-source": { cmd: "./configure && make -j$(nproc) && sudo make install", stages: [
+    ["Shell expands $(nproc) first", "Shell", "Command substitution runs nproc and splices its output into the line, so make gets -j8 on an 8-core machine. Then the && chain begins.", "-j$(nproc)", "-j8"],
+    ["configure probes your system", "Process", "The configure script tests for a compiler, libraries and headers, then generates Makefiles tailored to your machine. Missing -dev packages fail here, by name.", "Source code only", "Makefile generated"],
+    ["make compiles in parallel", "Processes → Kernel", "make reads the dependency graph and forks gcc jobs across cores: .c files become .o files, then link into the final binary.", "Source files", "Compiled binary"],
+    ["install copies into /usr/local", "Process → Kernel", "sudo make install copies the binary, libraries and docs into /usr/local — the zone reserved for locally built software, clear of distro packages.", "Binary in build folder", "Installed in /usr/local/bin"],
+    ["PATH finds it like any command", "Shell", "Because /usr/local/bin is in PATH, the new tool runs by name. Unlike packages, updates and removal are now your responsibility.", "Unknown command", "Runs by name"]
+  ]},
+  "ip-dns": { cmd: "dig +short example.com", stages: [
+    ["Shell launches dig", "Shell → Kernel", "bash forks and execve()s dig. Note: dig asks DNS directly — unlike browsers, it skips your /etc/hosts file.", "Name: example.com", "dig process running"],
+    ["Resolver address found", "Process", "dig reads /etc/resolv.conf to learn which DNS server to ask — usually your router or your ISP, handed out by DHCP with your IP address.", "No server chosen", "DNS server known"],
+    ["Query leaves as a UDP packet", "Kernel · Network", "dig calls socket() and sendto() to port 53. The kernel routes the packet via your default gateway; NAT rewrites your private 192.168 address for the journey.", "Query in memory", "Packet on the wire"],
+    ["Recursive resolver does the legwork", "Network", "Your DNS server asks root, then .com, then example.com's authoritative server, caches the answer with its TTL, and replies with the A record.", "Name only", "93.184.215.14 + TTL"],
+    ["Answer printed, cache warm", "Process → Terminal", "dig prints the address and exits 0. Your system resolver caches it too, so the next lookup is instant until the TTL expires.", "example.com", "93.184.215.14"]
+  ]},
+  "ping-curl": { cmd: "curl -I https://example.com", stages: [
+    ["curl parses the URL", "Process", "curl splits https://example.com into scheme, host and path, and knows -I means: headers only, no body download.", "URL as text", "Plan: HEAD request to example.com:443"],
+    ["DNS, then TCP connect", "Kernel · Network", "getaddrinfo() resolves the name, then socket() and connect() open a TCP connection to port 443 through your gateway and NAT.", "Name only", "TCP connection open"],
+    ["TLS handshake and certificate check", "Process · TLS", "curl negotiates encryption and verifies the server's certificate against trusted authorities. A bad certificate stops everything here.", "Plain TCP", "Encrypted, verified channel"],
+    ["HEAD request sent", "Network", "curl sends HEAD / HTTP/2 inside the encrypted channel. The server processes it like a GET but returns only headers.", "Request sent", "Server responding"],
+    ["Status and headers printed", "Process → Terminal", "HTTP/2 200 plus content-type and friends are decrypted, printed, and curl exits 0. ping, by contrast, sends raw ICMP echoes to test reachability.", "Waiting", "HTTP/2 200 on screen"]
+  ]},
+  "ssh": { cmd: "ssh you@server.example.com", stages: [
+    ["DNS and TCP to port 22", "Kernel · Network", "ssh resolves the hostname and connect()s to port 22, where the server's sshd daemon is listening.", "Hostname", "TCP connection to sshd"],
+    ["Host key verified", "Process", "The server presents its host key. ssh compares it with ~/.ssh/known_hosts — a mismatch warns loudly, because it may mean a machine-in-the-middle.", "Unknown server", "Server identity trusted"],
+    ["You prove who you are", "Process · Crypto", "With key auth, your client signs a challenge with your private key; the server checks it against ~/.ssh/authorized_keys. The private key never leaves your machine.", "Unauthenticated", "Logged in as you"],
+    ["Encrypted channel, remote shell", "Server · sshd", "sshd forks, allocates a pseudo-terminal and execs your shell on the server. Everything from here is encrypted in both directions.", "Local prompt", "Remote shell prompt"],
+    ["Keystrokes relayed, exit closes", "Network", "Each keystroke travels encrypted to the remote shell; output returns the same way. exit ends the remote shell and ssh exits with its code.", "Remote session", "Back to local prompt"]
+  ]},
+  "ports-firewall": { cmd: "sudo ufw allow 443/tcp", stages: [
+    ["ufw records the rule", "Process", "ufw parses allow 443/tcp and writes it into its configuration, so the rule survives reboots.", "Port 443 blocked by default", "Rule saved"],
+    ["Rule translated for the kernel", "Kernel · Netfilter", "ufw programs the kernel's packet filter (nftables/iptables): packets arriving for TCP port 443 in the INPUT chain now match an ACCEPT rule.", "Default policy: DROP", "443/tcp → ACCEPT"],
+    ["A packet knocks", "Network", "A client's SYN packet to port 443 traverses the INPUT chain. Before your rule it hit the default DROP and vanished; now it is accepted.", "SYN dropped silently", "SYN accepted"],
+    ["Service must still be listening", "Kernel · Network", "The firewall only opens the door. If no process has bind()ed and listen()ed on 443 — check with ss -tulpn — the kernel replies connection refused.", "Door open, room empty", "Web server answering"],
+    ["Defence in depth", "System", "Cloud security groups filter before packets even reach you; ufw filters again on the host. Allowing SSH before enabling ufw avoids locking yourself out.", "One layer", "Layered filtering"]
+  ]},
+  "partitions": { cmd: "lsblk", stages: [
+    ["Shell launches lsblk", "Shell → Kernel", "bash forks and execve()s lsblk. It changes nothing — it only reports the storage the kernel already knows.", "Prompt waiting", "lsblk process running"],
+    ["Kernel block layer consulted", "Kernel", "lsblk reads /sys/block and /proc/partitions, where the kernel lists every disk and partition it detected, with sizes in 512-byte sectors.", "Devices in kernel", "Device list read"],
+    ["Partition tables already parsed", "Kernel", "When the disk was scanned, the kernel read its GPT partition table and created partition devices like nvme0n1p1 (EFI) and nvme0n1p2 (root).", "Raw disk", "Partitions as devices"],
+    ["Mount points matched", "Process", "lsblk cross-references /proc/mounts to show which partitions are mounted where — /, /boot/efi, swap — and builds the tree.", "Flat device list", "Tree with mount points"],
+    ["Map printed, disk untouched", "Process → Terminal", "The tree is write()n out and lsblk exits 0. free -h would show the swap partition's job: overflow space when RAM fills.", "Storage unknown", "Storage map on screen"]
+  ]},
+  "mount-fstab": { cmd: "sudo mount /dev/sdb1 /mnt/data", stages: [
+    ["mount parses device and target", "Process", "Running as root, mount checks the filesystem type on /dev/sdb1 (ext4, exfat…) and that /mnt/data exists as a directory.", "Device + empty folder", "Mount planned"],
+    ["mount() system call", "Kernel · VFS", "mount calls the mount() syscall. Only root (or CAP_SYS_ADMIN) may graft filesystems into the tree.", "Request in user mode", "Authorised by kernel"],
+    ["Filesystem driver takes over", "Kernel", "The kernel loads the filesystem driver, reads the superblock, replays the journal if the last unmount was unclean, and builds the in-memory structures.", "Bytes on partition", "Filesystem understood"],
+    ["Grafted onto the tree", "Kernel · VFS", "The filesystem's root is attached at /mnt/data in your mount namespace. The folder's old contents are hidden until unmount; ls /mnt/data now shows the drive's files.", "/mnt/data empty", "/mnt/data shows drive contents"],
+    ["fstab makes it permanent", "System", "An /etc/fstab line with the partition's UUID repeats this at every boot. umount flushes writes and detaches safely before you unplug.", "Mounted once", "Mounted every boot"]
+  ]},
+  "df-du-inodes": { cmd: "df -h", stages: [
+    ["Shell launches df", "Shell → Kernel", "bash forks and execve()s df with -h for human-readable sizes.", "Prompt waiting", "df process running"],
+    ["Mounted filesystems listed", "Process", "df reads the mount table to find every filesystem — root, /boot/efi, tmpfs mounts — so it knows what to ask about.", "Unknown mounts", "Filesystem list ready"],
+    ["statvfs() asks each filesystem", "Kernel · VFS", "For each mount, df calls statvfs(). The filesystem driver reports total blocks, free blocks and inode counts from its own metadata.", "Usage unknown", "475G total, 271G available"],
+    ["Percentages formatted", "Process → Terminal", "df converts blocks to gigabytes, computes Use% and prints the table. 40% on / is healthy; 100% breaks logins and services.", "Raw block counts", "Readable table"],
+    ["du and df -i dig deeper", "System", "du walks folders summing file blocks to find the culprit; df -i checks inodes when space looks free but writes fail with No space left.", "Big picture known", "Culprit hunt begins"]
+  ]},
+  "filesystems-lvm": { cmd: "sudo lvs", stages: [
+    ["LVM tools read the metadata", "Process", "lvs reads LVM metadata stored on the physical volumes (and cached in /etc/lvm), describing volume groups and logical volumes.", "Disks and partitions", "LVM layout known"],
+    ["Extents mapped to real disk", "Kernel · Device Mapper", "Each logical volume is a device-mapper target: a mapping from virtual blocks to physical extents on real disks. The kernel translates every read and write.", "Virtual volume", "Physical extents located"],
+    ["Filesystem sees a normal disk", "Kernel · VFS", "ext4 or xfs on the LV neither knows nor cares that its blocks are scattered. It mounts and works exactly like a partition.", "Scattered extents", "One logical disk"],
+    ["Resize without repartitioning", "System", "lvextend grows the mapping into free extents from the pool, then resize2fs grows the filesystem — often live, while mounted.", "200G volume", "300G volume, no downtime"],
+    ["RAID adds survival, not backup", "System", "RAID mirrors or parity-protects the physical layer so a dead disk does not stop the machine. Deletions still replicate instantly — backups remain separate.", "Single disk risk", "Survives disk failure"]
+  ]},
+  "first-script": { cmd: "./backup.sh", stages: [
+    ["Shell checks the path", "Shell", "The ./ matters: the current directory is not in PATH, so you give the explicit path. bash forks a child to run it.", "backup.sh as text", "Child process forked"],
+    ["Kernel reads the shebang", "Kernel", "execve() opens the file, checks the execute permission bit, sees #!/bin/bash and starts bash with the script path as its argument.", "Text file", "bash interpreting backup.sh"],
+    ["Lines run like typed commands", "Shell (script)", "The script's bash expands variables like $HOME and $(date +%F), then forks and execs external commands such as tar, waiting for each.", "Script lines", "Commands executing"],
+    ["Arguments arrive as $1, $@", "Shell (script)", "Anything after ./backup.sh is available inside as $1, $2 and $@; $# counts them. set -euo pipefail makes failures stop the script loudly.", "Caller arguments", "$1…$@ inside script"],
+    ["Exit code reports the result", "Shell", "The script exits with its last command's code (or an explicit exit N). Your interactive shell sees it in $? and shows the prompt.", "Backup running", "Archive made, $? = 0"]
+  ]},
+  "conditionals-loops": { cmd: "for f in *.txt; do echo \"$f\"; done", stages: [
+    ["Glob expands before the loop", "Shell", "bash replaces *.txt with the sorted list of matching filenames first. The loop never sees the pattern — only real names.", "*.txt", "notes.txt todo.txt"],
+    ["Variable assigned each round", "Shell", "The loop sets f to one filename at a time, inside the shell itself. No child process is created for the loop.", "f unset", "f=notes.txt, then f=todo.txt"],
+    ["echo is a builtin", "Shell → Terminal", "echo runs inside bash and write()s the quoted \"$f\" — quotes stop filenames with spaces splitting into multiple words.", "f=notes.txt", "notes.txt printed"],
+    ["Tests ask the kernel", "Shell → Kernel", "In an if, [ -d path ] is also a builtin, but it stat()s the path to answer: does it exist, is it a directory, is it readable?", "Path as text", "True or false"],
+    ["Loop ends, status returned", "Shell", "After the last item, the loop's exit code is the last command's. case statements and while read loops follow the same in-shell logic.", "All files processed", "Prompt returns"]
+  ]},
+  "cron-timers": { cmd: "0 2 * * * ~/scripts/backup.sh >> ~/backup.log 2>&1", stages: [
+    ["crontab installed", "Process", "crontab -e saves your schedule into the cron spool. The cron daemon notices the change and loads the new timetable.", "No schedule", "Daily 02:00 job registered"],
+    ["Daemon waits for the minute", "cron daemon", "cron sleeps, waking each minute to compare the clock against every entry: minute 0, hour 2, any day, any month, any weekday.", "Waiting", "02:00 reached"],
+    ["Job forked with minimal environment", "cron → Kernel", "cron forks a shell with a bare environment and short PATH — which is why absolute paths in scripts matter — and execs your command.", "No process", "backup.sh running as you"],
+    ["Output redirected to the log", "Shell → Kernel", ">> appends stdout to backup.log and 2>&1 merges stderr into the same file, so failures leave evidence instead of unread local mail.", "Output would vanish", "Log appended"],
+    ["Done until tomorrow", "cron daemon", "The job exits, cron records it, and waits for the next 02:00. systemd timers add Persistent=true to catch up runs missed while powered off.", "Backup complete", "Next run scheduled"]
+  ]},
+  "text-toolkit": { cmd: "cut -d' ' -f1 access.log | sort | uniq -c | sort -nr | head -3", stages: [
+    ["Shell builds a five-stage pipeline", "Shell → Kernel", "bash creates four pipe() buffers and forks five processes — cut, sort, uniq, sort, head — wiring each stdout to the next stdin with dup2().", "One line", "Five processes connected"],
+    ["cut extracts the IP column", "Process", "cut read()s access.log and prints field 1 of each line, splitting on spaces. Thousands of IP addresses stream into the pipe.", "Full log lines", "IP addresses only"],
+    ["sort buffers, uniq counts", "Processes", "The first sort must read everything before outputting sorted IPs; uniq -c then counts each run of identical neighbours.", "Unordered IPs", "512 192.168.1.10 …"],
+    ["Rank and trim", "Processes", "sort -nr reorders by count, biggest first. head -3 prints three lines and exits, closing the pipe — upstream may get SIGPIPE and stop early.", "All counts", "Top 3 talkers"],
+    ["Answer printed", "Terminal", "The pipeline's exit code is head's. Five small tools, each doing one job, answered a log-analysis question in one line.", "Raw access.log", "Top IPs on screen"]
+  ]},
+  "logs-journal": { cmd: "journalctl -u ssh -f", stages: [
+    ["Services write to the journal", "systemd-journald", "sshd's stdout, stderr and syslog messages go to journald's socket. It stores them structured — unit, PID, priority, timestamp — in /var/log/journal.", "Scattered messages", "Indexed journal entries"],
+    ["journalctl opens the journal", "Process", "journalctl memory-maps the journal files and uses their indexes to jump straight to entries for the ssh unit, without scanning everything.", "Whole journal", "ssh entries located"],
+    ["Matching lines printed", "Process → Terminal", "Entries are formatted with timestamps and write()n out: Accepted publickey for you, session opened, and so on.", "Stored entries", "Readable log lines"],
+    ["-f follows new entries", "Kernel", "journalctl waits on file-change notifications. Each new ssh entry wakes it and prints immediately — the live tail of one service.", "Caught up", "Streaming live"],
+    ["Ctrl+C, journal untouched", "Terminal", "SIGINT ends journalctl; journald keeps collecting. --since, -p err and -b filter by time, priority and boot the same indexed way.", "Following", "Back at prompt"]
+  ]},
+  "updates-hardening": { cmd: "sudo apt update && sudo apt upgrade", stages: [
+    ["Catalogue refreshed and verified", "Process → Network", "apt downloads signed indexes and verifies signatures, learning exactly which security fixes exist for your installed versions.", "Unknown exposure", "Available fixes known"],
+    ["Upgrade plan computed", "Process", "apt compares installed dpkg versions with the catalogue and plans upgrades, respecting dependencies and holding back anything risky.", "Old versions", "Upgrade plan ready"],
+    ["Packages verified, then unpacked", "Kernel · VFS", "Downloaded .debs are hash-checked, then dpkg unpacks new binaries and libraries over the old ones and runs maintainer scripts.", "Vulnerable versions", "Patched files in place"],
+    ["Services restarted, kernel staged", "systemd", "Triggers restart affected services so they load patched libraries. A new kernel is installed beside the old, with initramfs and GRUB updated for next boot.", "Old code running", "Services on new code"],
+    ["Reboot if required", "System", "If /var/run/reboot-required exists, a reboot completes the patch. unattended-upgrades automates this whole flow for security fixes.", "Patch pending reboot", "Fully patched"]
+  ]},
+  "backups": { cmd: "rsync -av --delete ~/projects/ backup@server:projects/", stages: [
+    ["rsync scans the source", "Process → Kernel", "Local rsync walks ~/projects stat()ing every file: sizes, timestamps, permissions. The trailing slash means: sync the contents.", "Source tree", "File list built"],
+    ["SSH starts the far side", "Network", "rsync connects over SSH and launches a matching rsync on the server, which scans the existing backup the same way.", "Two trees apart", "Both sides inventoried"],
+    ["Differences computed", "Processes", "The two sides compare lists, then use rolling checksums to find which blocks of changed files actually differ — only those bytes travel.", "Full trees", "Delta identified"],
+    ["Changed data transferred safely", "Network → Disk", "New data is written to temp files on the server and rename()d into place, preserving permissions. --delete removes backup files you deleted locally.", "Old backup", "Mirror up to date"],
+    ["Exit code and the 3-2-1 rule", "Shell", "Exit 0 means the mirror matches. This is one copy — the 3-2-1 rule wants three copies, two media, one off-site, and a tested restore.", "Backup stale", "Backup current"]
+  ]},
+  "monitoring": { cmd: "vmstat 1 3", stages: [
+    ["vmstat reads kernel counters", "Process → Kernel", "vmstat open()s /proc/stat, /proc/meminfo and /proc/vmstat — files the kernel generates from scheduler, memory and I/O counters.", "Counters in kernel", "First sample read"],
+    ["First line is since-boot average", "Process", "The opening row averages everything since boot, which misleads. The following rows, one per second, show what is happening now.", "Lifetime averages", "Live samples coming"],
+    ["Deltas become rates", "Process", "Each second vmstat re-reads the counters and subtracts: context switches, blocks in/out, CPU split into user, system, idle and I/O wait.", "Raw counters", "Per-second rates"],
+    ["Bottleneck columns stand out", "Terminal", "r shows runnable queue vs cores, si/so show swapping, wa shows CPUs idle waiting on disk. Saturation in one column names the bottleneck.", "Server feels slow", "Evidence: wa = 45%"],
+    ["Three samples, then exit", "Shell", "After 3 reports vmstat exits 0. The USE method — utilisation, saturation, errors per resource — turns these numbers into a diagnosis.", "Guessing", "Measured bottleneck"]
+  ]},
+  "kernel-internals": { cmd: "cat /proc/loadavg", stages: [
+    ["Shell launches cat", "Shell → Kernel", "bash forks and execve()s cat with the path /proc/loadavg. It looks like a file; it is really a window into the kernel.", "Prompt waiting", "cat process running"],
+    ["procfs intercepts the open", "Kernel · procfs", "openat() on /proc does not touch a disk. The proc filesystem asks the kernel subsystem that owns loadavg to prepare its content.", "Path in /proc", "Kernel handler invoked"],
+    ["Content generated on read", "Kernel", "read() formats the scheduler's current load averages — 0.42 0.35 0.28 — into text on the spot. That is why the file reports size 0 yet contains data.", "Live scheduler state", "Text generated"],
+    ["cat copies bytes to stdout", "Process → Terminal", "cat write()s what it read and exits 0. Run it again and the numbers differ, because you are reading the living kernel.", "Generated text", "0.42 0.35 0.28 …"],
+    ["Writing tunes the kernel", "Kernel", "The same trick works in reverse: sysctl writes /proc/sys values to tune networking and memory, and modprobe loads driver modules into the running kernel.", "Reading state", "Tuning state"]
+  ]},
+  "containers": { cmd: "docker run -d -p 8080:80 --name web nginx", stages: [
+    ["CLI asks the daemon", "Process → Docker", "The docker command sends the request to the daemon (or Podman does it directly). Your shell does not create the container itself.", "Image name: nginx", "Request received"],
+    ["Image layers unpacked", "Docker · OverlayFS", "If missing, the nginx image is pulled from a registry and its layers are stacked with OverlayFS into the container's private root filesystem.", "Image layers", "Container filesystem ready"],
+    ["Namespaces and cgroups created", "Kernel", "The runtime clone()s a process with new PID, network, mount, UTS and IPC namespaces, and a cgroup limiting CPU and memory. It sees itself as PID 1 in its own world.", "Host process space", "Isolated container space"],
+    ["Port published, nginx exec'd", "Kernel · Network", "A virtual ethernet pair connects the container network; NAT rules forward host port 8080 to container port 80. nginx execve()s as the container's PID 1.", "No listener", "nginx serving on :8080"],
+    ["Detached, disposable, data in volumes", "System", "-d returns your prompt with a container ID. Remove the container and its writable layer vanishes — real data belongs in volumes that outlive it.", "Container running", "Prompt free, app live"]
+  ]},
+  "virtualization": { cmd: "virsh start ubuntu", stages: [
+    ["libvirt reads the definition", "Process", "virsh asks libvirtd to start the ubuntu domain: its XML definition says how many vCPUs, how much RAM, which disk image and network.", "VM defined, shut off", "Start requested"],
+    ["QEMU process launched", "libvirt → Kernel", "libvirt forks and execs QEMU, which open()s /dev/kvm — the kernel interface that turns Linux into a hypervisor.", "No VM process", "QEMU running"],
+    ["VM and vCPUs created", "Kernel · KVM", "ioctl() calls create the virtual machine, allocate guest RAM and create vCPU threads. Hardware virtualisation (VT-x/AMD-V) runs guest code directly on the CPU.", "Host only", "Virtual hardware ready"],
+    ["Guest boots its own kernel", "Guest OS", "Virtual firmware loads the guest bootloader, kernel and systemd exactly like a physical machine — it cannot tell the difference.", "Powered-off guest", "Guest login screen"],
+    ["Host schedules vCPU threads", "Kernel · Scheduler", "To the host, the whole VM is just QEMU threads competing for CPU like any process. Snapshots and clones copy its disk and state.", "Guest running", "Managed like a process"]
+  ]},
+  "troubleshooting": { cmd: "systemctl --failed && journalctl -p err -b", stages: [
+    ["Ask systemd what failed", "Process → systemd", "systemctl queries PID 1 over D-Bus for units in a failed state — evidence before opinions, and before rebooting anything.", "Something is broken", "Failed units named"],
+    ["Read this boot's errors", "Process", "journalctl -p err -b pulls error-priority entries from the current boot, indexed and timestamped. The first error matters more than the last.", "Whole journal", "Error timeline"],
+    ["Ask what changed", "You", "Correlate timestamps with recent updates, config edits and deploys. Half of all incidents start with a change someone forgot to mention.", "Symptoms", "Suspect change identified"],
+    ["Isolate the layer, test one thing", "System", "Prove each layer: ping IP, then name, then port; status, then logs, then listening socket. Change one variable, retest, and watch the logs while you do.", "Many theories", "One tested fix"],
+    ["Verify and write it down", "You", "Confirm the service is active and errors stopped, then record the cause and fix. Your future 2am self is the audience.", "Fixed, hopefully", "Verified and documented"]
+  ]}
+};
+ALL_LESSONS.forEach((l) => { l.flow = RUN_FLOWS[l.id]; });
+
+
 const CHEATSHEET = [
   { group: "Navigate", rows: [["pwd", "Where am I"], ["ls -lah", "List all, long, human sizes"], ["cd .. / cd - / cd ~", "Up / back / home"], ["tree -L 2", "Visual folder map"]] },
   { group: "Files", rows: [["touch f · mkdir -p a/b", "Create file / nested folders"], ["cp -r a b · mv a b", "Copy tree / move-rename"], ["rm -i f · rm -rf dir", "Delete (careful!)"], ["find . -name '*.log'", "Find by name"], ["tar -czf a.tgz dir/", "Archive + compress"], ["tar -xzf a.tgz", "Extract archive"]] },
@@ -1345,6 +1756,8 @@ var state = {
   quizPick: null,
   exerciseChapter: "all",
   exercisePicks: {},
+  flowStage: 0,
+  flowPlaying: false,
   refSearch: "",
   confirmReset: false
 };
@@ -1356,6 +1769,7 @@ var state = {
   CHAPTERS.forEach(function (c) { if (c.lessons.some(function (l) { return lessonRec(l.id).completed; })) state.openChapters.add(c.id); });
 })();
 
+var flowTimer = null;
 function lesson() { return ALL_LESSONS.find(function (l) { return l.id === state.lessonId; }) || ALL_LESSONS[0]; }
 
 function setHash() {
@@ -1371,6 +1785,7 @@ function readHash() {
   var target = ALL_LESSONS.find(function (l) { return l.id === m[1]; });
   if (!target) return false;
   state.mode = "tutorials";
+  if (target.id !== state.lessonId) { stopFlow(); state.flowStage = 0; }
   state.lessonId = target.id;
   state.step = m[2] ? Math.max(0, Math.min(parseInt(m[2], 10) - 1, target.steps.length)) : 0;
   state.openChapters.add(target.chapterId);
@@ -1532,6 +1947,117 @@ function quizHTML(lsn, pick, context) {
   return h;
 }
 
+/* ---------- what happens when it runs ---------- */
+function flowPlayLabel(idx, total) {
+  if (state.flowPlaying) return "❚❚ Pause";
+  if (idx >= total - 1) return "↺ Replay";
+  return "▶ Play";
+}
+function flowHTML(lsn, cc) {
+  var f = lsn.flow;
+  if (!f || !f.stages || !f.stages.length) return "";
+  var idx = Math.max(0, Math.min(state.flowStage, f.stages.length - 1));
+  var st = f.stages[idx];
+  var isMechanism = f.cmd.indexOf("→") >= 0 || /^[0-9]/.test(f.cmd);
+  var h = '<section class="flowpanel' + (state.flowPlaying ? " playing" : "") + '" id="runFlow" aria-label="What happens when it runs"'
+    + ' style="--flow:' + cc.base + ";--flowtint:" + cc.tint + ";--flowdeep:" + cc.deep + '">';
+  h += '<div class="flow-head"><h2><span class="fplay">' + icon("play", 13) + "</span>▶ What happens when it runs</h2>"
+    + '<p class="fsub">Follow the real journey — shell, process, kernel and back — one stage at a time. Press play or tap any stage.</p></div>';
+  h += '<div class="flow-cmd">' + (isMechanism ? "" : '<span class="prompt">you@penguin:~$</span> ') + esc(f.cmd) + "</div>";
+  h += '<div class="flow-controls">'
+    + '<button type="button" class="flowbtn" id="flowPrev" data-flow="prev" aria-label="Previous stage"' + (idx === 0 ? " disabled" : "") + ">← Prev</button>"
+    + '<button type="button" class="flowbtn primary" id="flowPlay" data-flow="play" aria-label="Play or pause the execution flow">' + flowPlayLabel(idx, f.stages.length) + "</button>"
+    + '<button type="button" class="flowbtn" id="flowNext" data-flow="next" aria-label="Next stage"' + (idx >= f.stages.length - 1 ? " disabled" : "") + ">Next →</button>"
+    + '<button type="button" class="flowbtn" data-flow="replay" aria-label="Replay from the first stage">↺ Replay</button>'
+    + '<span class="flow-count" id="flowCount">Stage ' + (idx + 1) + " of " + f.stages.length + "</span></div>";
+  h += '<div class="flow-progress" role="progressbar" aria-label="Execution flow progress" aria-valuemin="1" aria-valuemax="' + f.stages.length
+    + '" aria-valuenow="' + (idx + 1) + '" id="flowProgress"><i id="flowFill" style="width:' + Math.round(((idx + 1) / f.stages.length) * 100) + '%"></i></div>';
+  h += '<ol class="flow-track">';
+  f.stages.forEach(function (s, i) {
+    h += '<li><button type="button" class="flow-stage' + (i === idx ? " active" : i < idx ? " done" : "") + '" data-flow-stage="' + i + '"'
+      + (i === idx ? ' aria-current="step"' : "") + ' aria-label="Stage ' + (i + 1) + ": " + esc(s[0]) + '">'
+      + '<span class="frow"><span class="fnum">' + (i < idx ? "✓" : i + 1) + '</span><span class="factor">' + esc(s[1]) + "</span></span>"
+      + '<span class="ftitle">' + esc(s[0]) + "</span></button></li>";
+  });
+  h += "</ol>";
+  h += '<div class="flow-detail" aria-live="polite"><div class="dhead"><span class="dactor" id="flowActor">' + esc(st[1]) + '</span>'
+    + '<h3 id="flowTitle">' + esc(st[0]) + '</h3></div><p id="flowText">' + esc(st[2]) + "</p>"
+    + '<div class="stateflow"><div class="statebox"><span class="sl">Before</span><span class="sv" id="flowBefore">' + esc(st[3]) + "</span></div>"
+    + '<div class="statearrow" aria-hidden="true">→</div>'
+    + '<div class="statebox after"><span class="sl">After</span><span class="sv" id="flowAfter">' + esc(st[4]) + "</span></div></div></div>";
+  h += "</section>";
+  return h;
+}
+function stopFlow() {
+  if (flowTimer) { clearInterval(flowTimer); flowTimer = null; }
+  state.flowPlaying = false;
+}
+function updateFlowUI() {
+  var f = lesson().flow;
+  var panel = $("#runFlow");
+  if (!f || !panel) return;
+  var idx = Math.max(0, Math.min(state.flowStage, f.stages.length - 1));
+  state.flowStage = idx;
+  var st = f.stages[idx];
+  panel.classList.toggle("playing", state.flowPlaying);
+  panel.querySelectorAll("[data-flow-stage]").forEach(function (btn, i) {
+    btn.classList.toggle("active", i === idx);
+    btn.classList.toggle("done", i < idx);
+    if (i === idx) btn.setAttribute("aria-current", "step"); else btn.removeAttribute("aria-current");
+    var num = btn.querySelector(".fnum");
+    if (num) num.textContent = i < idx ? "✓" : String(i + 1);
+  });
+  $("#flowActor").textContent = st[1];
+  $("#flowTitle").textContent = st[0];
+  $("#flowText").textContent = st[2];
+  $("#flowBefore").textContent = st[3];
+  $("#flowAfter").textContent = st[4];
+  $("#flowCount").textContent = "Stage " + (idx + 1) + " of " + f.stages.length;
+  $("#flowFill").style.width = Math.round(((idx + 1) / f.stages.length) * 100) + "%";
+  $("#flowProgress").setAttribute("aria-valuenow", String(idx + 1));
+  $("#flowPlay").textContent = flowPlayLabel(idx, f.stages.length);
+  $("#flowPrev").disabled = idx === 0;
+  $("#flowNext").disabled = idx >= f.stages.length - 1;
+}
+function startFlow() {
+  var f = lesson().flow;
+  if (!f) return;
+  if (state.flowStage >= f.stages.length - 1) state.flowStage = 0;
+  stopFlow();
+  state.flowPlaying = true;
+  flowTimer = setInterval(function () {
+    var flow = lesson().flow;
+    if (!flow || state.mode !== "tutorials") { stopFlow(); return; }
+    if (state.flowStage >= flow.stages.length - 1) { stopFlow(); updateFlowUI(); return; }
+    state.flowStage += 1;
+    if (state.flowStage >= flow.stages.length - 1) stopFlow();
+    updateFlowUI();
+  }, 2100);
+  updateFlowUI();
+}
+function handleFlow(action) {
+  var f = lesson().flow;
+  if (!f) return;
+  if (action === "jump") {
+    var panel = $("#runFlow");
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    startFlow();
+  } else if (action === "play") {
+    if (state.flowPlaying) { stopFlow(); updateFlowUI(); } else startFlow();
+  } else if (action === "replay") {
+    state.flowStage = 0;
+    startFlow();
+  } else if (action === "prev") {
+    stopFlow();
+    state.flowStage = Math.max(0, state.flowStage - 1);
+    updateFlowUI();
+  } else if (action === "next") {
+    stopFlow();
+    state.flowStage = Math.min(f.stages.length - 1, state.flowStage + 1);
+    updateFlowUI();
+  }
+}
+
 function renderLesson() {
   var lsn = lesson();
   var completed = completedSet();
@@ -1544,7 +2070,7 @@ function renderLesson() {
   if (lsn.index === 0 && state.step === 0 && doneCount === 0) {
     var totalMins = ALL_LESSONS.reduce(function (a, l) { return a + l.mins; }, 0);
     h += '<section class="homestrip"><div><h2>Learn Linux, <span class="hl">visually</span> — completely A to Z</h2>'
-      + "<p>Short animated lessons in the style of OS Visualized, from your very first command to containers and troubleshooting. No sign-up: just start, and your progress saves in your browser.</p></div>"
+      + "<p>Short animated lessons in the style of OS Visualized — and every lesson traces what happens when the command runs, shell to kernel and back. No sign-up: just start, and your progress saves in your browser.</p></div>"
       + '<div class="stats"><div class="stat" style="border-left-color:#93BE76"><b>' + ALL_LESSONS.length + '</b><span>Lessons</span></div>'
       + '<div class="stat" style="border-left-color:#9F8AD9"><b>' + CHAPTERS.length + '</b><span>Chapters</span></div>'
       + '<div class="stat" style="border-left-color:#E29A67"><b>' + Math.round(totalMins / 60) + 'h</b><span>Of lessons</span></div></div></section>';
@@ -1559,6 +2085,7 @@ function renderLesson() {
     + '<span class="pill" style="background:#C9E7AE">' + esc(lsn.level) + "</span>"
     + '<span class="pill" style="background:#D5CBF5">' + totalSteps + " steps</span>"
     + (completed.has(lsn.id) ? '<span class="pill donepill">' + icon("check", 12) + " Done</span>" : "")
+    + '<button type="button" class="pill flowjump" data-flow="jump" style="background:' + cc.base + '">' + icon("play", 11) + " What happens when it runs</button>"
     + "</div></div>";
 
   h += '<div class="diagram"><div class="metrics">'
@@ -1570,6 +2097,8 @@ function renderLesson() {
     + '<div class="legend"><span><i style="background:' + chapterColor((lsn.chapterIndex || 0) + (isQuiz ? lsn.steps.length - 1 : state.step) % 4).base + '"></i>current focus</span>'
     + '<span><i style="background:#E6BB63"></i>flow</span>'
     + '<span><i style="background:var(--surface)"></i>connected parts</span></div></div>';
+
+  h += flowHTML(lsn, cc);
 
   if (cur && cur.cmd && !isQuiz) {
     h += '<div class="cmdbox step-in"><div class="bar"><span>terminal</span>'
@@ -2022,6 +2551,7 @@ function render() {
   setHash();
 }
 function setMode(mode) {
+  stopFlow();
   state.mode = mode;
   store.lastMode = mode;
   persist();
@@ -2032,6 +2562,8 @@ function setMode(mode) {
 function openLesson(id) {
   var target = ALL_LESSONS.find(function (l) { return l.id === id; });
   if (!target) return;
+  stopFlow();
+  state.flowStage = 0;
   state.lessonId = id;
   state.quizPick = null;
   var rec = lessonRec(id);
@@ -2046,12 +2578,14 @@ function openLesson(id) {
   window.scrollTo({ top: 0 });
 }
 function goStep(next) {
+  stopFlow();
   var lsn = lesson();
   state.step = Math.max(0, Math.min(next, lsn.steps.length));
   saveLesson(lsn.id, { step: state.step, completed: !!lessonRec(lsn.id).completed });
   render();
 }
 function finishLesson() {
+  stopFlow();
   var lsn = lesson();
   saveLesson(lsn.id, { step: state.step, completed: true });
   var next = ALL_LESSONS[lsn.index + 1];
@@ -2075,9 +2609,15 @@ function closeDrawer() {
 
 /* ---------- events ---------- */
 document.addEventListener("click", function (e) {
-  var el = e.target.closest("[data-mode],[data-lesson],[data-chapter],[data-step],[data-nav],[data-quiz],[data-exchapter],[data-reset],[data-goto],[data-quick]");
+  var el = e.target.closest("[data-mode],[data-lesson],[data-chapter],[data-step],[data-nav],[data-quiz],[data-exchapter],[data-reset],[data-goto],[data-quick],[data-flow],[data-flow-stage]");
   if (!el) return;
-  if (el.dataset.mode) setMode(el.dataset.mode);
+  if (el.dataset.flow) handleFlow(el.dataset.flow);
+  else if (el.dataset.flowStage !== undefined && el.dataset.flowStage !== "") {
+    stopFlow();
+    state.flowStage = parseInt(el.dataset.flowStage, 10);
+    updateFlowUI();
+  }
+  else if (el.dataset.mode) setMode(el.dataset.mode);
   else if (el.dataset.lesson) openLesson(el.dataset.lesson);
   else if (el.dataset.chapter) {
     var id = el.dataset.chapter;
@@ -2103,6 +2643,8 @@ document.addEventListener("click", function (e) {
   else if (el.dataset.reset === "ask") { state.confirmReset = true; renderChrome(); }
   else if (el.dataset.reset === "no") { state.confirmReset = false; renderChrome(); }
   else if (el.dataset.reset === "yes") {
+    stopFlow();
+    state.flowStage = 0;
     store = { lessons: {}, challenges: {}, lastLesson: null, lastMode: null };
     persist();
     state.confirmReset = false;
@@ -2169,7 +2711,7 @@ $("#brandLink").addEventListener("click", function (e) {
   openLesson(ALL_LESSONS[0].id);
 });
 window.addEventListener("hashchange", function () {
-  if (readHash()) render();
+  if (readHash()) { if (state.mode !== "tutorials") stopFlow(); render(); }
 });
 
 /* ---------- init ---------- */
